@@ -42,8 +42,9 @@ class TestConfig:
     validate_node_closure: bool = False
     forbidden_exact_lines: set[str] = field(default_factory=set)
     system_header_threshold: Optional[int] = None
-    # The input crashes Clang: check that the stack trace is printed instead of
-    # comparing the output, which has run-specific addresses
+    # The input crashes Clang after declaring before_crash(): check that its dump
+    # and the stack trace are printed instead of comparing the output, which has
+    # run-specific addresses
     expect_crash: bool = False
 
 
@@ -1226,6 +1227,8 @@ def run_single_test(
         return_code, _, raw_output, _, _ = run(path)
         if return_code == 0:
             return TestStatus.FAIL, "Expected a crash, but the exit code was 0"
+        if "before_crash" not in raw_output.splitlines():
+            return TestStatus.FAIL, f"Incomplete dump in stderr:\n{raw_output[-2000:]}"
         if not STACK_FRAME_RE.search(raw_output):
             return TestStatus.FAIL, f"No stack trace in stderr:\n{raw_output[-2000:]}"
         return TestStatus.PASS, "PASSED"
