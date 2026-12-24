@@ -3,7 +3,7 @@
 #
 # Usage: package_includes.sh <platform> <arch> <output-zip>
 #   platform: linux | macos | windows
-#   arch:     x64 | arm64 (linux, macos); arm64 | x86_64 (windows)
+#   arch:     x64 | arm64 (linux); arm64 (macos); arm64 | x86_64 (windows)
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -41,7 +41,7 @@ case "${PLATFORM}/${ARCH}" in
 
     CLANG_CMD=("clang++-${LLVM_VERSION}")
     ;;
-  macos/x64|macos/arm64)
+  macos/arm64)
     : "${LLVM_PREFIX:?LLVM_PREFIX is required}"
     : "${SDKROOT:?SDKROOT is required}"
     STAGING=".deps/macos-includes-${ARCH}"
