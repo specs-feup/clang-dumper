@@ -248,7 +248,7 @@ target_compile_features(tool PRIVATE cxx_std_20)
 add_dependencies(tool clang_enums)
 
 target_compile_options(tool PRIVATE -ffunction-sections -fdata-sections)
-# Leave the symbol table, about 12 MiB, out of release builds
+# Leave the symbol table, about 8 MiB, out of release builds
 target_link_options(tool PRIVATE "$<$<CONFIG:Release>:$<IF:$<BOOL:${APPLE}>,-Wl$<COMMA>-x,-s>>")
 
 function(clang_dumper_find_clang_archives out_var llvm_libdir)
