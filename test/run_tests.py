@@ -263,8 +263,6 @@ _SYSTEM_PATH_PATTERNS: list[tuple[str, str]] = [
     (r"/usr/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
 
     # macOS: Homebrew and Xcode Clang installations
-    (r"/usr/local/opt/llvm@?\d*/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
-    (r"/usr/local/Cellar/llvm@?\d*/[\d.]+/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
     (r"/opt/homebrew/opt/llvm@?\d*/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
     (r"/opt/homebrew/Cellar/llvm@?\d*/[\d.]+/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
     (r"/Applications/Xcode[^/]*\.app/.+/lib/clang/[\d.]+/include", CLANG_INCLUDE_PLACEHOLDER),
@@ -299,7 +297,6 @@ _SYSTEM_PATH_PATTERNS: list[tuple[str, str]] = [
     (r"/usr/bin/\.\./lib/gcc/", "/usr/lib/gcc/"),
 
     # macOS: GCC from Homebrew
-    (r"/usr/local/Cellar/gcc/[\d.]+/lib/gcc/.+/include", GCC_INCLUDE_PLACEHOLDER),
     (r"/opt/homebrew/Cellar/gcc/[\d.]+/lib/gcc/.+/include", GCC_INCLUDE_PLACEHOLDER),
 
     # Windows: MinGW GCC
@@ -313,8 +310,6 @@ _SYSTEM_PATH_PATTERNS: list[tuple[str, str]] = [
     (r"/usr/include/[^/]+-linux-gnu", SYSTEM_INCLUDE_PLACEHOLDER),
 
     # macOS: SDK and system headers
-    (r"/usr/local/opt/llvm@?\d*/include/c\+\+/v1", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
-    (r"/usr/local/Cellar/llvm@?\d*/[\d.]+/include/c\+\+/v1", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
     (r"/opt/homebrew/opt/llvm@?\d*/include/c\+\+/v1", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
     (r"/opt/homebrew/Cellar/llvm@?\d*/[\d.]+/include/c\+\+/v1", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
     (r"/Library/Developer/CommandLineTools/SDKs/MacOSX[\d.]*\.sdk/usr/include/(?:arm|i386)", SYSTEM_INCLUDE_PLACEHOLDER + "/arch"),

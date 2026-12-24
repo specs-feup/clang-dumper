@@ -208,13 +208,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: x64
-            runner: macos-15-intel
-            feature-args: --enable-opencl
-            include-package: clang-dumper-macos-x64-includes.zip
           - arch: arm64
             runner: macos-26
-            feature-args: ""
             include-package: clang-dumper-macos-arm64-includes.zip
     steps:
       - name: Checkout
@@ -256,7 +251,7 @@ jobs:
       - name: Test tool
         id: test_tool
         run: |
-          python3 test/run_tests.py --mode tool --path build/tool ${{ matrix.feature-args }} \
+          python3 test/run_tests.py --mode tool --path build/tool \
             --baseline-platform macos-${{ matrix.arch }} \
             --failure-output-dir test/failures/macos-${{ matrix.arch }}/tool \
             --raw-output-dir test/raw-outputs/macos-${{ matrix.arch }}/tool \
@@ -273,7 +268,7 @@ jobs:
         id: test_plugin
         if: success() || (failure() && steps.test_tool.outcome == 'failure')
         run: |
-          python3 test/run_tests.py --mode plugin --path build/libplugin.so --clang-path "${LLVM_PREFIX}/bin/clang" ${{ matrix.feature-args }} \
+          python3 test/run_tests.py --mode plugin --path build/libplugin.so --clang-path "${LLVM_PREFIX}/bin/clang" \
             --baseline-platform macos-${{ matrix.arch }} \
             --failure-output-dir test/failures/macos-${{ matrix.arch }}/plugin \
             --raw-output-dir test/raw-outputs/macos-${{ matrix.arch }}/plugin \

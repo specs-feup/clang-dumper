@@ -27,9 +27,8 @@ constexpr const char *CLANG_NAMES[] = {
 constexpr const char *CLANG_PATHS[] = {
     // Debian/Ubuntu
     "/usr/lib/llvm-" CLANG_VERSION_MAJOR_STRING "/bin/clang",
-    // Homebrew on Apple silicon and on Intel
+    // Homebrew
     "/opt/homebrew/opt/llvm@" CLANG_VERSION_MAJOR_STRING "/bin/clang",
-    "/usr/local/opt/llvm@" CLANG_VERSION_MAJOR_STRING "/bin/clang",
     // Windows installer
     "C:/Program Files/LLVM/bin/clang",
 };

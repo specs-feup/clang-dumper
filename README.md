@@ -8,8 +8,8 @@ cmake --build build --target tool plugin --parallel
 The CMakeLists.txt has two targets, `plugin` and `tool`; pass one or both to
 `cmake --build build --target ...` to select what to build.
 
-The target `tool` has been successfully built in Ubuntu and macOS. Windows
-executables are cross-compiled from Linux.
+The target `tool` has been successfully built in Ubuntu and macOS (Apple
+silicon). Windows executables are cross-compiled from Linux.
 
 ## Dependencies
 
@@ -85,7 +85,6 @@ Each package ships the headers reported by `clang++ -E -x c++ - -v` for that pla
 scripts/package_includes.sh linux x64 dist/clang-dumper-linux-x64-includes.zip
 scripts/package_includes.sh linux arm64 dist/clang-dumper-linux-arm64-includes.zip
 
-scripts/package_includes.sh macos x64 dist/clang-dumper-macos-x64-includes.zip
 scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.zip
 
 scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.zip
