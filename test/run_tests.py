@@ -75,6 +75,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "source_locations.cpp": T(),
     "class_decl.cpp": T(17),
     "expressions.cpp": T(73),
+    "ms_inline_asm.cpp": T(flags=["-fasm-blocks"], requires={"x86"}),
     "2mm.c": T(requires={"posix"}),
     "2mm.h": T(),
     "ArrayInitLoopExpr.cpp": T(),
