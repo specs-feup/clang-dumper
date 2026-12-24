@@ -18,13 +18,13 @@ int main(int argc, const char *argv[]) {
 
   llvm::InitLLVM X(argc, argv);
 
-  // Register the native target's MC subsystem and asm parser. The build only
-  // links the host-arch backend archives, and nothing else triggers their
-  // registration: without this, plain parsing works but anything needing the
-  // MC layer (e.g. MS-style inline assembly) fails with
-  // "(no targets are registered)".
-  llvm::InitializeNativeTarget();
-  llvm::InitializeNativeTargetAsmPrinter();
+  // MS-style inline assembly needs the native target's MC layer and asm parser,
+  // or it fails with "(no targets are registered)". Nothing else registers them.
+  // Do not use llvm::InitializeNativeTarget(): it also links LLVM's code
+  // generator and optimizer, a large part of the binary, and the dumper never
+  // generates code.
+  LLVM_NATIVE_TARGETINFO();
+  LLVM_NATIVE_TARGETMC();
   llvm::InitializeNativeTargetAsmParser();
 
   auto OptionsParser =
