@@ -42,6 +42,9 @@ class TestConfig:
     validate_node_closure: bool = False
     forbidden_exact_lines: set[str] = field(default_factory=set)
     system_header_threshold: Optional[int] = None
+    # The input crashes Clang: check that the stack trace is printed instead of
+    # comparing the output, which has run-specific addresses
+    expect_crash: bool = False
 
 
 # Helper to create simple test configs
@@ -52,6 +55,7 @@ def T(
     validate_node_closure: bool = False,
     forbidden_exact_lines: Optional[set[str]] = None,
     system_header_threshold: Optional[int] = None,
+    expect_crash: bool = False,
 ) -> TestConfig:
     """Shorthand for creating TestConfig instances."""
     return TestConfig(
@@ -61,6 +65,7 @@ def T(
         validate_node_closure=validate_node_closure,
         forbidden_exact_lines=forbidden_exact_lines or set(),
         system_header_threshold=system_header_threshold,
+        expect_crash=expect_crash,
     )
 
 
@@ -74,6 +79,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "simple_function.cpp": T(42),
     "source_locations.cpp": T(),
     "class_decl.cpp": T(17),
+    "crash_trace.c": T(flags=["-fno-crash-diagnostics"], expect_crash=True),
     "expressions.cpp": T(73),
     "2mm.c": T(requires={"posix"}),
     "2mm.h": T(),
@@ -1141,6 +1147,17 @@ class TestStatus:
     GENERATED = "GENERATED"
 
 
+# One line of LLVM's stack trace. Its format depends on the platform and on
+# whether llvm-symbolizer is installed:
+#    #4 0x00005eae55b8ef1e name (tool+0xefcf1e)
+#   4  tool 0x00005eae55b8ef1e
+#   0x00007FF6A1B2C3D4 (0x... 0x...), tool.exe(...) + 0x1234 byte(s)
+STACK_FRAME_RE = re.compile(
+    r"^[ \t]*(?:#?\d+[ \t]+(?:\S+[ \t]+)?)?0x[0-9a-fA-F]{8,}(?![0-9a-fA-F_])",
+    re.MULTILINE,
+)
+
+
 def run_single_test(
     mode: Mode,
     path: str,
@@ -1202,6 +1219,16 @@ def run_single_test(
             flags,
             threshold,
         )
+
+    if config.expect_crash:
+        if generate or compare_path is not None:
+            return TestStatus.SKIP, "Crash output is not reproducible"
+        return_code, _, raw_output, _, _ = run(path)
+        if return_code == 0:
+            return TestStatus.FAIL, "Expected a crash, but the exit code was 0"
+        if not STACK_FRAME_RE.search(raw_output):
+            return TestStatus.FAIL, f"No stack trace in stderr:\n{raw_output[-2000:]}"
+        return TestStatus.PASS, "PASSED"
 
     if compare_path is not None:
         result, other = run(path), run(compare_path)
