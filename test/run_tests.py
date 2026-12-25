@@ -75,12 +75,17 @@ def T(
 # Use T() helper: T(id, flags=[...], requires={...})
 TEST_INPUTS_DIR = Path(__file__).resolve().parent / "inputs"
 
+# Runs the WebAssembly tool under Node
+WASM_LAUNCHER = Path(__file__).resolve().parent / "run_wasm.mjs"
+
 
 TEST_REGISTRY: dict[str, TestConfig] = {
     "simple_function.cpp": T(42),
     "source_locations.cpp": T(),
     "class_decl.cpp": T(17),
-    "crash_trace.c": T(flags=["-fno-crash-diagnostics"], expect_crash=True),
+    "crash_trace.c": T(
+        flags=["-fno-crash-diagnostics"], requires={"signals"}, expect_crash=True
+    ),
     "expressions.cpp": T(73),
     "ms_inline_asm.cpp": T(flags=["-fasm-blocks"], requires={"x86"}),
     "2mm.c": T(requires={"posix"}),
@@ -986,6 +991,11 @@ def unresolved_node_ids(output: str) -> list[str]:
     return sorted(used_ids - defined_ids)
 
 
+def is_wasm_tool(path: str) -> bool:
+    """Return true for the loader of the WebAssembly tool, which Node runs."""
+    return Path(path).suffix == ".mjs"
+
+
 def run_tool_and_normalize(
     mode: Mode,
     path: str,
@@ -1001,7 +1011,7 @@ def run_tool_and_normalize(
 
     Args:
         mode: Either "tool" or "plugin"
-        path: Path to the tool executable or plugin shared library
+        path: Path to the tool executable, WebAssembly loader or plugin shared library
         input_file: Path to the input source file
         test_id: The test ID for address disambiguation
         inputs_dir_str: Pre-resolved inputs directory path for normalization
@@ -1017,7 +1027,8 @@ def run_tool_and_normalize(
     flags = extra_flags or []
 
     if mode == "tool":
-        cmd = [path, f"-id={test_id}"]
+        cmd = ["node", str(WASM_LAUNCHER)] if is_wasm_tool(path) else []
+        cmd += [path, f"-id={test_id}"]
         if system_header_threshold is not None:
             cmd.append(f"-system-header-threshold={system_header_threshold}")
         cmd += [input_file, "--"] + flags
@@ -1347,7 +1358,10 @@ def main():
     parser.add_argument(
         "--path",
         required=True,
-        help="Path to the clang-dumper tool executable or plugin shared library",
+        help=(
+            "Path to the clang-dumper tool executable, WebAssembly loader (.mjs, "
+            "run with Node) or plugin shared library"
+        ),
     )
     parser.add_argument(
         "--clang-path",
@@ -1511,6 +1525,10 @@ def main():
         enabled_features.add("opencl")
     if platform.machine().lower() in {"amd64", "x86_64"}:
         enabled_features.add("x86")
+    # A crash in WebAssembly throws in JavaScript instead of raising a signal, so
+    # LLVM's crash handler cannot print a stack trace
+    if not is_wasm_tool(args.path):
+        enabled_features.add("signals")
 
     global_flags = shlex.split(os.environ.get("CLANG_DUMPER_TEST_CLANG_ARGS", ""))
     global_flags.extend(args.extra_clang_arg)

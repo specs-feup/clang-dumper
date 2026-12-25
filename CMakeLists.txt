@@ -77,7 +77,7 @@ if(WIN32 AND CMAKE_CROSSCOMPILING)
         add_library(ZLIB::ZLIB INTERFACE IMPORTED)
         message(STATUS "Windows cross build: skipping host ZLIB discovery")
     endif()
-else()
+elseif(NOT EMSCRIPTEN)
     find_package(ZLIB REQUIRED)
 endif()
 # Some distributions ship LLVM with a LibEdit dependency (LLVMLineEditor target)
@@ -87,7 +87,7 @@ endif()
 # configuration. We try to locate the actual 'edit' library; if not found we
 # still create an empty interface target (rare case) which is usually fine if
 # we never link LLVMLineEditor into our final binaries.
-if(NOT TARGET LibEdit::LibEdit)
+if(NOT TARGET LibEdit::LibEdit AND NOT EMSCRIPTEN)
     find_library(LIBEDIT_LIB NAMES edit)
     if(LIBEDIT_LIB)
         add_library(LibEdit::LibEdit INTERFACE IMPORTED)
@@ -237,7 +237,7 @@ set(SOURCE_FILES
     "${ENUMS_AGGREGATED_SRC}"
     )
 
-if(NOT (WIN32 AND CMAKE_CROSSCOMPILING))
+if(NOT CMAKE_CROSSCOMPILING)
     add_library(plugin MODULE ${SOURCE_FILES} src/plugin.cpp)
     target_compile_features(plugin PRIVATE cxx_std_20)
     add_dependencies(plugin clang_enums)
@@ -248,8 +248,10 @@ target_compile_features(tool PRIVATE cxx_std_20)
 add_dependencies(tool clang_enums)
 
 target_compile_options(tool PRIVATE -ffunction-sections -fdata-sections)
-# Leave the symbol table, about 8 MiB, out of release builds
-target_link_options(tool PRIVATE "$<$<CONFIG:Release>:$<IF:$<BOOL:${APPLE}>,-Wl$<COMMA>-x,-s>>")
+if(NOT EMSCRIPTEN)
+    # Leave the symbol table, about 8 MiB, out of release builds
+    target_link_options(tool PRIVATE "$<$<CONFIG:Release>:$<IF:$<BOOL:${APPLE}>,-Wl$<COMMA>-x,-s>>")
+endif()
 
 function(clang_dumper_find_clang_archives out_var llvm_libdir)
     set(CLANG_STATIC_COMPONENTS
@@ -364,6 +366,32 @@ if(WIN32 AND CMAKE_CROSSCOMPILING)
         -Wl,--end-group
     )
     target_link_options(tool PRIVATE -static -Wl,--gc-sections -Wl,--stack,16777216)
+
+elseif(EMSCRIPTEN)
+    # The loader has the name of the .wasm file it loads built in, so build
+    # both with their release names
+    set_target_properties(tool PROPERTIES OUTPUT_NAME clang-dumper-wasm SUFFIX .mjs)
+    # The dumper throws exceptions; its LLVM libraries are built without RTTI
+    target_compile_options(tool PRIVATE -fwasm-exceptions -fno-rtti)
+    target_link_libraries(tool PRIVATE clangTooling LLVMX86AsmParser LLVMX86Desc LLVMX86Info)
+    target_link_options(tool PRIVATE
+        -fwasm-exceptions
+        -Wl,--gc-sections
+        -sMODULARIZE
+        -sEXPORT_ES6
+        -sENVIRONMENT=node,web,worker
+        # The caller writes the sources to FS and then calls callMain()
+        -sINVOKE_RUN=0
+        -sEXIT_RUNTIME=1
+        -sFORCE_FILESYSTEM
+        -sEXPORTED_RUNTIME_METHODS=FS,callMain
+        # Lets the tests read the host's headers; only active under Node
+        -lnodefs.js
+        -sALLOW_MEMORY_GROWTH
+        -sINITIAL_MEMORY=64MB
+        -sMAXIMUM_MEMORY=4GB
+        -sSTACK_SIZE=16MB
+    )
 
 else()
     message(STATUS "Configuring 'tool' for static-style linking (always enabled)")
