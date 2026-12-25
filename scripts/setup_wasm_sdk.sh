@@ -31,7 +31,7 @@ mkdir -p "${LLVM_WASM_DIR}/src"
 
 archive="${ROOT_DIR}/.deps/llvm-project-${LLVM_RELEASE}.src.tar.xz"
 if [[ ! -f "${archive}" ]]; then
-  curl -fL --retry 3 -o "${archive}" \
+  curl -fL --proto '=https' --retry 3 -o "${archive}" \
     "https://github.com/llvm/llvm-project/releases/download/llvmorg-${LLVM_RELEASE}/$(basename "${archive}")"
 fi
 echo "${LLVM_SOURCE_SHA256}  ${archive}" | sha256sum --check
