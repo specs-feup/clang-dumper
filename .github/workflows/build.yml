@@ -533,6 +533,90 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+  wasm:
+    name: WebAssembly
+    needs: generate-enums
+    runs-on: ubuntu-24.04
+    env:
+      LLVM_VERSION: ${{ needs.generate-enums.outputs.llvm-version }}
+      LLVM_CACHE_KEY: llvm-wasm-${{ hashFiles('llvm-version.env', 'scripts/setup_wasm_sdk.sh') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Download enum artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: generated-enums
+          path: src/
+
+      # The tests read the same system headers as those of the Linux x64 tool
+      - name: Install build tools and test headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang-${LLVM_VERSION} \
+            libomp-${LLVM_VERSION}-dev \
+            ninja-build
+          sudo apt-get install -y --no-install-recommends ocl-icd-opencl-dev
+
+      - name: Restore LLVM libraries
+        id: llvm_cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .deps/llvm-wasm
+          key: ${{ env.LLVM_CACHE_KEY }}
+
+      - name: Setup Emscripten and LLVM
+        run: scripts/setup_wasm_sdk.sh
+
+      # Saved before building the tool, so that a failure below does not cost
+      # another LLVM build
+      - name: Save LLVM libraries
+        if: steps.llvm_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .deps/llvm-wasm
+          key: ${{ env.LLVM_CACHE_KEY }}
+
+      - name: Build
+        run: SKIP_ENUM_GENERATION=ON scripts/build_wasm.sh
+
+      - name: Test tool
+        run: |
+          python3 test/run_tests.py --mode tool --path build-wasm/clang-dumper-wasm.mjs --enable-opencl \
+            --baseline-platform linux-x64 \
+            --failure-output-dir test/failures/wasm/tool \
+            --raw-output-dir test/raw-outputs/wasm/tool
+
+      - name: Upload failed test outputs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-test-outputs-wasm
+          path: test/failures/wasm/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload raw test outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: raw-test-outputs-wasm
+          path: test/raw-outputs/wasm/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload tool
+        uses: actions/upload-artifact@v7
+        with:
+          name: wasm-tool
+          path: |
+            build-wasm/clang-dumper-wasm.mjs
+            build-wasm/clang-dumper-wasm.wasm
+          retention-days: 1
+          if-no-files-found: error
+
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
@@ -541,6 +625,7 @@ jobs:
       - linux
       - macos
       - windows-test
+      - wasm
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -567,6 +652,12 @@ jobs:
           pattern: windows-*
           path: release-assets/
           merge-multiple: true
+
+      - name: Download WebAssembly release assets
+        uses: actions/download-artifact@v8
+        with:
+          name: wasm-tool
+          path: release-assets/
 
       - name: Download generated enums
         uses: actions/download-artifact@v8
@@ -607,6 +698,11 @@ jobs:
           def classify(filename):
               if filename == "clang-dumper-generated-enums.zip":
                   return "any", "any", "generated-enums"
+              # The loader only works with the binary of the same release
+              if filename == "clang-dumper-wasm.mjs":
+                  return "wasm", "wasm32", "wasm-loader"
+              if filename == "clang-dumper-wasm.wasm":
+                  return "wasm", "wasm32", "wasm-binary"
 
               for pattern, kind in patterns:
                   match = pattern.match(filename)

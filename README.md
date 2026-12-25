@@ -9,7 +9,8 @@ The CMakeLists.txt has two targets, `plugin` and `tool`; pass one or both to
 `cmake --build build --target ...` to select what to build.
 
 The target `tool` has been successfully built in Ubuntu and macOS (Apple
-silicon). Windows executables are cross-compiled from Linux.
+silicon). Windows executables and the WebAssembly tool are cross-compiled from
+Linux.
 
 ## Dependencies
 
@@ -26,6 +27,9 @@ sudo apt install libpolly-${LLVM_VERSION}-dev libedit-dev libzstd-dev
 
 # Required for Linux-hosted Windows cross builds
 sudo apt install curl dpkg lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools rsync tar zstd
+
+# Required for WebAssembly builds, along with Node.js 20.11 or later to run the tests
+sudo apt install curl git ninja-build xz-utils
 ```
 
 ## Windows Cross Builds
@@ -63,6 +67,66 @@ scripts/create_windows_cross_sdk_bundle.sh
 Copy the resulting SHA-256 into `WINDOWS_SDK_SHA256`, then publish with
 `scripts/publish_windows_cross_sdk_bundle.sh`. Existing asset names are never
 overwritten.
+
+## WebAssembly Build
+
+```sh
+scripts/setup_wasm_sdk.sh
+scripts/build_wasm.sh
+python3 test/run_tests.py --path build-wasm/clang-dumper-wasm.mjs --baseline-platform linux-x64
+```
+
+The first script installs Emscripten and builds the LLVM/Clang libraries from
+source, under `.deps/`. That build is slow, but only runs again when the LLVM or
+Emscripten version in `llvm-version.env` changes; delete `.deps/llvm-wasm` after
+editing its flags. CI caches the libraries.
+
+Releases include two files that only work together. Take both from the same
+release and keep their names, since the loader looks for the binary next to it:
+
+- `clang-dumper-wasm.mjs`: ES module loader (`wasm-loader` in the release manifest)
+- `clang-dumper-wasm.wasm`: binary (`wasm-binary` in the release manifest)
+
+They run in Node and in browser module workers. The target is
+`x86_64-unknown-linux-gnu`, so use the headers in
+`clang-dumper-linux-x64-includes.zip`:
+
+```js
+import createDumper from "./clang-dumper-wasm.mjs";
+
+// Compile once and reuse for every run
+const binary = await WebAssembly.compileStreaming(fetch("clang-dumper-wasm.wasm"));
+
+async function dump(source, headers, includeDirs) {
+  const stderr = [];
+  const dumper = await createDumper({
+    stdout: () => {},
+    stderr: (byte) => stderr.push(byte), // one byte at a time
+    instantiateWasm(imports, done) {
+      WebAssembly.instantiate(binary, imports).then((instance) => done(instance, binary));
+      return {};
+    },
+  });
+
+  // Absolute path -> contents, from the include package
+  for (const [path, contents] of headers) {
+    dumper.FS.mkdirTree(path.slice(0, path.lastIndexOf("/")));
+    dumper.FS.writeFile(path, contents);
+  }
+  dumper.FS.writeFile("/input.cpp", source);
+
+  // Same arguments and exit code as the native tool. includeDirs are the paths
+  // in entrypoints.txt, in order, under the folder the headers were written to.
+  const exitCode = dumper.callMain([
+    "-id=1", "-system-header-threshold=1", "/input.cpp", "--",
+    "-nostdinc", "-nostdinc++", ...includeDirs.flatMap((dir) => ["-isystem", dir]),
+  ]);
+  return { exitCode, dump: new TextDecoder().decode(new Uint8Array(stderr)) };
+}
+```
+
+Create a new instance for each run, because the dumper keeps global state, as a
+process does. If Clang crashes, `callMain` throws and the dump may be incomplete.
 
 ## Include Packages
 

@@ -21,6 +21,8 @@ load_llvm_version() {
   : "${MSYS2_ZSTD_RELEASE:?MSYS2_ZSTD_RELEASE is required in ${manifest}}"
   : "${WINDOWS_SDK_RELEASE_TAG:?WINDOWS_SDK_RELEASE_TAG is required in ${manifest}}"
   : "${WINDOWS_SDK_ASSET:?WINDOWS_SDK_ASSET is required in ${manifest}}"
+  : "${LLVM_SOURCE_SHA256:?LLVM_SOURCE_SHA256 is required in ${manifest}}"
+  : "${EMSCRIPTEN_VERSION:?EMSCRIPTEN_VERSION is required in ${manifest}}"
 
   if [[ -n "${CLANG_VERSION:-}" && "${CLANG_VERSION}" != "${LLVM_VERSION}" ]]; then
     echo "CLANG_VERSION=${CLANG_VERSION} conflicts with LLVM_VERSION=${LLVM_VERSION} from ${manifest}" >&2
