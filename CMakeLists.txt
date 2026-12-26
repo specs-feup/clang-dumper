@@ -237,16 +237,21 @@ set(SOURCE_FILES
     "${ENUMS_AGGREGATED_SRC}"
     )
 
+add_library(dumper_objects OBJECT ${SOURCE_FILES})
+target_compile_features(dumper_objects PUBLIC cxx_std_20)
+target_compile_options(dumper_objects PRIVATE -ffunction-sections -fdata-sections)
+add_dependencies(dumper_objects clang_enums)
+
 if(NOT (WIN32 AND CMAKE_CROSSCOMPILING))
-    add_library(plugin MODULE ${SOURCE_FILES} src/plugin.cpp)
-    target_compile_features(plugin PRIVATE cxx_std_20)
+    set_target_properties(dumper_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    add_library(plugin MODULE src/plugin.cpp)
+    target_link_libraries(plugin PRIVATE dumper_objects)
     add_dependencies(plugin clang_enums)
 endif()
 
-add_executable(tool ${SOURCE_FILES} src/tool.cpp src/ResourceDir.cpp)
-target_compile_features(tool PRIVATE cxx_std_20)
+add_executable(tool src/tool.cpp src/ResourceDir.cpp)
+target_link_libraries(tool PRIVATE dumper_objects)
 add_dependencies(tool clang_enums)
-
 target_compile_options(tool PRIVATE -ffunction-sections -fdata-sections)
 # Leave the symbol table, about 8 MiB, out of release builds
 target_link_options(tool PRIVATE "$<$<CONFIG:Release>:$<IF:$<BOOL:${APPLE}>,-Wl$<COMMA>-x,-s>>")
