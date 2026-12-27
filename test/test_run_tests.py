@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,7 +10,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from run_tests import (
     check_address_consistency,
+    configure_bundle_paths,
     compare_build_outputs,
+    include_flags,
     normalize_captured_output,
     normalize_static_output,
     normalize_system_source_blocks,
@@ -142,11 +146,13 @@ class NormalizeSystemSourceBlocksTest(unittest.TestCase):
 
 class NormalizeSystemPathsTest(unittest.TestCase):
     def test_normalizes_entrypoint_windows_include_archive_paths(self) -> None:
+        configure_bundle_paths("C:/a/clang-dumper/clang-dumper/custom-root")
+        self.addCleanup(configure_bundle_paths, None)
         output = "\n".join(
             [
-                r"C:\a\clang-dumper\clang-dumper\windows-includes\mingw\c++\v1\vector",
-                r"C:\a\clang-dumper\clang-dumper\windows-includes\clang\stddef.h",
-                r"C:\a\clang-dumper\clang-dumper\windows-includes\mingw\stdio.h",
+                r"C:\a\clang-dumper\clang-dumper\custom-root\mingw\c++\v1\vector",
+                r"C:\a\clang-dumper\clang-dumper\custom-root\clang\stddef.h",
+                r"C:\a\clang-dumper\clang-dumper\custom-root\mingw\stdio.h",
             ]
         )
 
@@ -155,7 +161,44 @@ class NormalizeSystemPathsTest(unittest.TestCase):
         self.assertIn("<SYSTEM_INCLUDE>/c++", normalized)
         self.assertIn("<CLANG_INCLUDE>", normalized)
         self.assertIn("<SYSTEM_INCLUDE>", normalized)
-        self.assertNotIn("windows-includes", normalized)
+        self.assertNotIn("custom-root", normalized)
+
+
+class IncludeFlagsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve() / "package"
+        for name in ("package/usr/c++", "package/Frameworks", "outside"):
+            (self.root.parent / name).mkdir(parents=True)
+
+    def flags(self, entries: object) -> list[str]:
+        (self.root / "entrypoints.json").write_text(json.dumps(entries))
+        return include_flags(self.root)
+
+    def test_preserves_flags_and_order(self) -> None:
+        self.assertEqual(
+            self.flags([["-isystem", "usr/c++"], ["-iframework", "Frameworks"], ["-isystem", "usr"]]),
+            [
+                "-isystem", str(self.root / "usr/c++"),
+                "-iframework", str(self.root / "Frameworks"),
+                "-isystem", str(self.root / "usr"),
+            ],
+        )
+
+    def test_rejects_invalid_manifests(self) -> None:
+        for entries in (
+            {"-isystem": "usr"},
+            ["usr"],
+            [["-isystem"]],
+            [["-I", "usr"]],
+            [["-isystem", 1]],
+            [["-isystem", "missing"]],
+            [["-isystem", "../outside"]],
+            [["-isystem", str(self.root / "usr")]],
+        ):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                self.flags(entries)
 
 
 class NormalizeUnsignedLongLongTest(unittest.TestCase):
