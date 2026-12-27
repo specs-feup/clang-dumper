@@ -113,7 +113,8 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "boolean.c": T(),
     "boolean.cpp": T(),
     "boolean2.c": T(),
-    "builtin_types.cl": T(requires={"opencl"}),
+    # Clang 18 does not enable half precision by default on AArch64.
+    "builtin_types.cl": T(flags=["-Xclang", "-cl-ext=+cl_khr_fp16"], requires={"opencl"}),
     "builtin_types.cpp": T(),
     "c-casts.c": T(),
     "c89.c": T(),
@@ -411,7 +412,7 @@ _DIAGNOSTIC_RE = re.compile(
     re.MULTILINE,
 )
 _INTERNAL_BUFFER_LINE_RE = re.compile(
-    r"^(<(?:built-in|command line|scratch space)>)\n\d+\n(\d+)$",
+    r"^(<(?:built-in|command line|scratch space)>|<Includes>\n\nopencl-c-base\.h)\n\d+\n(\d+)$",
     re.MULTILINE,
 )
 _ANON_DECL_NAME_RE = re.compile(r"^(\n)(\d+)(\n12\n)", re.MULTILINE)
@@ -742,6 +743,8 @@ def normalize_static_output(output: str) -> str:
         "<built-in>" in output
         or "<command line>" in output
         or "<scratch space>" in output
+        # Clang injects this header after the target-specific predefined macros.
+        or "opencl-c-base.h" in output
     ):
         output = _INTERNAL_BUFFER_LINE_RE.sub(
             r"\1\n<INTERNAL_BUFFER_LINE>\n\2", output
