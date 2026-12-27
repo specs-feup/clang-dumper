@@ -3,12 +3,13 @@
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+
+from licenses import detect
 
 # Zig 0.16.0
 ZIG_REPOSITORY = "https://codeberg.org/ziglang/zig"
@@ -16,14 +17,6 @@ ZIG_COMMIT = "24fdd5b7a4c1c8b5deb5b56756b9dbc8e08c86a8"
 ZIG_DARWIN_HEADERS = "lib/libc/include/any-darwin-any"
 # Apple headers in that directory that are not packaged: they have no open source license
 EXCLUDED_DARWIN_HEADERS = ("launch.h", "simd", "xpc")
-LICENSE_NOTICES = {
-    "Apple Public Source License": r"Apple Public Source License",
-    "Apache": r"Apache License",
-    "BSD": r"Redistribution and use in source and binary forms",
-    "MIT or ISC": r"Permission (is hereby granted, free of charge|to use, copy, modify)",
-    "zlib": r"provided .as-is., without any express or implied",
-    "public domain": r"public domain",
-}
 
 
 def output(*args):
@@ -89,11 +82,6 @@ def copy_files(paths, root, dest):
             shutil.copyfile(path, target)
 
 
-def license_notice(path):
-    text = re.sub(r"[\s*/#]+", " ", path.read_text(encoding="utf-8", errors="replace"))
-    return next((name for name, pattern in LICENSE_NOTICES.items() if re.search(pattern, text, re.I)), "NO NOTICE")
-
-
 def installed_dependencies(*roots):
     """Return installed native packages reachable through Depends and Pre-Depends, roots included."""
     # Ignoring the repository lists leaves only installed versions and providers to follow.
@@ -145,21 +133,22 @@ def macos(stage):
         licenses = stage / "licenses"
         licenses.mkdir()
         shutil.copyfile(zig / "LICENSE", licenses / "zig")
-    # These headers come without per package licenses, so list each notice. CI reports changes to
-    # the list, which has the headers without a notice first.
+    # These headers come without per package licenses, so list the licenses that each one mentions.
+    # scripts/pr_report.py reports changes to the list.
     sdk = stage / "sdk"
     notices = []
     for path in filter(Path.is_file, sdk.rglob("*")):
         name = path.relative_to(sdk)
         action = "excluded" if name.parts[0] in EXCLUDED_DARWIN_HEADERS else "packaged"
-        notices.append((license_notice(path), action, name.as_posix()))
-    notices.sort(key=lambda notice: (notice[0] != "NO NOTICE", notice))
-    (licenses / "darwin-headers.txt").write_text("".join(f"{': '.join(notice)}\n" for notice in notices),
+        text = path.read_text(encoding="utf-8", errors="replace")
+        notices.append((", ".join(detect(text)), action, name.as_posix()))
+    (licenses / "darwin-headers.txt").write_text("".join(f"{': '.join(notice)}\n" for notice in sorted(notices)),
                                                  encoding="utf-8")
     for name in EXCLUDED_DARWIN_HEADERS:
         path = sdk / name
         shutil.rmtree(path) if path.is_dir() else path.unlink()
-    shutil.copyfile(Path(__file__).parent.parent / "licenses/APSL-2.0.txt", licenses / "APSL-2.0.txt")
+    (licenses / "common-licenses").mkdir()
+    shutil.copyfile(Path(__file__).parent.parent / "licenses/APSL-2.0.txt", licenses / "common-licenses/APSL-2.0.txt")
     shutil.copyfile(llvm / "LICENSE.TXT", licenses / "llvm")
     shutil.copyfile(libomp / "LICENSE.TXT", licenses / "libomp")
     names = {

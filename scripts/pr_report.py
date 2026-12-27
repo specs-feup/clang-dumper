@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Write license changes and include package sizes to a pull request's description.
+"""Keep one comment on a pull request with its license changes and include package sizes.
 
 Usage: pr_report.py <packages-dir> <licenses-dir>
 
 Compares against the latest release, so a change shows in every pull request until it
-ships. Replaces the section written by the previous run and leaves the rest untouched.
-Needs GH_TOKEN, GH_REPO, PR_NUMBER and HEAD_SHA.
+ships. Needs GH_TOKEN, GH_REPO, PR_NUMBER, HEAD_SHA and RUN_ID.
 """
 import difflib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
-START, END = "<!-- ci-report:start -->", "<!-- ci-report:end -->"
+from licenses import LICENSES, NO_LICENSE, detect
+
+MARKER = "<!-- ci-report run="
 LICENSES_ASSET = "clang-dumper-licenses.zip"
-# GitHub rejects descriptions over 65536 characters.
+PARTS = {"tool": "executables", "includes": "header packages"}
+DARWIN = "Darwin header "
+# GitHub rejects comments over 65536 characters.
 BODY_LIMIT = 65000
 
 
@@ -45,7 +49,77 @@ def size_table(previous, current, tag):
     return "\n".join(rows)
 
 
-def license_changes(previous, current):
+def components(files):
+    """Turn a {path: text} map into {(part, component, platform): licenses, most restrictive first}.
+
+    Paths are <platform>/<part>/<component>, optionally with a file below the component.
+    """
+    texts, found = {}, {}
+    for path, text in files.items():
+        platform, part, component, *_ = path.split("/")
+        if component == "darwin-headers.txt":
+            for line in text.splitlines():
+                names, action, header = line.split(": ")
+                if action == "packaged":
+                    found[part, DARWIN + header, platform] = names.split(", ")
+        # Texts that the other files refer to, whether or not we ship anything under them
+        elif component != "common-licenses":
+            texts[part, component, platform] = texts.get((part, component, platform), "") + text
+    return found | {key: detect(text) for key, text in texts.items()}
+
+
+def describe(names):
+    """Return a short list of components, counting the Darwin headers instead of naming them."""
+    headers = sum(name.startswith(DARWIN) for name in names)
+    others = [f"`{name}`" for name in sorted(names) if not name.startswith(DARWIN)]
+    return ", ".join(others + [f"{headers} Darwin header{'s' * (headers > 1)}"] * bool(headers)) or "-"
+
+
+def license_table(files):
+    """List each component once, under the most restrictive license that it mentions."""
+    rows, sources = {}, {}
+    for path, text in sorted(files.items()):
+        sources.setdefault(tuple(path.split("/")[1:3]), text)
+    for (part, component, _), names in components(files).items():
+        rows.setdefault((min(names, key=list(LICENSES).index), part), set()).add(component)
+    lines = ["| Most restrictive license | In the executables | In the header packages |", "|---|---|---|"]
+    for name, (_, risk) in LICENSES.items():
+        cells = []
+        for part in PARTS:
+            # Packages built from the same source share one license file, so name only the first.
+            shared = {}
+            for component in sorted(rows.get((name, part), ())):
+                shared.setdefault(sources.get((part, component), DARWIN), []).append(component)
+            named = [describe(group) if group[0].startswith(DARWIN) or len(group) < 3
+                     else f"`{group[0]}` and {len(group) - 1} more with the same file" for group in shared.values()]
+            cells.append(", ".join(named) or "-")
+        if cells != ["-", "-"]:
+            lines.append(f"| {'⚠️ ' if risk else ''}{name} | {cells[0]} | {cells[1]} |")
+    return "\n".join(lines)
+
+
+def license_warnings(previous, current):
+    """Describe licenses that are new, and new components under a license that needs attention."""
+    old, new = components(previous), components(current)
+    warnings = []
+    for name, (_, risk) in LICENSES.items():
+        for part, title in PARTS.items():
+            before = {key[1] for key, names in old.items() if key[0] == part and name in names}
+            added = {key[1:]: names for key, names in new.items()
+                     if key[0] == part and name in names and key[1] not in before}
+            if not added or (before and not risk):
+                continue
+            platforms = ", ".join(sorted({platform for _, platform in added}))
+            what = "more code" if before else "**new license**"
+            named = sorted({component for component, _ in added})
+            listed = ", ".join(f"`{item}`" for item in named[:20]) if name == NO_LICENSE else describe(named)
+            if name == NO_LICENSE and len(named) > 20:
+                listed += f" and {len(named) - 20} more"
+            warnings.append(f"- **{name}** in the {title}, {what}: {listed} ({platforms}). {risk or ''}".rstrip())
+    return warnings
+
+
+def file_changes(previous, current):
     """Return a summary list and the full diff between two {path: text} maps."""
     summary, diff = [], []
     for name in sorted(previous.keys() | current.keys()):
@@ -60,15 +134,23 @@ def license_changes(previous, current):
     return summary, diff
 
 
+def alert(kind, lines):
+    return "\n".join(f"> {line}" for line in [f"[!{kind}]", *lines])
+
+
 def license_section(previous, current, tag):
+    """Return the headline, the changed files and their diff."""
     if previous is None:
-        summary = [f"- `{name}`" for name in sorted(current)]
-        return (f"**No baseline: {tag} has no `{LICENSES_ASSET}`, so changes cannot be detected.** "
-                f"These {len(summary)} license files would ship:", summary, [])
-    summary, diff = license_changes(previous, current)
-    if not summary:
-        return f"No license changes since {tag}.", [], []
-    return f"> [!WARNING]\n> **{len(summary)} license files changed since {tag}.**", summary, diff
+        return alert("WARNING", [f"**New licenses cannot be detected:** {tag} has no `{LICENSES_ASSET}` "
+                                 "to compare with."]), [], []
+    summary, diff = file_changes(previous, current)
+    warnings = license_warnings(previous, current)
+    if warnings:
+        headline = f"**Check these licenses before merging.** New since {tag}:"
+        return alert("CAUTION", [headline, "", *warnings]), summary, diff
+    if summary:
+        return f"No new licenses since {tag}, but {len(summary)} license files changed.", summary, diff
+    return f"No license changes since {tag}.", [], []
 
 
 def details(title, lines, limit, fence=False):
@@ -90,15 +172,26 @@ def details(title, lines, limit, fence=False):
     return f"<details><summary>{title}</summary>\n\n{text}\n\n</details>"
 
 
-def replace_section(body, section):
-    start, end = body.find(START), body.find(END)
-    if start != -1 and end > start:
-        return body[:start] + section + body[end + len(END):]
-    return f"{body.rstrip()}\n\n{section}".lstrip()
-
-
 def gh(*args, **kwargs):
     return subprocess.run(["gh", *args], stdout=subprocess.PIPE, check=True, **kwargs).stdout
+
+
+def publish(body):
+    """Create or update the only report comment, unless a newer run already covers the pull request."""
+    repository, number = f"repos/{os.environ['GH_REPO']}", os.environ["PR_NUMBER"]
+    pages = json.loads(gh("api", f"{repository}/issues/{number}/comments", "--paginate", "--slurp"))
+    comment = next((comment for page in pages for comment in page
+                    if comment["user"]["login"] == "github-actions[bot]" and comment["body"].startswith(MARKER)), None)
+    # Runs can finish out of order. A push moves the head before its run starts, so check it last.
+    if comment and int(re.match(rf"{MARKER}(\d+)", comment["body"])[1]) > int(os.environ["RUN_ID"]):
+        print("::notice::A newer run already reported on this pull request.")
+        return
+    if json.loads(gh("api", f"{repository}/pulls/{number}"))["head"]["sha"] != os.environ["HEAD_SHA"]:
+        print("::notice::The pull request has newer commits, whose run will report instead.")
+        return
+    method, endpoint = (("PATCH", f"{repository}/issues/comments/{comment['id']}") if comment
+                        else ("POST", f"{repository}/issues/{number}/comments"))
+    gh("api", "-X", method, endpoint, "--input", "-", "--silent", input=json.dumps({"body": body}).encode())
 
 
 def main():
@@ -116,18 +209,18 @@ def main():
                        {path.name: path.stat().st_size for path in packages.glob("*-includes.zip")}, tag)
     headline, summary, diff = license_section(previous, current, tag)
 
-    endpoint = f"repos/{os.environ['GH_REPO']}/pulls/{os.environ['PR_NUMBER']}"
-    body = json.loads(gh("api", endpoint))["body"] or ""
-
     def render(limit):
-        parts = [START, f"## CI report for {os.environ['HEAD_SHA'][:7]}", "### Licenses", headline,
-                 details("License files", summary, limit // 3), details("License diff", diff, limit * 2 // 3, True),
-                 "### Include package sizes", sizes, END]
-        return replace_section(body, "\n\n".join(filter(None, parts)))
+        return "\n\n".join(filter(None, [
+            f"{MARKER}{os.environ['RUN_ID']} -->", f"## CI report for {os.environ['HEAD_SHA'][:7]}",
+            "### Licenses", headline, license_table(current),
+            "⚠️ needs attention: conditions beyond keeping the notices, or no known license. Licenses are recognized "
+            "by their text, and the warnings also cover the less restrictive ones that a component mentions.",
+            details("Changed license files", summary, limit // 3), details("Diff", diff, limit * 2 // 3, True),
+            "### Include package sizes", sizes]))
 
-    updated = render(max(0, BODY_LIMIT - len(render(0))))
-    print(updated)
-    gh("api", "-X", "PATCH", endpoint, "--input", "-", "--silent", input=json.dumps({"body": updated}).encode())
+    body = render(max(0, BODY_LIMIT - len(render(0))))
+    print(body)
+    publish(body)
 
 
 if __name__ == "__main__":

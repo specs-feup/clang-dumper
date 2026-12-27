@@ -119,5 +119,5 @@ Every release has a `clang-dumper-licenses.zip` with the license files of the li
 linked into the executables and of the packaged headers. CI collects them from the packages
 that provide each linked library and fails if one has none.
 
-On pull requests, CI writes license changes and include package sizes since the latest
-release to the description.
+On pull requests, CI keeps one comment with the licenses we ship, any that are new or
+changed since the latest release, and the include package sizes.
