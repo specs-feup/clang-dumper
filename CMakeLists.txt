@@ -239,6 +239,7 @@ set(SOURCE_FILES
 
 add_library(dumper_objects OBJECT ${SOURCE_FILES})
 target_compile_features(dumper_objects PUBLIC cxx_std_20)
+target_precompile_headers(dumper_objects PRIVATE <clang/AST/AST.h>)
 target_compile_options(dumper_objects PRIVATE -ffunction-sections -fdata-sections)
 add_dependencies(dumper_objects clang_enums)
 
