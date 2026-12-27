@@ -130,5 +130,5 @@ the libraries that were linked into it, and fails if one has none.
 - Anything without a known license needs an entry too.
 
 On pull requests, CI keeps one comment that says whether something needs a decision and
-what changed since the latest release. The job fails until the decision is made, and so
-does a release.
+how licenses, download sizes and on-disk sizes changed since the latest release. The job
+fails until the decision is made, and so does a release.

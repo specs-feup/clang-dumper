@@ -2,6 +2,7 @@
 import re
 import sys
 import tarfile
+import zipfile
 
 # Matches the names of earlier releases too, which had bare executables and .zip headers.
 NAME = re.compile(r"clang-dumper-(?P<platform>(?:linux|macos|windows)-[^-.]+?)"
@@ -20,6 +21,19 @@ def write(stage, output):
     with tarfile.open(output, "w:xz") as archive:
         for path in sorted(stage.iterdir()):
             archive.add(path, path.name, filter=normalize)
+
+
+def disk_size(path):
+    """Return the space that a release file takes once unpacked, in the usual 4 KiB blocks."""
+    if path.name.endswith(".tar.xz"):
+        with tarfile.open(path) as archive:
+            sizes = [member.size for member in archive if member.isfile()]
+    elif path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            sizes = [member.file_size for member in archive.infolist()]
+    else:
+        sizes = [path.stat().st_size]
+    return sum(-(-size // 4096) * 4096 for size in sizes)
 
 
 def read_licenses(directory):

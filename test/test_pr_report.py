@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import archives
 import pr_report
 from licenses import NO_LICENSE, components, detect, undecided
-from pr_report import download_sizes, format_size, license_changes, render, size_report
+from pr_report import format_size, license_changes, measure, render, size_report
 
 GPL, APACHE = "General Public License", "Apache License"
 ENVIRONMENT = {"GH_REPO": "o/r", "PR_NUMBER": "1", "HEAD_SHA": "mine", "RUN_ID": "20"}
@@ -106,17 +107,40 @@ class PrReportTest(unittest.TestCase):
             with self.subTest(size=size):
                 self.assertEqual(format_size(size), expected)
 
-    def test_compares_sizes_across_archive_formats(self) -> None:
-        old = download_sizes({"clang-dumper-linux-x64": 900, "clang-dumper-linux-x64-includes.zip": 100,
-                              "clang-dumper-linux-x64-plugin.so": 5, "clang-dumper-windows-arm64.exe": 100,
-                              "clang-dumper-macos-x64": 7})
-        new = download_sizes({"clang-dumper-linux-x64.tar.xz": 400, "clang-dumper-linux-x64-includes.tar.xz": 100,
-                              "clang-dumper-windows-arm64.tar.xz": 120})
-        actions, table = size_report(old, new, "v1")
-        self.assertIn("| linux-x64 | 400 B | 100 B | 500 B | -50% |", table)
-        self.assertIn("| macos-x64 | - | - | - | no longer built |", table)
+    def test_measures_every_release_format(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "stage").mkdir()
+            for name in ("a", "b"):
+                (root / "stage" / name).write_bytes(bytes(5000))
+            files = root / "files"
+            archives.write(root / "stage", files / "clang-dumper-linux-x64-includes.tar.xz")
+            with zipfile.ZipFile(files / "clang-dumper-linux-arm64-includes.zip", "w") as archive:
+                archive.write(root / "stage/a", "a")
+            (files / "clang-dumper-windows-arm64.exe").write_bytes(bytes(1))
+            (files / "clang-dumper-linux-x64-plugin.tar.xz").touch()
+            sizes = measure(files)
+        self.assertEqual({platform: {kind: package["On disk"] for kind, package in packages.items()}
+                          for platform, packages in sizes.items()},
+                         {"linux-x64": {True: 16384}, "linux-arm64": {True: 8192}, "windows-arm64": {False: 4096}})
+        self.assertEqual(sizes["windows-arm64"][False]["Download"], 1)
+
+    def test_compares_download_and_disk_sizes(self) -> None:
+        def package(download: int, disk: int) -> dict[str, int]:
+            return {"Download": download, "On disk": disk}
+
+        actions, table = size_report(
+            {"linux-x64": {False: package(900, 900), True: package(100, 400)}, "macos-x64": {False: package(7, 7)}},
+            {"linux-x64": {False: package(400, 900), True: package(100, 600)}, "new": {False: package(1, 2)}}, "v1")
+        self.assertEqual(table.splitlines()[2:], [
+            "| linux-x64 | Download | 400 B | 100 B | 500 B | -50% |",
+            "|  | On disk | 900 B | 600 B | 1.5 kB | +15% |",
+            "| macos-x64 | | | | | no longer built |",
+            "| new | Download | 1 B | - | 1 B | new |",
+            "|  | On disk | 2 B | - | 2 B | new |",
+        ])
         self.assertEqual(len(actions), 1)
-        self.assertIn("The windows-arm64 download grew from 100 B to 120 B", actions[0])
+        self.assertIn("linux-x64 grew from 1.3 kB to 1.5 kB** (on disk)", actions[0])
 
     def test_keeps_one_comment_from_the_newest_run(self) -> None:
         def publish(comments: list[dict], head: str) -> list[str]:

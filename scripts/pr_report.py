@@ -14,11 +14,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from archives import NAME, read_licenses
+from archives import NAME, disk_size, read_licenses
 from licenses import DARWIN, LICENSES, NO_LICENSE, PARTS, components, undecided
 
 MARKER = "<!-- ci-report run="
-# Downloads that grow more than this need an explanation.
+# Sizes that grow more than this need an explanation.
 GROWTH_LIMIT = 0.10
 
 
@@ -68,32 +68,34 @@ def license_changes(old, new):
     return changes
 
 
-def download_sizes(sizes):
-    """Turn {file name: size} into {platform: {is a header package: size}}."""
+def measure(directory):
+    """Return {platform: {is a header package: {"Download": size, "On disk": size}}} for release files."""
     result = {}
-    for filename, size in sizes.items():
-        if name := NAME.fullmatch(filename):
-            result.setdefault(name["platform"], {})[bool(name["includes"])] = size
+    for path in directory.iterdir():
+        if name := NAME.fullmatch(path.name):
+            result.setdefault(name["platform"], {})[bool(name["includes"])] = {
+                "Download": path.stat().st_size, "On disk": disk_size(path)}
     return result
 
 
 def size_report(old, new, tag):
-    """Return what to do about the download sizes, and a table of them."""
+    """Return what to do about the sizes, and a table of them."""
     actions = []
-    rows = [f"| Platform | Executable | Headers | Total | Since {tag} |", "|---|---:|---:|---:|---:|"]
+    rows = [f"| Platform | Size | Executable | Headers | Total | Since {tag} |", "|---|---|---:|---:|---:|---:|"]
     for platform in sorted(old.keys() | new.keys()):
-        before, after = sum(old.get(platform, {}).values()), sum(new.get(platform, {}).values())
-        if not after:
-            change = "no longer built"
-        elif not before:
-            change = "new"
-        else:
-            change = f"{(after - before) / before:+.0%}"
-            if after > before * (1 + GROWTH_LIMIT):
-                actions.append(f"- **The {platform} download grew from {format_size(before)} to {format_size(after)}.**\n"
-                               "  **To do:** check that this is intended.")
-        cells = [format_size(new[platform][kind]) if kind in new.get(platform, {}) else "-" for kind in (False, True)]
-        rows.append(f"| {platform} | {cells[0]} | {cells[1]} | {format_size(after) if after else '-'} | {change} |")
+        if platform not in new:
+            rows.append(f"| {platform} | | | | | no longer built |")
+            continue
+        for index, size in enumerate(("Download", "On disk")):
+            before = sum(package[size] for package in old.get(platform, {}).values())
+            after = sum(package[size] for package in new[platform].values())
+            change = f"{(after - before) / before:+.0%}" if before else "new"
+            if before and after > before * (1 + GROWTH_LIMIT):
+                actions.append(f"- **{platform} grew from {format_size(before)} to {format_size(after)}** "
+                               f"({size.lower()}).\n  **To do:** check that this is intended.")
+            cells = [format_size(new[platform][kind][size]) if kind in new[platform] else "-" for kind in (False, True)]
+            rows.append(f"| {platform if index == 0 else ''} | {size} | {cells[0]} | {cells[1]} "
+                        f"| {format_size(after)} | {change} |")
     return actions, "\n".join(rows)
 
 
@@ -117,7 +119,7 @@ def render(problems, changes, sizes, tag):
         parts += [f"**License changes since {tag}:**", "\n".join(changes)]
     else:
         parts.append(f"No licenses changed since {tag}.")
-    parts += ["**Download sizes:**", table, f"<sub>For {os.environ['HEAD_SHA'][:7]}</sub>"]
+    parts += ["**Sizes:**", table, f"<sub>For {os.environ['HEAD_SHA'][:7]}</sub>"]
     return "\n\n".join(parts)
 
 
@@ -145,17 +147,15 @@ def publish(body):
 
 def main():
     archives = Path(sys.argv[1])
-    release = json.loads(gh("release", "view", "--json", "tagName,assets"))
-    tag, assets = release["tagName"], {asset["name"]: asset["size"] for asset in release["assets"]}
+    tag = json.loads(gh("release", "view", "--json", "tagName"))["tagName"]
     current = components(read_licenses(archives))
     changes = None
-    if any(NAME.fullmatch(name) and name.endswith(".tar.xz") for name in assets):
-        with tempfile.TemporaryDirectory() as directory:
-            gh("release", "download", tag, "-p", "*.tar.xz", "-D", directory)
-            changes = license_changes(components(read_licenses(Path(directory))), current)
+    with tempfile.TemporaryDirectory() as directory:
+        gh("release", "download", tag, "-D", directory)
+        if previous := read_licenses(Path(directory)):
+            changes = license_changes(components(previous), current)
+        sizes = size_report(measure(Path(directory)), measure(archives), tag)
     problems = undecided(current)
-    sizes = size_report(download_sizes(assets),
-                        download_sizes({path.name: path.stat().st_size for path in archives.iterdir()}), tag)
     body = render(problems, changes, sizes, tag)
     print(body)
     publish(body)
