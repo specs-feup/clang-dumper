@@ -3,12 +3,18 @@
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+
+# Zig 0.16.0. When updating it, check that every header still has an open source license.
+ZIG_REPOSITORY = "https://codeberg.org/ziglang/zig"
+ZIG_COMMIT = "24fdd5b7a4c1c8b5deb5b56756b9dbc8e08c86a8"
+ZIG_DARWIN_HEADERS = "lib/libc/include/any-darwin-any"
+# Apple headers in that directory without an open source license
+UNLICENSED_DARWIN_HEADERS = ["launch.h", "simd", "xpc"]
 
 
 def output(*args):
@@ -27,12 +33,12 @@ def include_flags(root):
     flags = []
     for entry in entries:
         match entry:
-            case ["-isystem" | "-iframework" as flag, str(path)] if (
+            case ["-isystem", str(path)] if (
                 not Path(path).is_absolute()
                 and (root / path).resolve().is_relative_to(root)
                 and (root / path).is_dir()
             ):
-                flags += [flag, str(root / path)]
+                flags += ["-isystem", str(root / path)]
             case _:
                 raise ValueError(f"Invalid include entrypoint: {entry!r}")
     return flags
@@ -82,23 +88,31 @@ def linux(stage, version):
 
 def macos(stage):
     llvm = Path(os.environ["LLVM_PREFIX"])
-    sdk = Path(os.environ["SDKROOT"])
+    libomp = Path(os.environ["LIBOMP_PREFIX"])
     resources = Path(output(llvm / "bin/clang", "-print-resource-dir"))
     shutil.copytree(llvm / "include/c++/v1", stage / "libcxx")
     shutil.copytree(resources / "include", stage / "clang")
-    shutil.copytree(Path(os.environ["LIBOMP_PREFIX"]) / "include", stage / "include")
-    headers = sdk / "usr/include"
-    copy_files((p for p in headers.rglob("*") if not p.is_relative_to(headers / "c++")),
-               headers, stage / "sdk")
-    # The SDK stores Headers and nested Frameworks under Versions/X and links to them
-    # from the framework root. Copy them to the root, where Clang looks them up.
-    frameworks = sdk / "System/Library/Frameworks"
-    for framework in frameworks.rglob("*.framework"):
-        public = re.sub(r"/Versions/[^/]+", "", str(framework.relative_to(frameworks)))
-        headers = framework / "Headers"
-        copy_files(headers.rglob("*"), headers, stage / "Frameworks" / public / "Headers")
-    return [("-isystem", "libcxx"), ("-isystem", "clang"), ("-isystem", "sdk"),
-            ("-iframework", "Frameworks"), ("-isystem", "include")]
+    shutil.copytree(libomp / "include", stage / "include")
+    # Apple's SDK cannot be redistributed. Zig publishes the headers of its open source parts.
+    with tempfile.TemporaryDirectory() as directory:
+        zig = Path(directory)
+        git = ["git", "-C", zig]
+        subprocess.run(["git", "init", "-q", zig], check=True)
+        subprocess.run([*git, "sparse-checkout", "set", ZIG_DARWIN_HEADERS], check=True)
+        subprocess.run([*git, "fetch", "-q", "--depth=1", "--filter=blob:none", ZIG_REPOSITORY, ZIG_COMMIT],
+                       check=True)
+        subprocess.run([*git, "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"], check=True)
+        shutil.copytree(zig / ZIG_DARWIN_HEADERS, stage / "sdk")
+        licenses = stage / "licenses"
+        licenses.mkdir()
+        shutil.copyfile(zig / "LICENSE", licenses / "zig")
+    for name in UNLICENSED_DARWIN_HEADERS:
+        path = stage / "sdk" / name
+        shutil.rmtree(path) if path.is_dir() else path.unlink()
+    shutil.copyfile(Path(__file__).parent.parent / "licenses/APSL-2.0.txt", licenses / "APSL-2.0.txt")
+    shutil.copyfile(llvm / "LICENSE.TXT", licenses / "llvm")
+    shutil.copyfile(libomp / "LICENSE.TXT", licenses / "libomp")
+    return [("-isystem", path) for path in ("libcxx", "clang", "sdk", "include")]
 
 
 def windows(stage, arch, version):
@@ -137,7 +151,7 @@ def package(args, stage):
     elif args.platform == "macos":
         entries = macos(stage)
         compiler = [Path(os.environ["LLVM_PREFIX"]) / "bin/clang++"]
-        native = ["ApplicationServices/ApplicationServices.h"]
+        native = ["sys/socket.h", "mach/mach.h"]
     else:
         entries = windows(stage, args.arch, version)
         cpu = "aarch64" if args.arch == "arm64" else "x86_64"
@@ -150,11 +164,6 @@ def package(args, stage):
     source = "".join(f"#include <{header}>\n" for header in ["thread", "omp.h", *native])
     subprocess.run([*compiler, "-nostdinc", *flags, "-std=c++17", "-fsyntax-only", "-x", "c++", "-"],
                    input=source, text=True, check=True)
-    if args.platform == "macos":
-        # Check header resolution independently of newer SDK builtins.
-        subprocess.run([*compiler, "-nostdinc", *flags, "-E", "-x", "c++", "-"],
-                       input="#include <Accelerate/Accelerate.h>\n", text=True,
-                       stdout=subprocess.DEVNULL, check=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(stage.rglob("*")):

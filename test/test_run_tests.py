@@ -169,7 +169,7 @@ class IncludeFlagsTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve() / "package"
-        for name in ("package/usr/c++", "package/Frameworks", "outside"):
+        for name in ("package/usr/c++", "outside"):
             (self.root.parent / name).mkdir(parents=True)
 
     def flags(self, entries: object) -> list[str]:
@@ -178,10 +178,9 @@ class IncludeFlagsTest(unittest.TestCase):
 
     def test_preserves_flags_and_order(self) -> None:
         self.assertEqual(
-            self.flags([["-isystem", "usr/c++"], ["-iframework", "Frameworks"], ["-isystem", "usr"]]),
+            self.flags([["-isystem", "usr/c++"], ["-isystem", "usr"]]),
             [
                 "-isystem", str(self.root / "usr/c++"),
-                "-iframework", str(self.root / "Frameworks"),
                 "-isystem", str(self.root / "usr"),
             ],
         )
@@ -192,6 +191,7 @@ class IncludeFlagsTest(unittest.TestCase):
             ["usr"],
             [["-isystem"]],
             [["-I", "usr"]],
+            [["-iframework", "usr"]],
             [["-isystem", 1]],
             [["-isystem", "missing"]],
             [["-isystem", "../outside"]],

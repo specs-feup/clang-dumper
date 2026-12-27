@@ -71,12 +71,12 @@ The packages contain the target system and compiler headers plus an `entrypoints
 file, an ordered array of Clang flag and directory pairs:
 
 ```json
-[["-isystem", "libcxx"], ["-iframework", "Frameworks"]]
+[["-isystem", "libcxx"], ["-isystem", "clang"]]
 ```
 
 Consumers should disable default includes with `-nostdinc` and pass every pair in
-order, resolving each directory against the archive root. The flag is `-isystem`
-or `-iframework`; order matters for `#include_next`.
+order, resolving each directory against the archive root. The flag is always
+`-isystem`; order matters for `#include_next`.
 
 OpenMP and Clang builtin headers are included.
 
@@ -85,14 +85,12 @@ by Clang and `opencl-clhpp-headers`, plus their installed `Depends` and
 `Pre-Depends`, resolved recursively with `apt-cache`. Clang's resource headers,
 including OpenMP, are copied separately.
 Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inventories.
-The `licenses` directory in the Linux and Windows archives holds the license files of
+The `licenses` directory in each archive holds the license files of
 the packages that provide the headers.
-macOS uses SDK system headers and the public headers of each framework, laid out as
-`Name.framework/Headers` with nested frameworks in `Name.framework/Frameworks`.
-The SDK's `Versions` directories and symlinks are not packaged. CI checks that
-Accelerate preprocesses. Clang 18 still rejects newer SDK constructs in vecLib,
-including `__builtin_verbose_trap`.
-Set `LLVM_PREFIX`, `LIBOMP_PREFIX` and `SDKROOT` as in CI.
+macOS uses the open source Darwin headers that Zig publishes, at the commit pinned in
+`scripts/package_includes.py`, without the ones that have no open source license.
+Apple's frameworks cannot be redistributed; code that uses them needs an installed SDK.
+Set `LLVM_PREFIX` and `LIBOMP_PREFIX` as in CI.
 
 CI runs the parser tests with the extracted bundle, default includes disabled
 and the flags from `entrypoints.json`.
@@ -100,7 +98,7 @@ and the flags from `entrypoints.json`.
 | Platform | C library | C++ library |
 |---|---|---|
 | Linux | glibc (`/usr/include`) | libstdc++ (distro GCC headers) |
-| macOS | Apple SDK (`SDKROOT`) | libc++ (bundled LLVM prefix) |
+| macOS | Darwin headers from Zig | libc++ (bundled LLVM prefix) |
 | Windows | MinGW-w64 (MSYS2 `clang64`/`clangarm64` sysroot) | libc++ (`-stdlib=libc++`) |
 
 ```sh
