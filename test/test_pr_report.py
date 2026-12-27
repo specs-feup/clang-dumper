@@ -53,7 +53,7 @@ class ArchivesTest(unittest.TestCase):
             (root / "stage/licenses").mkdir(parents=True)
             (root / "stage/licenses/foo").write_text("text")
             (root / "stage/clang-dumper").touch(0o700)
-            package = root / "out/clang-dumper-linux-x64.tar.xz"
+            package = root / "out/clang-dumper-linux-x64.tar.zst"
             archives.write(root / "stage", package)
             self.assertEqual(archives.read_licenses(root / "out"), {"linux-x64/tool/foo": "text"})
             first = package.read_bytes()
@@ -65,7 +65,7 @@ class ArchivesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "stage").mkdir()
-            archives.write(root / "stage", root / "clang-dumper-linux-x64.tar.xz")
+            archives.write(root / "stage", root / "clang-dumper-linux-x64.tar.zst")
             with self.assertRaises(SystemExit):
                 archives.read_licenses(root)
 
@@ -114,11 +114,11 @@ class PrReportTest(unittest.TestCase):
             for name in ("a", "b"):
                 (root / "stage" / name).write_bytes(bytes(5000))
             files = root / "files"
-            archives.write(root / "stage", files / "clang-dumper-linux-x64-includes.tar.xz")
+            archives.write(root / "stage", files / "clang-dumper-linux-x64-includes.tar.zst")
             with zipfile.ZipFile(files / "clang-dumper-linux-arm64-includes.zip", "w") as archive:
                 archive.write(root / "stage/a", "a")
             (files / "clang-dumper-windows-arm64.exe").write_bytes(bytes(1))
-            (files / "clang-dumper-linux-x64-plugin.tar.xz").touch()
+            (files / "clang-dumper-linux-x64-plugin.tar.zst").touch()
             sizes = measure(files)
         self.assertEqual({platform: {kind: package["On disk"] for kind, package in packages.items()}
                           for platform, packages in sizes.items()},

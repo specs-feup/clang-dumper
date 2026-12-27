@@ -24,6 +24,9 @@ sudo apt install python3 clang-${LLVM_VERSION} libclang-${LLVM_VERSION}-dev llvm
 # Required for building the stand-alone tool
 sudo apt install libpolly-${LLVM_VERSION}-dev libedit-dev libzstd-dev
 
+# Required for packaging releases
+sudo apt install zstd
+
 # Required for Linux-hosted Windows cross builds
 sudo apt install curl dpkg lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools rsync tar zstd
 ```
@@ -35,8 +38,8 @@ Windows builds are produced from Linux only. The Windows plugin is not built.
 ```sh
 scripts/setup_windows_cross_sdk.sh
 scripts/build_windows_cross.sh
-scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.xz
-scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.xz
+scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.zst
+scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.zst
 ```
 
 The scripts build:
@@ -104,18 +107,18 @@ and the flags from `entrypoints.json`.
 | Windows | MinGW-w64 (MSYS2 `clang64`/`clangarm64` sysroot) | libc++ (`-stdlib=libc++`) |
 
 ```sh
-scripts/package_includes.sh linux x64 dist/clang-dumper-linux-x64-includes.tar.xz
-scripts/package_includes.sh linux arm64 dist/clang-dumper-linux-arm64-includes.tar.xz
+scripts/package_includes.sh linux x64 dist/clang-dumper-linux-x64-includes.tar.zst
+scripts/package_includes.sh linux arm64 dist/clang-dumper-linux-arm64-includes.tar.zst
 
-scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.tar.xz
+scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.tar.zst
 
-scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.xz
-scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.xz
+scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.zst
+scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.zst
 ```
 
 ## Release Archives
 
-Each platform has two `.tar.xz` archives: the executable, named `clang-dumper` or
+Each platform has two `.tar.zst` archives: the executable, named `clang-dumper` or
 `clang-dumper.exe`, and the headers. Both have a `licenses` directory with the license
 files of what they contain. For the executable, `scripts/package_tool.py` finds them from
 the libraries that were linked into it, and fails if one has none.

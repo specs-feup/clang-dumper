@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packages the minimal include roots for one platform/architecture into a .tar.xz archive.
+# Packages the minimal include roots for one platform/architecture into a .tar.zst archive.
 #
 # Usage: package_includes.sh <platform> <arch> <output>
 #   platform: linux | macos | windows
