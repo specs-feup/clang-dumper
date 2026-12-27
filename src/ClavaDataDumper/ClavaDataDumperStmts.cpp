@@ -351,7 +351,6 @@ void clava::ClavaDataDumper::DumpCXXConstructExprData(
     clava::dump(E->isStdInitListInitialization());
     clava::dump(clava::CONSTRUCTION_KIND[llvm::to_underlying(
         E->getConstructionKind())]);
-    // Taken from here: http://codergears.com/Blog/?p=328
     clava::dump(
         E->isTemporaryObject(*Context, E->getConstructor()->getParent()));
     clava::dump(clava::getId(E->getConstructor(), id));

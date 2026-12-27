@@ -64,10 +64,10 @@ jobs:
         include:
           - arch: x64
             runner: ubuntu-24.04
-            include-package: clang-dumper-linux-x64-includes.zip
+            include-package: clang-dumper-linux-x64-includes.tar.zst
           - arch: arm64
             runner: ubuntu-24.04-arm
-            include-package: clang-dumper-linux-arm64-includes.zip
+            include-package: clang-dumper-linux-arm64-includes.tar.zst
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -91,7 +91,8 @@ jobs:
             libedit-dev \
             libzstd-dev \
             libxml2-dev \
-            opencl-clhpp-headers
+            opencl-clhpp-headers \
+            zstd
 
       - name: Configure
         run: |
@@ -107,22 +108,8 @@ jobs:
       - name: Package Linux includes
         run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - &report-size
-        name: Report include size vs latest release
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PACKAGE: ${{ matrix.include-package }}
-        run: |
-          previous=$(gh release view --json assets | jq -r --arg package "$PACKAGE" '.assets[] | select(.name == $package) | .size')
-          current=$(wc -c < "dist/$PACKAGE")
-          if [[ -n "$previous" ]]; then
-            printf '%s %d bytes (%+d vs latest release)\n' "$PACKAGE" "$current" "$((current - previous))" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - name: Extract includes for tests
-        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+        run: python3 scripts/archives.py "dist/${{ matrix.include-package }}" test-includes
 
       - name: Test tool
         id: test_tool
@@ -169,21 +156,21 @@ jobs:
             exit 1
           fi
 
-      - name: Stage binaries
+      - name: Package binaries
         run: |
-          mkdir -p dist
-          cp build/tool dist/clang-dumper-linux-${{ matrix.arch }}
-          cp build/libplugin.so dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
+          python3 scripts/package_tool.py build/tool build dist/clang-dumper-linux-${{ matrix.arch }}.tar.zst
+          tar -C build -cf - libplugin.so | zstd -19 -qo dist/clang-dumper-linux-${{ matrix.arch }}-plugin.tar.zst
 
       - &check-relocated-tool
         name: Check relocated tool finds installed Clang headers
         run: |
-          cd dist
-          tool="${{ matrix.include-package }}"
+          package="${{ matrix.include-package }}"
+          python3 scripts/archives.py "dist/${package/-includes/}" relocated
+          cd relocated
           clang="clang-${LLVM_VERSION}"
           if [[ "$RUNNER_OS" == macOS ]]; then clang="$LLVM_PREFIX/bin/clang"; fi
           printf '#include <stddef.h>\nsize_t n;\n' > probe.c
-          "./${tool%-includes.zip}" probe.c -- -H 2>probe.log || { cat probe.log; exit 1; }
+          ./clang-dumper probe.c -- -H 2>probe.log || { cat probe.log; exit 1; }
           # A system include alias can supply the same file even if fallback fails.
           resources=$(cd "$("$clang" -print-resource-dir)" && pwd -P)
           grep -Fx ". $resources/include/stddef.h" probe.log
@@ -192,7 +179,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}-tool
-          path: dist/clang-dumper-linux-${{ matrix.arch }}
+          path: dist/clang-dumper-linux-${{ matrix.arch }}.tar.zst
           retention-days: 1
           if-no-files-found: error
 
@@ -200,7 +187,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}-plugin
-          path: dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
+          path: dist/clang-dumper-linux-${{ matrix.arch }}-plugin.tar.zst
           retention-days: 1
           if-no-files-found: error
 
@@ -224,7 +211,7 @@ jobs:
         include:
           - arch: arm64
             runner: macos-26
-            include-package: clang-dumper-macos-arm64-includes.zip
+            include-package: clang-dumper-macos-arm64-includes.tar.zst
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -263,10 +250,8 @@ jobs:
       - name: Package macOS includes
         run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - *report-size
-
       - name: Extract includes for tests
-        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+        run: python3 scripts/archives.py "dist/${{ matrix.include-package }}" test-includes
 
       - name: Test tool
         id: test_tool
@@ -297,11 +282,10 @@ jobs:
             exit 1
           fi
 
-      - name: Stage binaries
+      - name: Package binaries
         run: |
-          mkdir -p dist
-          cp build/tool dist/clang-dumper-macos-${{ matrix.arch }}
-          cp build/libplugin.so dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
+          python3 scripts/package_tool.py build/tool build dist/clang-dumper-macos-${{ matrix.arch }}.tar.zst
+          tar -C build -cf - libplugin.so | zstd -19 -qo dist/clang-dumper-macos-${{ matrix.arch }}-plugin.tar.zst
 
       - *check-relocated-tool
 
@@ -327,7 +311,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}-tool
-          path: dist/clang-dumper-macos-${{ matrix.arch }}
+          path: dist/clang-dumper-macos-${{ matrix.arch }}.tar.zst
           retention-days: 1
           if-no-files-found: error
 
@@ -335,7 +319,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}-plugin
-          path: dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
+          path: dist/clang-dumper-macos-${{ matrix.arch }}-plugin.tar.zst
           retention-days: 1
           if-no-files-found: error
 
@@ -360,12 +344,12 @@ jobs:
         include:
           - arch: arm64
             build-dir: build-win-arm64
-            output: clang-dumper-windows-arm64.exe
-            include-package: clang-dumper-windows-arm64-includes.zip
+            output: clang-dumper-windows-arm64.tar.zst
+            include-package: clang-dumper-windows-arm64-includes.tar.zst
           - arch: x86_64
             build-dir: build-win-x86_64
-            output: clang-dumper-windows-x86_64.exe
-            include-package: clang-dumper-windows-x86_64-includes.zip
+            output: clang-dumper-windows-x86_64.tar.zst
+            include-package: clang-dumper-windows-x86_64-includes.tar.zst
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -411,15 +395,11 @@ jobs:
             exit 1
           fi
 
-      - name: Stage Windows tool
-        run: |
-          mkdir -p dist
-          cp ${{ matrix.build-dir }}/tool.exe dist/${{ matrix.output }}
+      - name: Package Windows tool
+        run: python3 scripts/package_tool.py ${{ matrix.build-dir }}/tool.exe ${{ matrix.build-dir }} dist/${{ matrix.output }}
 
       - name: Package Windows includes
         run: scripts/package_includes.sh windows ${{ matrix.arch }} dist/${{ matrix.include-package }}
-
-      - *report-size
 
       - name: Upload Windows tool
         uses: actions/upload-artifact@v7
@@ -449,14 +429,14 @@ jobs:
           - arch: arm64
             runner: windows-11-arm
             artifact: windows-arm64-tool
-            executable: clang-dumper-windows-arm64.exe
-            include-package: clang-dumper-windows-arm64-includes.zip
+            package: clang-dumper-windows-arm64.tar.zst
+            include-package: clang-dumper-windows-arm64-includes.tar.zst
             triple: aarch64-w64-mingw32
           - arch: x86_64
             runner: windows-2025
             artifact: windows-x86_64-tool
-            executable: clang-dumper-windows-x86_64.exe
-            include-package: clang-dumper-windows-x86_64-includes.zip
+            package: clang-dumper-windows-x86_64.tar.zst
+            include-package: clang-dumper-windows-x86_64-includes.tar.zst
             triple: x86_64-w64-mingw32
     steps:
       - name: Checkout
@@ -474,13 +454,20 @@ jobs:
           name: windows-${{ matrix.arch }}-includes
           path: dist/
 
+      # The ARM64 image has no zstd command. Python reads .tar.zst archives from 3.14 on.
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
       - name: Test Windows tool
         shell: bash
         env:
           PYTHONUTF8: "1"
         run: |
-          python -m zipfile -e "dist/${{ matrix.include-package }}" windows-includes
-          python test/run_tests.py --mode tool --path "dist/${{ matrix.executable }}" --jobs 1 \
+          python -m tarfile -e "dist/${{ matrix.package }}" windows-tool
+          python -m tarfile -e "dist/${{ matrix.include-package }}" windows-includes
+          python test/run_tests.py --mode tool --path windows-tool/clang-dumper.exe --jobs 1 \
             --baseline-platform windows-${{ matrix.arch }} \
             --failure-output-dir test/failures/windows-${{ matrix.arch }}/tool \
             --raw-output-dir test/raw-outputs/windows-${{ matrix.arch }}/tool \
@@ -504,6 +491,45 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+  pr-report:
+    name: PR report
+    if: github.event_name == 'pull_request'
+    needs:
+      - linux
+      - macos
+      - windows-cross
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Download executables
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-tool"
+          path: archives/
+          merge-multiple: true
+
+      - name: Download include packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-includes"
+          path: archives/
+          merge-multiple: true
+
+      # Pull requests from forks have a read-only token, so this fails instead of hiding the report.
+      - name: Update pull request comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 scripts/pr_report.py archives
+
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
@@ -518,6 +544,9 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
       - name: Download Linux release assets
         uses: actions/download-artifact@v8
         with:
@@ -552,6 +581,10 @@ jobs:
             python3 -m zipfile -c ../../release-assets/clang-dumper-generated-enums.zip .
           )
 
+      # The packages come from apt and Homebrew, so they can change after the pull request was checked.
+      - name: Check licenses
+        run: python3 scripts/licenses.py release-assets
+
       - name: Generate release manifest
         env:
           LLVM_VERSION: ${{ needs.generate-enums.outputs.llvm-version }}
@@ -567,27 +600,14 @@ jobs:
           manifest_name = "clang-dumper-release-manifest.json"
           llvm_major = int(os.environ["LLVM_VERSION"])
 
-          patterns = [
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+?)-plugin[.]so$"), "plugin"),
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+?)-includes[.]zip$"), "includes"),
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+)$"), "tool"),
-              (re.compile(r"^clang-dumper-windows-(.+?)[.]exe$"), "tool"),
-              (re.compile(r"^clang-dumper-windows-(.+?)-includes[.]zip$"), "includes"),
-          ]
+          pattern = re.compile(r"^clang-dumper-(linux|macos|windows)-([^-.]+)(?:-(plugin|includes))?[.]tar[.]zst$")
 
           def classify(filename):
               if filename == "clang-dumper-generated-enums.zip":
                   return "any", "any", "generated-enums"
 
-              for pattern, kind in patterns:
-                  match = pattern.match(filename)
-                  if not match:
-                      continue
-
-                  if filename.startswith("clang-dumper-windows-"):
-                      return "windows", match.group(1), kind
-
-                  return match.group(1), match.group(2), kind
+              if match := pattern.match(filename):
+                  return match.group(1), match.group(2), match.group(3) or "tool"
 
               raise ValueError(f"Unrecognized release asset filename: {filename}")
 
@@ -627,5 +647,6 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          prerelease: ${{ contains(github.ref_name, '-rc') }}
           files: release-assets/*
           generate_release_notes: true

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Packages the minimal include roots for one platform/architecture into a zip.
+# Packages the minimal include roots for one platform/architecture into a .tar.zst archive.
 #
-# Usage: package_includes.sh <platform> <arch> <output-zip>
+# Usage: package_includes.sh <platform> <arch> <output>
 #   platform: linux | macos | windows
 #   arch:     x64 | arm64 (linux); arm64 (macos); arm64 | x86_64 (windows)
 set -euo pipefail
