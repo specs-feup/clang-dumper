@@ -329,14 +329,6 @@ const std::string buildSourceText(const SourceManager &sm,
 }
 } // namespace
 
-/**
- * Taken from:
- * https://stackoverflow.com/questions/11083066/getting-the-source-behind-clangs-ast
- * @param Context
- * @param start
- * @param end
- * @return
- */
 const std::string clava::getSource(ASTContext *Context,
                                    SourceRange sourceRange) {
 
@@ -527,19 +519,6 @@ bool clava::isSystemHeader(const Decl *D, ASTContext *Context) {
     return fullLocation.isValid() && fullLocation.isInSystemHeader();
 }
 
-/**
- * Taken from here:
- * https://stackoverflow.com/questions/874134/find-if-string-ends-with-another-string-in-c#874160
- *
- * @param str
- * @param suffix
- * @return
- */
-static bool endsWith(const std::string &str, const std::string &suffix) {
-    return str.size() >= suffix.size() &&
-           0 == str.compare(str.size() - suffix.size(), suffix.size(), suffix);
-}
-
 const std::string clava::getQualifiedPrefix(const NamedDecl *D) {
     const std::string qualifiedName = D->getQualifiedNameAsString();
     const std::string declName = D->getDeclName().getAsString();
@@ -556,7 +535,7 @@ const std::string clava::getQualifiedPrefix(const NamedDecl *D) {
 
     // Remove decl name and :: from qualified name
     const std::string expectedSuffix = "::" + declName;
-    if (!endsWith(qualifiedName, expectedSuffix)) {
+    if (!qualifiedName.ends_with(expectedSuffix)) {
         std::string message = "ClangNodes::getQualifiedPrefix(const NamedDecl "
                               "*): Expected string '" +
                               qualifiedName + "' to have the suffix '" +
