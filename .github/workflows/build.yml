@@ -181,6 +181,19 @@ jobs:
           cp build/tool dist/clang-dumper-linux-${{ matrix.arch }}
           cp build/libplugin.so dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
 
+      - &check-relocated-tool
+        name: Check relocated tool finds installed Clang headers
+        run: |
+          cd dist
+          tool="${{ matrix.include-package }}"
+          clang="clang-${LLVM_VERSION}"
+          if [[ "$RUNNER_OS" == macOS ]]; then clang="$LLVM_PREFIX/bin/clang"; fi
+          printf '#include <stddef.h>\nsize_t n;\n' > probe.c
+          "./${tool%-includes.zip}" probe.c -- -H 2>probe.log || { cat probe.log; exit 1; }
+          # A system include alias can supply the same file even if fallback fails.
+          resources=$(cd "$("$clang" -print-resource-dir)" && pwd -P)
+          grep -Fx ". $resources/include/stddef.h" probe.log
+
       - name: Upload tool
         uses: actions/upload-artifact@v7
         with:
@@ -296,6 +309,8 @@ jobs:
           mkdir -p dist
           cp build/tool dist/clang-dumper-macos-${{ matrix.arch }}
           cp build/libplugin.so dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
+
+      - *check-relocated-tool
 
       - name: Upload failed test outputs
         if: ${{ failure() && (steps.test_tool.outcome == 'failure' || steps.test_plugin.outcome == 'failure') }}
