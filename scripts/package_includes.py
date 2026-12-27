@@ -57,7 +57,7 @@ def installed_dependencies(*roots):
     return [line for line in tree.splitlines() if not line.startswith((" ", "<")) and ":" not in line]
 
 
-def linux(stage, arch, clang):
+def linux(stage, clang):
     # Use the same libstdc++ installation and search order as the driver.
     probe = subprocess.run([clang, "-E", "-x", "c++", "-", "-v"], input="",
                            text=True, capture_output=True, check=True)
@@ -65,10 +65,8 @@ def linux(stage, arch, clang):
     usr = Path("/usr/include")
     dirs = [Path(line.strip()).resolve() for line in search.strip().splitlines()]
     version = next(p.name for p in dirs if p.parent == usr / "c++")
-    roots = [f"libstdc++-{version}-dev"]
-    if arch == "x64":
-        roots.append("opencl-clhpp-headers")
-    files = output("dpkg-query", "-L", *installed_dependencies(*roots)).splitlines()
+    packages = installed_dependencies(f"libstdc++-{version}-dev", "opencl-clhpp-headers")
+    files = output("dpkg-query", "-L", *packages).splitlines()
     copy_files(map(Path, files), usr, stage / "usr")
     resources = Path(output(clang, "-print-resource-dir")) / "include"
     shutil.copytree(resources, stage / "clang")
@@ -124,8 +122,9 @@ def package(args, stage):
     version = os.environ["LLVM_VERSION"]
     compiler = [f"clang++-{version}"]
     if args.platform == "linux":
-        entries = linux(stage, args.arch, compiler[0])
-        native = ["sys/socket.h", "crypt.h"]
+        entries = linux(stage, compiler[0])
+        compiler.append("-fopenmp")
+        native = ["sys/socket.h", "crypt.h", "CL/opencl.hpp"]
     elif args.platform == "macos":
         entries = macos(stage)
         compiler = [Path(os.environ["LLVM_PREFIX"]) / "bin/clang++"]

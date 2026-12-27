@@ -81,7 +81,7 @@ or `-iframework`; order matters for `#include_next`.
 OpenMP and Clang builtin headers are included.
 
 Linux packages the `/usr/include` files of the libstdc++ development package selected
-by Clang and, on x64, `opencl-clhpp-headers`, plus their installed `Depends` and
+by Clang and `opencl-clhpp-headers`, plus their installed `Depends` and
 `Pre-Depends`, resolved recursively with `apt-cache`. Clang's resource headers,
 including OpenMP, are copied separately.
 Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inventories.
