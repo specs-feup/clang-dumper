@@ -35,8 +35,8 @@ Windows builds are produced from Linux only. The Windows plugin is not built.
 ```sh
 scripts/setup_windows_cross_sdk.sh
 scripts/build_windows_cross.sh
-scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.zip
-scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.zip
+scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.xz
+scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.xz
 ```
 
 The scripts build:
@@ -104,20 +104,31 @@ and the flags from `entrypoints.json`.
 | Windows | MinGW-w64 (MSYS2 `clang64`/`clangarm64` sysroot) | libc++ (`-stdlib=libc++`) |
 
 ```sh
-scripts/package_includes.sh linux x64 dist/clang-dumper-linux-x64-includes.zip
-scripts/package_includes.sh linux arm64 dist/clang-dumper-linux-arm64-includes.zip
+scripts/package_includes.sh linux x64 dist/clang-dumper-linux-x64-includes.tar.xz
+scripts/package_includes.sh linux arm64 dist/clang-dumper-linux-arm64-includes.tar.xz
 
-scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.zip
+scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.tar.xz
 
-scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.zip
-scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.zip
+scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.xz
+scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.xz
 ```
 
-## Licenses
+## Release Archives
 
-Every release has a `clang-dumper-licenses.zip` with the license files of the libraries
-linked into the executables and of the packaged headers. CI collects them from the packages
-that provide each linked library and fails if one has none.
+Each platform has two `.tar.xz` archives: the executable, named `clang-dumper` or
+`clang-dumper.exe`, and the headers. Both have a `licenses` directory with the license
+files of what they contain. For the executable, `scripts/package_tool.py` finds them from
+the libraries that were linked into it, and fails if one has none.
 
-On pull requests, CI keeps one comment with the licenses we ship, any that are new or
-changed since the latest release, and the include package sizes.
+## License Checks
+
+`scripts/licenses.py` decides whether we may ship the licenses in the archives:
+
+- Header packages may contain any open source license.
+- Executables may contain permissive licenses. Others need a reviewed entry in
+  `licenses/accepted.toml`, with the reason why we can ship them.
+- Anything without a known license needs an entry too.
+
+On pull requests, CI keeps one comment that says whether something needs a decision and
+what changed since the latest release. The job fails until the decision is made, and so
+does a release.

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Collect the license files of everything one platform's release assets redistribute.
+"""Pack an executable with the license files of the libraries linked into it.
 
-Usage: collect_licenses.py <include-package> <build-dir> <output>
+Usage: package_tool.py <executable> <build-dir> <output>
 
-Writes <output>/<platform>-<arch>/includes, taken from the include package, and
-<output>/<platform>-<arch>/tool, for the libraries linked into the executable.
 The libraries come from the link itself, so a new one cannot go unnoticed: a library
 without a license file is an error.
 """
@@ -12,8 +10,10 @@ import re
 import shutil
 import subprocess
 import sys
-import zipfile
+import tempfile
 from pathlib import Path
+
+from archives import NAME, write
 
 
 def linux(build, dest):
@@ -50,20 +50,15 @@ def windows(build, dest):
 
 
 def main():
-    package, build, output = map(Path, sys.argv[1:])
-    platform, arch = re.fullmatch(r"clang-dumper-(\w+?)-(\w+)-includes\.zip", package.name).groups()
-    root = output / f"{platform}-{arch}"
-    (root / "tool").mkdir(parents=True)
-    {"linux": linux, "macos": macos, "windows": windows}[platform](build, root / "tool")
-    with zipfile.ZipFile(package) as archive:
-        for name in archive.namelist():
-            if name.startswith("licenses/") and not name.endswith("/"):
-                target = root / "includes" / name.removeprefix("licenses/")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(archive.read(name))
-    for part in ("tool", "includes"):
-        if not any(path.is_file() for path in (root / part).rglob("*")):
-            sys.exit(f"No license files found for {root.name}/{part}")
+    executable, build, output = map(Path, sys.argv[1:])
+    platform = NAME.fullmatch(output.name)["platform"].split("-")[0]
+    with tempfile.TemporaryDirectory() as directory:
+        stage = Path(directory)
+        shutil.copy(executable, stage / f"clang-dumper{executable.suffix}")
+        (stage / "licenses").mkdir()
+        {"linux": linux, "macos": macos, "windows": windows}[platform](build, stage / "licenses")
+        write(stage, output)
+    print(f"{output.name}: {output.stat().st_size:,} bytes, {executable.stat().st_size:,} unpacked")
 
 
 if __name__ == "__main__":

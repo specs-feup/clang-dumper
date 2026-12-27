@@ -1,0 +1,70 @@
+# Reviewed licenses that the rules in scripts/licenses.py would otherwise flag. CI reports
+# everything else on the pull request and fails, so add an entry only after checking that
+# we can ship the component this way. Component names can have * wildcards.
+
+[[accepted]]
+part = "tool"
+components = ["zstd", "libzstd-dev"]
+licenses = ["GPL", "LGPL"]
+reason = "zstd lets us choose between BSD and GPL, and we use it under BSD. LGPL is only mentioned in the text of the GPL."
+
+[[accepted]]
+part = "tool"
+components = ["libc6", "libc6-dev"]
+licenses = ["GPL", "LGPL"]
+reason = "We link glibc dynamically, which the LGPL allows. The GPL only covers its command line utilities."
+
+[[accepted]]
+part = "tool"
+components = ["libgcc-*-dev", "libstdc++-*-dev"]
+licenses = ["LGPL"]
+reason = "The LGPL covers libquadmath, which we do not link. libgcc and libstdc++ have the GCC runtime exception."
+
+[[accepted]]
+part = "tool"
+components = ["crt", "headers"]
+licenses = ["GPL", "LGPL"]
+reason = "In MinGW-w64, the GPL covers build tools and profiling code that we do not link. The LGPL covers headers whose use section 5 leaves unrestricted."
+
+[[accepted]]
+part = "includes"
+components = [
+    "Darwin header arm/_limits.h",
+    "Darwin header arm/_param.h",
+    "Darwin header arm/_types.h",
+    "Darwin header arm/signal.h",
+    "Darwin header mach/clock.h",
+    "Darwin header mach/clock_priv.h",
+    "Darwin header mach/host_priv.h",
+    "Darwin header mach/host_security.h",
+    "Darwin header mach/mach_host.h",
+    "Darwin header mach/mach_port.h",
+    "Darwin header mach/processor.h",
+    "Darwin header mach/processor_set.h",
+    "Darwin header mach/task.h",
+    "Darwin header mach/thread_act.h",
+    "Darwin header mach/vm_map.h",
+]
+licenses = ["No known license"]
+reason = "Published in Apple's xnu repository under the APSL, or generated from its .defs files."
+
+[[accepted]]
+part = "includes"
+components = [
+    "Darwin header Block.h",
+    "Darwin header objc/NSObjCRuntime.h",
+    "Darwin header objc/NSObject.h",
+    "Darwin header objc/objc-runtime.h",
+    "Darwin header os/clock.h",
+    "Darwin header os/workgroup_base.h",
+    "Darwin header stdint.h",
+    "Darwin header wordexp.h",
+]
+licenses = ["No known license"]
+reason = "Published in Apple's open source libclosure, objc4, libdispatch and Libc repositories."
+
+[[accepted]]
+part = "includes"
+components = ["Darwin header zconf.h"]
+licenses = ["No known license"]
+reason = "Part of zlib. It refers to the license in zlib.h, which we also ship."

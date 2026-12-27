@@ -64,10 +64,10 @@ jobs:
         include:
           - arch: x64
             runner: ubuntu-24.04
-            include-package: clang-dumper-linux-x64-includes.zip
+            include-package: clang-dumper-linux-x64-includes.tar.xz
           - arch: arm64
             runner: ubuntu-24.04-arm
-            include-package: clang-dumper-linux-arm64-includes.zip
+            include-package: clang-dumper-linux-arm64-includes.tar.xz
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -107,21 +107,8 @@ jobs:
       - name: Package Linux includes
         run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - &collect-licenses
-        name: Collect license files
-        run: python3 scripts/collect_licenses.py "dist/${{ matrix.include-package }}" "${{ matrix.build-dir || 'build' }}" licenses-out
-
-      - &upload-licenses
-        name: Upload license files
-        uses: actions/upload-artifact@v7
-        with:
-          name: licenses-${{ matrix.include-package }}
-          path: licenses-out/
-          retention-days: 7
-          if-no-files-found: error
-
       - name: Extract includes for tests
-        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+        run: python3 -m tarfile -e "dist/${{ matrix.include-package }}" test-includes
 
       - name: Test tool
         id: test_tool
@@ -168,21 +155,21 @@ jobs:
             exit 1
           fi
 
-      - name: Stage binaries
+      - name: Package binaries
         run: |
-          mkdir -p dist
-          cp build/tool dist/clang-dumper-linux-${{ matrix.arch }}
-          cp build/libplugin.so dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
+          python3 scripts/package_tool.py build/tool build dist/clang-dumper-linux-${{ matrix.arch }}.tar.xz
+          tar -C build -cJf dist/clang-dumper-linux-${{ matrix.arch }}-plugin.tar.xz libplugin.so
 
       - &check-relocated-tool
         name: Check relocated tool finds installed Clang headers
         run: |
-          cd dist
-          tool="${{ matrix.include-package }}"
+          package="${{ matrix.include-package }}"
+          python3 -m tarfile -e "dist/${package/-includes/}" relocated
+          cd relocated
           clang="clang-${LLVM_VERSION}"
           if [[ "$RUNNER_OS" == macOS ]]; then clang="$LLVM_PREFIX/bin/clang"; fi
           printf '#include <stddef.h>\nsize_t n;\n' > probe.c
-          "./${tool%-includes.zip}" probe.c -- -H 2>probe.log || { cat probe.log; exit 1; }
+          ./clang-dumper probe.c -- -H 2>probe.log || { cat probe.log; exit 1; }
           # A system include alias can supply the same file even if fallback fails.
           resources=$(cd "$("$clang" -print-resource-dir)" && pwd -P)
           grep -Fx ". $resources/include/stddef.h" probe.log
@@ -191,7 +178,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}-tool
-          path: dist/clang-dumper-linux-${{ matrix.arch }}
+          path: dist/clang-dumper-linux-${{ matrix.arch }}.tar.xz
           retention-days: 1
           if-no-files-found: error
 
@@ -199,7 +186,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}-plugin
-          path: dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
+          path: dist/clang-dumper-linux-${{ matrix.arch }}-plugin.tar.xz
           retention-days: 1
           if-no-files-found: error
 
@@ -223,7 +210,7 @@ jobs:
         include:
           - arch: arm64
             runner: macos-26
-            include-package: clang-dumper-macos-arm64-includes.zip
+            include-package: clang-dumper-macos-arm64-includes.tar.xz
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -262,12 +249,8 @@ jobs:
       - name: Package macOS includes
         run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - *collect-licenses
-
-      - *upload-licenses
-
       - name: Extract includes for tests
-        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+        run: python3 -m tarfile -e "dist/${{ matrix.include-package }}" test-includes
 
       - name: Test tool
         id: test_tool
@@ -298,11 +281,10 @@ jobs:
             exit 1
           fi
 
-      - name: Stage binaries
+      - name: Package binaries
         run: |
-          mkdir -p dist
-          cp build/tool dist/clang-dumper-macos-${{ matrix.arch }}
-          cp build/libplugin.so dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
+          python3 scripts/package_tool.py build/tool build dist/clang-dumper-macos-${{ matrix.arch }}.tar.xz
+          tar -C build -cJf dist/clang-dumper-macos-${{ matrix.arch }}-plugin.tar.xz libplugin.so
 
       - *check-relocated-tool
 
@@ -328,7 +310,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}-tool
-          path: dist/clang-dumper-macos-${{ matrix.arch }}
+          path: dist/clang-dumper-macos-${{ matrix.arch }}.tar.xz
           retention-days: 1
           if-no-files-found: error
 
@@ -336,7 +318,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: macos-${{ matrix.arch }}-plugin
-          path: dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
+          path: dist/clang-dumper-macos-${{ matrix.arch }}-plugin.tar.xz
           retention-days: 1
           if-no-files-found: error
 
@@ -361,12 +343,12 @@ jobs:
         include:
           - arch: arm64
             build-dir: build-win-arm64
-            output: clang-dumper-windows-arm64.exe
-            include-package: clang-dumper-windows-arm64-includes.zip
+            output: clang-dumper-windows-arm64.tar.xz
+            include-package: clang-dumper-windows-arm64-includes.tar.xz
           - arch: x86_64
             build-dir: build-win-x86_64
-            output: clang-dumper-windows-x86_64.exe
-            include-package: clang-dumper-windows-x86_64-includes.zip
+            output: clang-dumper-windows-x86_64.tar.xz
+            include-package: clang-dumper-windows-x86_64-includes.tar.xz
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -412,17 +394,11 @@ jobs:
             exit 1
           fi
 
-      - name: Stage Windows tool
-        run: |
-          mkdir -p dist
-          cp ${{ matrix.build-dir }}/tool.exe dist/${{ matrix.output }}
+      - name: Package Windows tool
+        run: python3 scripts/package_tool.py ${{ matrix.build-dir }}/tool.exe ${{ matrix.build-dir }} dist/${{ matrix.output }}
 
       - name: Package Windows includes
         run: scripts/package_includes.sh windows ${{ matrix.arch }} dist/${{ matrix.include-package }}
-
-      - *collect-licenses
-
-      - *upload-licenses
 
       - name: Upload Windows tool
         uses: actions/upload-artifact@v7
@@ -452,14 +428,14 @@ jobs:
           - arch: arm64
             runner: windows-11-arm
             artifact: windows-arm64-tool
-            executable: clang-dumper-windows-arm64.exe
-            include-package: clang-dumper-windows-arm64-includes.zip
+            package: clang-dumper-windows-arm64.tar.xz
+            include-package: clang-dumper-windows-arm64-includes.tar.xz
             triple: aarch64-w64-mingw32
           - arch: x86_64
             runner: windows-2025
             artifact: windows-x86_64-tool
-            executable: clang-dumper-windows-x86_64.exe
-            include-package: clang-dumper-windows-x86_64-includes.zip
+            package: clang-dumper-windows-x86_64.tar.xz
+            include-package: clang-dumper-windows-x86_64-includes.tar.xz
             triple: x86_64-w64-mingw32
     steps:
       - name: Checkout
@@ -482,8 +458,9 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: |
-          python -m zipfile -e "dist/${{ matrix.include-package }}" windows-includes
-          python test/run_tests.py --mode tool --path "dist/${{ matrix.executable }}" --jobs 1 \
+          python -m tarfile -e "dist/${{ matrix.package }}" windows-tool
+          python -m tarfile -e "dist/${{ matrix.include-package }}" windows-includes
+          python test/run_tests.py --mode tool --path windows-tool/clang-dumper.exe --jobs 1 \
             --baseline-platform windows-${{ matrix.arch }} \
             --failure-output-dir test/failures/windows-${{ matrix.arch }}/tool \
             --raw-output-dir test/raw-outputs/windows-${{ matrix.arch }}/tool \
@@ -522,18 +499,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Download executables
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-tool"
+          path: archives/
+          merge-multiple: true
+
       - name: Download include packages
         uses: actions/download-artifact@v8
         with:
           pattern: "*-includes"
-          path: packages/
-          merge-multiple: true
-
-      - name: Download license files
-        uses: actions/download-artifact@v8
-        with:
-          pattern: licenses-*
-          path: licenses-out/
+          path: archives/
           merge-multiple: true
 
       # Pull requests from forks have a read-only token, so this fails instead of hiding the report.
@@ -544,7 +521,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           RUN_ID: ${{ github.run_id }}
-        run: python3 scripts/pr_report.py packages licenses-out
+        run: python3 scripts/pr_report.py archives
 
   release:
     name: Release
@@ -560,6 +537,9 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
       - name: Download Linux release assets
         uses: actions/download-artifact@v8
         with:
@@ -594,19 +574,9 @@ jobs:
             python3 -m zipfile -c ../../release-assets/clang-dumper-generated-enums.zip .
           )
 
-      - name: Download license files
-        uses: actions/download-artifact@v8
-        with:
-          pattern: licenses-*
-          path: release-staging/licenses/
-          merge-multiple: true
-
-      - name: Package license files for release
-        run: |
-          (
-            cd release-staging/licenses
-            python3 -m zipfile -c ../../release-assets/clang-dumper-licenses.zip *
-          )
+      # The packages come from apt and Homebrew, so they can change after the pull request was checked.
+      - name: Check licenses
+        run: python3 scripts/licenses.py release-assets
 
       - name: Generate release manifest
         env:
@@ -623,29 +593,14 @@ jobs:
           manifest_name = "clang-dumper-release-manifest.json"
           llvm_major = int(os.environ["LLVM_VERSION"])
 
-          patterns = [
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+?)-plugin[.]so$"), "plugin"),
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+?)-includes[.]zip$"), "includes"),
-              (re.compile(r"^clang-dumper-(linux|macos)-(.+)$"), "tool"),
-              (re.compile(r"^clang-dumper-windows-(.+?)[.]exe$"), "tool"),
-              (re.compile(r"^clang-dumper-windows-(.+?)-includes[.]zip$"), "includes"),
-          ]
+          pattern = re.compile(r"^clang-dumper-(linux|macos|windows)-([^-.]+)(?:-(plugin|includes))?[.]tar[.]xz$")
 
           def classify(filename):
               if filename == "clang-dumper-generated-enums.zip":
                   return "any", "any", "generated-enums"
-              if filename == "clang-dumper-licenses.zip":
-                  return "any", "any", "licenses"
 
-              for pattern, kind in patterns:
-                  match = pattern.match(filename)
-                  if not match:
-                      continue
-
-                  if filename.startswith("clang-dumper-windows-"):
-                      return "windows", match.group(1), kind
-
-                  return match.group(1), match.group(2), kind
+              if match := pattern.match(filename):
+                  return match.group(1), match.group(2), match.group(3) or "tool"
 
               raise ValueError(f"Unrecognized release asset filename: {filename}")
 

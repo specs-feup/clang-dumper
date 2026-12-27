@@ -7,9 +7,9 @@ import shutil
 import subprocess
 import tempfile
 import time
-import zipfile
 from pathlib import Path
 
+from archives import write
 from licenses import detect
 
 # Zig 0.16.0
@@ -224,13 +224,9 @@ def package(args, stage):
     source = "".join(f"#include <{header}>\n" for header in ["thread", "omp.h", *native])
     subprocess.run([*compiler, "-nostdinc", *flags, "-std=c++17", "-fsyntax-only", "-x", "c++", "-"],
                    input=source, text=True, check=True)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(stage.rglob("*")):
-            if path.is_file():
-                archive.write(path, path.relative_to(stage))
-        unpacked = sum(info.file_size for info in archive.infolist())
-    print(f"{args.output.name}: {args.output.stat().st_size:,} bytes compressed, {unpacked:,} unpacked")
+    unpacked = sum(path.stat().st_size for path in stage.rglob("*") if path.is_file())
+    write(stage, args.output)
+    print(f"{args.output.name}: {args.output.stat().st_size:,} bytes, {unpacked:,} unpacked")
 
 
 if __name__ == "__main__":
