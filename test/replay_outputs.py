@@ -18,6 +18,7 @@ from typing import Optional
 from run_tests import (
     TestStatus,
     check_address_consistency,
+    configure_bundle_paths,
     compare_normalized_outputs,
     normalize_captured_lines,
     platform_expected_dir,
@@ -251,7 +252,9 @@ def main() -> None:
 
     results: dict[str, tuple[str, str]] = {}
 
-    with ProcessPoolExecutor(max_workers=num_workers) as executor:
+    with ProcessPoolExecutor(
+        max_workers=num_workers, initializer=configure_bundle_paths, initargs=(manifest.get("include_root"),)
+    ) as executor:
         future_to_raw_file = {
             executor.submit(
                 replay_raw_file,

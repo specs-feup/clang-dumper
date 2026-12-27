@@ -67,13 +67,33 @@ overwritten.
 ## Include Packages
 
 Release builds also publish include packages for each supported OS/architecture.
-The packages contain the minimal copied include roots plus an `entrypoints.txt`
-file. Consumers should pass each path listed in `entrypoints.txt`, in order, as
-an include root relative to the archive root.
+The packages contain the target system and compiler headers plus an `entrypoints.json`
+file, an ordered array of Clang flag and directory pairs:
 
-OpenMP headers are included when available.
+```json
+[["-isystem", "libcxx"], ["-iframework", "Frameworks"]]
+```
 
-Each package ships the headers reported by `clang++ -E -x c++ - -v` for that platform, plus the OpenMP `omp.h` when found:
+Consumers should disable default includes with `-nostdinc` and pass every pair in
+order, resolving each directory against the archive root. The flag is `-isystem`
+or `-iframework`; order matters for `#include_next`.
+
+OpenMP and Clang builtin headers are included.
+
+Linux packages the `/usr/include` files of the libstdc++ development package selected
+by Clang and, on x64, `opencl-clhpp-headers`, plus their installed `Depends` and
+`Pre-Depends`, resolved recursively with `apt-cache`. Clang's resource headers,
+including OpenMP, are copied separately.
+Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inventories.
+macOS uses SDK system headers and the public headers of each framework, laid out as
+`Name.framework/Headers` with nested frameworks in `Name.framework/Frameworks`.
+The SDK's `Versions` directories and symlinks are not packaged. CI checks that
+Accelerate preprocesses. Clang 18 still rejects newer SDK constructs in vecLib,
+including `__builtin_verbose_trap`.
+Set `LLVM_PREFIX`, `LIBOMP_PREFIX` and `SDKROOT` as in CI.
+
+CI runs the parser tests with the extracted bundle, default includes disabled
+and the flags from `entrypoints.json`.
 
 | Platform | C library | C++ library |
 |---|---|---|
@@ -90,22 +110,3 @@ scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.z
 scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.zip
 scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.zip
 ```
-
-# Creating 'include' packages
-
-Clava ships with pre-assembled stdlibc/c++ for several OS (Windows, Linux and macOS).
-For non-Windows packages, choose a reference system, install Clang in the same version as the dumper, and check which include folders Clang uses for C++:
-
-```
-clang++ -E -x c++ - -v </dev/null
-```
-
-Then, starting with a new, empty folder, copy each include folder to this folder, following the order by which it is listed, and creating folders that also follow this order:
-
-```
-01-libcxx
-02-libc
-...
-```
-
-Finally, zip this folder. The copied include folders should appear in the root of the zip

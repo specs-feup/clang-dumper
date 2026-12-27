@@ -110,13 +110,34 @@ jobs:
       - name: Build
         run: cmake --build build --target tool plugin --parallel
 
+      - name: Package Linux includes
+        run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
+
+      - &report-size
+        name: Report include size vs latest release
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ matrix.include-package }}
+        run: |
+          previous=$(gh release view --json assets | jq -r --arg package "$PACKAGE" '.assets[] | select(.name == $package) | .size')
+          current=$(wc -c < "dist/$PACKAGE")
+          if [[ -n "$previous" ]]; then
+            printf '%s %d bytes (%+d vs latest release)\n' "$PACKAGE" "$current" "$((current - previous))" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Extract includes for tests
+        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+
       - name: Test tool
         id: test_tool
         run: |
           python3 test/run_tests.py --mode tool --path build/tool ${{ matrix.feature-args }} \
             --baseline-platform linux-${{ matrix.arch }} \
             --failure-output-dir test/failures/linux-${{ matrix.arch }}/tool \
-            --raw-output-dir test/raw-outputs/linux-${{ matrix.arch }}/tool
+            --raw-output-dir test/raw-outputs/linux-${{ matrix.arch }}/tool \
+            --include-root test-includes
 
       - name: Test plugin
         id: test_plugin
@@ -125,7 +146,8 @@ jobs:
           python3 test/run_tests.py --mode plugin --path build/libplugin.so --clang-path clang-${LLVM_VERSION} ${{ matrix.feature-args }} \
             --baseline-platform linux-${{ matrix.arch }} \
             --failure-output-dir test/failures/linux-${{ matrix.arch }}/plugin \
-            --raw-output-dir test/raw-outputs/linux-${{ matrix.arch }}/plugin
+            --raw-output-dir test/raw-outputs/linux-${{ matrix.arch }}/plugin \
+            --include-root test-includes
 
       - name: Upload failed test outputs
         if: ${{ failure() && (steps.test_tool.outcome == 'failure' || steps.test_plugin.outcome == 'failure') }}
@@ -158,21 +180,6 @@ jobs:
           mkdir -p dist
           cp build/tool dist/clang-dumper-linux-${{ matrix.arch }}
           cp build/libplugin.so dist/clang-dumper-linux-${{ matrix.arch }}-plugin.so
-
-      - name: Package Linux includes
-        run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
-
-      - name: Check Linux include package
-        run: |
-          python3 - <<'PY' "dist/${{ matrix.include-package }}"
-          import sys, zipfile
-          archive_path = sys.argv[1]
-          with zipfile.ZipFile(archive_path) as archive:
-              names = archive.namelist()
-          if not any(name.endswith("/omp.h") or name == "omp.h" for name in names):
-              raise SystemExit("include package is missing omp.h")
-          print({"omp.h": True})
-          PY
 
       - name: Upload tool
         uses: actions/upload-artifact@v7
@@ -227,11 +234,9 @@ jobs:
           brew install llvm@${LLVM_VERSION} libomp zstd
           LLVM_PREFIX="$(brew --prefix llvm@${LLVM_VERSION})"
           LIBOMP_PREFIX="$(brew --prefix libomp)"
-          CLANG_RESOURCE_DIR="$("${LLVM_PREFIX}/bin/clang" -print-resource-dir)"
           echo "LLVM_PREFIX=${LLVM_PREFIX}" >> "$GITHUB_ENV"
           echo "LIBOMP_PREFIX=${LIBOMP_PREFIX}" >> "$GITHUB_ENV"
           echo "${LLVM_PREFIX}/bin" >> "$GITHUB_PATH"
-          echo "CLANG_RESOURCE_DIR=${CLANG_RESOURCE_DIR}" >> "$GITHUB_ENV"
           echo "SDKROOT=$(xcrun --show-sdk-path)" >> "$GITHUB_ENV"
 
       - name: Configure
@@ -249,6 +254,14 @@ jobs:
       - name: Build
         run: cmake --build build --target tool plugin --parallel
 
+      - name: Package macOS includes
+        run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
+
+      - *report-size
+
+      - name: Extract includes for tests
+        run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
+
       - name: Test tool
         id: test_tool
         run: |
@@ -256,14 +269,7 @@ jobs:
             --baseline-platform macos-${{ matrix.arch }} \
             --failure-output-dir test/failures/macos-${{ matrix.arch }}/tool \
             --raw-output-dir test/raw-outputs/macos-${{ matrix.arch }}/tool \
-            --extra-clang-arg="-isysroot" \
-            --extra-clang-arg="${SDKROOT}" \
-            --extra-clang-arg="-nostdinc++" \
-            --extra-clang-arg="-isystem" \
-            --extra-clang-arg="${LLVM_PREFIX}/include/c++/v1" \
-            --extra-clang-arg="-isystem" \
-            --extra-clang-arg="${LIBOMP_PREFIX}/include" \
-            --extra-clang-arg="-resource-dir=${CLANG_RESOURCE_DIR}"
+            --include-root test-includes
 
       - name: Test plugin
         id: test_plugin
@@ -273,14 +279,7 @@ jobs:
             --baseline-platform macos-${{ matrix.arch }} \
             --failure-output-dir test/failures/macos-${{ matrix.arch }}/plugin \
             --raw-output-dir test/raw-outputs/macos-${{ matrix.arch }}/plugin \
-            --extra-clang-arg="-isysroot" \
-            --extra-clang-arg="${SDKROOT}" \
-            --extra-clang-arg="-nostdinc++" \
-            --extra-clang-arg="-isystem" \
-            --extra-clang-arg="${LLVM_PREFIX}/include/c++/v1" \
-            --extra-clang-arg="-isystem" \
-            --extra-clang-arg="${LIBOMP_PREFIX}/include" \
-            --extra-clang-arg="-resource-dir=${CLANG_RESOURCE_DIR}"
+            --include-root test-includes
 
       - name: Check tool runtime dependencies
         if: ${{ steps.test_tool.outcome == 'success' && steps.test_plugin.outcome == 'success' }}
@@ -297,20 +296,6 @@ jobs:
           mkdir -p dist
           cp build/tool dist/clang-dumper-macos-${{ matrix.arch }}
           cp build/libplugin.so dist/clang-dumper-macos-${{ matrix.arch }}-plugin.so
-
-      - name: Package macOS includes
-        run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
-
-      - name: Check macOS include package
-        run: |
-          python3 - <<'PY' "dist/${{ matrix.include-package }}"
-          import sys, zipfile
-          with zipfile.ZipFile(sys.argv[1]) as archive:
-              names = archive.namelist()
-          if not any(name.endswith("/omp.h") or name == "omp.h" for name in names):
-              raise SystemExit("include package is missing omp.h")
-          print("omp.h found")
-          PY
 
       - name: Upload failed test outputs
         if: ${{ failure() && (steps.test_tool.outcome == 'failure' || steps.test_plugin.outcome == 'failure') }}
@@ -426,16 +411,7 @@ jobs:
       - name: Package Windows includes
         run: scripts/package_includes.sh windows ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - name: Check Windows include package
-        run: |
-          python3 - <<'PY' "dist/${{ matrix.include-package }}"
-          import sys, zipfile
-          with zipfile.ZipFile(sys.argv[1]) as archive:
-              names = archive.namelist()
-          if not any(name.endswith("/omp.h") or name == "omp.h" for name in names):
-              raise SystemExit("include package is missing omp.h")
-          print("omp.h found")
-          PY
+      - *report-size
 
       - name: Upload Windows tool
         uses: actions/upload-artifact@v7
@@ -496,24 +472,11 @@ jobs:
           PYTHONUTF8: "1"
         run: |
           python -m zipfile -e "dist/${{ matrix.include-package }}" windows-includes
-          INCLUDE_ROOT="$(pwd -W)/windows-includes"
-          INCLUDE_ARGS=(
-            --extra-clang-arg="--target=${{ matrix.triple }}"
-            --extra-clang-arg="-Wno-unused-command-line-argument"
-            --extra-clang-arg="-nostdinc"
-            --extra-clang-arg="-nostdinc++"
-          )
-
-          while IFS= read -r include_path; do
-            INCLUDE_ARGS+=(--extra-clang-arg="-isystem")
-            INCLUDE_ARGS+=(--extra-clang-arg "${INCLUDE_ROOT}/${include_path}")
-          done < windows-includes/entrypoints.txt
-
           python test/run_tests.py --mode tool --path "dist/${{ matrix.executable }}" --jobs 1 \
             --baseline-platform windows-${{ matrix.arch }} \
             --failure-output-dir test/failures/windows-${{ matrix.arch }}/tool \
             --raw-output-dir test/raw-outputs/windows-${{ matrix.arch }}/tool \
-            "${INCLUDE_ARGS[@]}"
+            --include-root windows-includes --extra-clang-arg="--target=${{ matrix.triple }}"
 
       - name: Upload failed test outputs
         if: failure()

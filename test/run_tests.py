@@ -28,6 +28,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Literal, Optional, get_args
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from package_includes import include_flags
+
 # Type alias for mode
 Mode = Literal["tool", "plugin"]
 
@@ -274,14 +277,6 @@ _SYSTEM_PATH_PATTERNS: list[tuple[str, str]] = [
     # Windows: Custom LLVM installation paths (e.g., CI environments)
     (r"[A-Za-z]:[/\\]llvm[/\\]lib[/\\]clang[/\\][\d.]+[/\\]include", CLANG_INCLUDE_PLACEHOLDER),
 
-    # Windows packaged include bundles used by CI and releases.
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]01-libcxx", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]02-clang", CLANG_INCLUDE_PLACEHOLDER),
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]03-mingw", SYSTEM_INCLUDE_PLACEHOLDER),
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]mingw[/\\]c\+\+[/\\]v1", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]clang", CLANG_INCLUDE_PLACEHOLDER),
-    (r"[A-Za-z]:[/\\][^\r\n]*[/\\]windows-includes[/\\]mingw", SYSTEM_INCLUDE_PLACEHOLDER),
-
     # ==================== GCC HEADERS ====================
     # Linux: GCC's libstdc++ headers are often reported through a target-triple
     # relative path rooted under /usr/lib/gcc.
@@ -334,7 +329,7 @@ _SYSTEM_PATH_PATTERNS: list[tuple[str, str]] = [
 
 # Build a single combined regex pattern at module load time for performance
 # Each pattern becomes a named group, and we use a lookup table for replacements
-def _build_combined_pattern() -> tuple[re.Pattern[str], dict[str, str]]:
+def _build_combined_pattern(patterns=_SYSTEM_PATH_PATTERNS) -> tuple[re.Pattern[str], dict[str, str]]:
     """
     Build a single combined regex from all system path patterns AND address pattern.
     This enables single-pass normalization for better performance on large outputs.
@@ -346,7 +341,7 @@ def _build_combined_pattern() -> tuple[re.Pattern[str], dict[str, str]]:
     group_map = {}
     
     # Add system path patterns first (more specific, should match before generic patterns)
-    for i, (pattern, replacement) in enumerate(_SYSTEM_PATH_PATTERNS):
+    for i, (pattern, replacement) in enumerate(patterns):
         group_name = f"syspath{i}"
         groups.append(f"(?P<{group_name}>{pattern})")
         group_map[group_name] = replacement
@@ -364,6 +359,22 @@ def _build_combined_pattern() -> tuple[re.Pattern[str], dict[str, str]]:
 
 # Pre-compiled at module load time
 _UNIFIED_REGEX, _UNIFIED_REPLACEMENTS = _build_combined_pattern()
+
+def configure_bundle_paths(include_root: Optional[str]):
+    """Compile the selected bundle paths once in each test worker."""
+    global _UNIFIED_REGEX, _UNIFIED_REPLACEMENTS
+    if not include_root:
+        _UNIFIED_REGEX, _UNIFIED_REPLACEMENTS = _build_combined_pattern()
+        return
+    root = re.escape(include_root).replace("/", r"[/\\]")
+    _UNIFIED_REGEX, _UNIFIED_REPLACEMENTS = _build_combined_pattern([
+        (root + r"[/\\]clang", CLANG_INCLUDE_PLACEHOLDER),
+        (root + r"[/\\](?:libcxx|mingw[/\\]c\+\+[/\\]v1|usr/(?:[^/]+-linux-gnu/)?c\+\+/\d+)", SYSTEM_INCLUDE_PLACEHOLDER + "/c++"),
+        (root + r"/sdk/arm", SYSTEM_INCLUDE_PLACEHOLDER + "/arch"),
+        (root + r"[/\\](?:usr(?:/[^/]+-linux-gnu)?|sdk|include|mingw)", SYSTEM_INCLUDE_PLACEHOLDER),
+        *_SYSTEM_PATH_PATTERNS,
+    ])
+
 
 # Line offsets (0-indexed from <Compiler Instance Data>) for platform-specific type widths
 # These widths can differ between platforms and need normalization
@@ -1432,6 +1443,7 @@ def main():
         ),
     )
 
+    parser.add_argument("--include-root", type=Path, help="Extracted include package")
     args = parser.parse_args()
 
     # Validate plugin mode requirements
@@ -1513,6 +1525,10 @@ def main():
         enabled_features.add("x86")
 
     global_flags = shlex.split(os.environ.get("CLANG_DUMPER_TEST_CLANG_ARGS", ""))
+    root = args.include_root.resolve() if args.include_root else None
+    include_root = root.as_posix() if root else None
+    if root:
+        global_flags.extend(["-nostdinc", *include_flags(root)])
     global_flags.extend(args.extra_clang_arg)
 
     # Discover and run tests
@@ -1549,6 +1565,7 @@ def main():
             "format": 1,
             "mode": args.mode,
             "inputs_dir": inputs_dir_str,
+            "include_root": include_root,
             "enabled_features": sorted(enabled_features),
             "extra_clang_args": global_flags,
             "system_header_threshold": args.system_header_threshold,
@@ -1612,7 +1629,9 @@ def main():
     # Results are collected and printed in original test order for predictable output
     results: dict[str, tuple[str, str]] = {}
 
-    with ProcessPoolExecutor(max_workers=num_workers) as executor:
+    with ProcessPoolExecutor(
+        max_workers=num_workers, initializer=configure_bundle_paths, initargs=(include_root,)
+    ) as executor:
         # Submit all tests
         future_to_test = {
             executor.submit(

@@ -32,21 +32,6 @@ download_sdk_bundle() {
   )
 }
 
-fetch_extract() {
-  local root="$1"
-  local url="$2"
-  local file="${DOWNLOAD_DIR}/$(basename "${url}" | sed 's/%2B/+/g')"
-  mkdir -p "${root}"
-  if [[ ! -f "${file}" ]]; then
-    download_sdk_bundle
-  fi
-  if [[ ! -f "${file}" ]]; then
-    echo "Windows SDK bundle did not provide $(basename "${file}")" >&2
-    exit 1
-  fi
-  tar -I zstd -xf "${file}" -C "${root}"
-}
-
 setup_lld() {
   if command -v ld.lld >/dev/null 2>&1; then
     ln -sf "$(command -v ld.lld)" "${HOST_TOOLS_DIR}/bin/ld.lld"
@@ -72,11 +57,21 @@ setup_msys2_sdk() {
   local repo="$1"
   local triplet="$2"
   local root="${ROOT_DIR}/.deps/msys2-${repo}-${CLANG_VERSION}"
-  local base="https://repo.msys2.org/mingw/${repo}"
+  local archive file
+  mkdir -p "${root}"
+  : > "${root}/runtime-headers.txt"
 
   while IFS= read -r archive; do
-    # '+' is URL-encoded in download URLs and decoded again by fetch_extract
-    fetch_extract "${root}" "${base}/${archive//'+'/%2B}"
+    file="${DOWNLOAD_DIR}/${archive}"
+    if [[ ! -f "${file}" ]]; then
+      download_sdk_bundle
+    fi
+    # Record runtime package members during extraction.
+    case "${archive}" in
+      *-headers-git-*|*-crt-git-*|*-winpthreads-git-*|*-libc++-*|*-openmp-*)
+        tar -I zstd -xvf "${file}" -C "${root}" >> "${root}/runtime-headers.txt" ;;
+      *) tar -I zstd -xf "${file}" -C "${root}" ;;
+    esac
   done < <(msys2_sdk_archives "${triplet}")
 }
 
