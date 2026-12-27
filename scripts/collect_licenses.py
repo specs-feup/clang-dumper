@@ -45,8 +45,8 @@ def macos(build, dest):
 def windows(build, dest):
     # Every library comes from the MSYS2 SDK, which keeps the license files of its packages.
     cache = (build / "CMakeCache.txt").read_text()
-    llvm = Path(re.search(r"^LLVM_DIR:\w+=(.+)$", cache, re.M)[1])
-    shutil.copytree(llvm.parents[2] / "share/licenses", dest, dirs_exist_ok=True)
+    sdk = Path(re.search(r"^MINGW_SYSROOT:\w+=(.+)$", cache, re.M)[1])
+    shutil.copytree(sdk / "share/licenses", dest, dirs_exist_ok=True)
 
 
 def main():
