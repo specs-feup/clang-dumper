@@ -178,24 +178,20 @@ class IncludeFlagsTest(unittest.TestCase):
 
     def test_preserves_flags_and_order(self) -> None:
         self.assertEqual(
-            self.flags([["-isystem", "usr/c++"], ["-isystem", "usr"]]),
-            [
-                "-isystem", str(self.root / "usr/c++"),
-                "-isystem", str(self.root / "usr"),
-            ],
+            self.flags([["-cxx-isystem", "usr/c++"], ["-idirafter", "usr"]]),
+            ["-cxx-isystem", str(self.root / "usr/c++"), "-idirafter", str(self.root / "usr")],
         )
 
     def test_rejects_invalid_manifests(self) -> None:
         for entries in (
-            {"-isystem": "usr"},
+            {"-idirafter": "usr"},
             ["usr"],
-            [["-isystem"]],
+            [["-idirafter"]],
             [["-I", "usr"]],
-            [["-iframework", "usr"]],
-            [["-isystem", 1]],
-            [["-isystem", "missing"]],
-            [["-isystem", "../outside"]],
-            [["-isystem", str(self.root / "usr")]],
+            [["-idirafter", 1]],
+            [["-idirafter", "missing"]],
+            [["-idirafter", "../outside"]],
+            [["-idirafter", str(self.root / "usr")]],
         ):
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 self.flags(entries)
