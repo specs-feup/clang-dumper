@@ -107,19 +107,18 @@ jobs:
       - name: Package Linux includes
         run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - &report-size
-        name: Report include size vs latest release
-        if: github.event_name == 'pull_request'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PACKAGE: ${{ matrix.include-package }}
-        run: |
-          previous=$(gh release view --json assets | jq -r --arg package "$PACKAGE" '.assets[] | select(.name == $package) | .size')
-          current=$(wc -c < "dist/$PACKAGE")
-          if [[ -n "$previous" ]]; then
-            printf '%s %d bytes (%+d vs latest release)\n' "$PACKAGE" "$current" "$((current - previous))" >> "$GITHUB_STEP_SUMMARY"
-          fi
+      - &collect-licenses
+        name: Collect license files
+        run: python3 scripts/collect_licenses.py "dist/${{ matrix.include-package }}" "${{ matrix.build-dir || 'build' }}" licenses-out
+
+      - &upload-licenses
+        name: Upload license files
+        uses: actions/upload-artifact@v7
+        with:
+          name: licenses-${{ matrix.include-package }}
+          path: licenses-out/
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Extract includes for tests
         run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
@@ -263,7 +262,9 @@ jobs:
       - name: Package macOS includes
         run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - *report-size
+      - *collect-licenses
+
+      - *upload-licenses
 
       - name: Extract includes for tests
         run: python3 -m zipfile -e "dist/${{ matrix.include-package }}" test-includes
@@ -419,7 +420,9 @@ jobs:
       - name: Package Windows includes
         run: scripts/package_includes.sh windows ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
-      - *report-size
+      - *collect-licenses
+
+      - *upload-licenses
 
       - name: Upload Windows tool
         uses: actions/upload-artifact@v7
@@ -504,6 +507,44 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+  pr-report:
+    name: PR report
+    if: github.event_name == 'pull_request'
+    needs:
+      - linux
+      - macos
+      - windows-cross
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Download include packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-includes"
+          path: packages/
+          merge-multiple: true
+
+      - name: Download license files
+        uses: actions/download-artifact@v8
+        with:
+          pattern: licenses-*
+          path: licenses-out/
+          merge-multiple: true
+
+      # Pull requests from forks have a read-only token, so this fails instead of hiding the report.
+      - name: Update pull request description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/pr_report.py packages licenses-out
+
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
@@ -552,6 +593,20 @@ jobs:
             python3 -m zipfile -c ../../release-assets/clang-dumper-generated-enums.zip .
           )
 
+      - name: Download license files
+        uses: actions/download-artifact@v8
+        with:
+          pattern: licenses-*
+          path: release-staging/licenses/
+          merge-multiple: true
+
+      - name: Package license files for release
+        run: |
+          (
+            cd release-staging/licenses
+            python3 -m zipfile -c ../../release-assets/clang-dumper-licenses.zip *
+          )
+
       - name: Generate release manifest
         env:
           LLVM_VERSION: ${{ needs.generate-enums.outputs.llvm-version }}
@@ -578,6 +633,8 @@ jobs:
           def classify(filename):
               if filename == "clang-dumper-generated-enums.zip":
                   return "any", "any", "generated-enums"
+              if filename == "clang-dumper-licenses.zip":
+                  return "any", "any", "licenses"
 
               for pattern, kind in patterns:
                   match = pattern.match(filename)

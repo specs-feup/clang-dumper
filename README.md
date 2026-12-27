@@ -71,12 +71,13 @@ The packages contain the target system and compiler headers plus an `entrypoints
 file, an ordered array of Clang flag and directory pairs:
 
 ```json
-[["-isystem", "libcxx"], ["-isystem", "clang"]]
+[["-cxx-isystem", "libcxx"], ["-idirafter", "clang"]]
 ```
 
 Consumers should disable default includes with `-nostdinc` and pass every pair in
-order, resolving each directory against the archive root. The flag is always
-`-isystem`; order matters for `#include_next`.
+order, resolving each directory against the archive root. Packaging asks Clang for its
+default search order and the flags reproduce it: C++ headers are hidden from C, and the
+user's `-isystem` directories come first.
 
 OpenMP and Clang builtin headers are included.
 
@@ -88,9 +89,10 @@ Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inve
 The `licenses` directory in each archive holds the license files of
 the packages that provide the headers.
 macOS uses the open source Darwin headers that Zig publishes, at the commit pinned in
-`scripts/package_includes.py`, without the ones that have no open source license.
+`scripts/package_includes.py`, without `launch.h`, `simd` and `xpc`, which have no open
+source license. `licenses/darwin-headers.txt` lists the license notice of every header.
 Apple's frameworks cannot be redistributed; code that uses them needs an installed SDK.
-Set `LLVM_PREFIX` and `LIBOMP_PREFIX` as in CI.
+Set `LLVM_PREFIX`, `LIBOMP_PREFIX` and `SDKROOT` as in CI. The SDK only provides the search order.
 
 CI runs the parser tests with the extracted bundle, default includes disabled
 and the flags from `entrypoints.json`.
@@ -110,3 +112,12 @@ scripts/package_includes.sh macos arm64 dist/clang-dumper-macos-arm64-includes.z
 scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.zip
 scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.zip
 ```
+
+## Licenses
+
+Every release has a `clang-dumper-licenses.zip` with the license files of the libraries
+linked into the executables and of the packaged headers. CI collects them from the packages
+that provide each linked library and fails if one has none.
+
+On pull requests, CI writes license changes and include package sizes since the latest
+release to the description.
