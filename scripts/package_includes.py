@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -21,6 +22,16 @@ EXCLUDED_DARWIN_HEADERS = ("launch.h", "simd", "xpc")
 
 def output(*args):
     return subprocess.check_output(args, text=True).strip()
+
+
+def run_with_retries(command):
+    """Run a command that uses the network, trying again if the server has a temporary failure."""
+    for delay in (10, 30, 60):
+        if subprocess.run(command).returncode == 0:
+            return
+        print(f"Trying again in {delay} seconds", flush=True)
+        time.sleep(delay)
+    subprocess.run(command, check=True)
 
 
 def include_flags(root):
@@ -126,9 +137,9 @@ def macos(stage):
         git = ["git", "-C", zig]
         subprocess.run(["git", "init", "-q", zig], check=True)
         subprocess.run([*git, "sparse-checkout", "set", ZIG_DARWIN_HEADERS], check=True)
-        subprocess.run([*git, "fetch", "-q", "--depth=1", "--filter=blob:none", ZIG_REPOSITORY, ZIG_COMMIT],
-                       check=True)
-        subprocess.run([*git, "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"], check=True)
+        # The checkout downloads the headers that the filter left out of the fetch.
+        run_with_retries([*git, "fetch", "-q", "--depth=1", "--filter=blob:none", ZIG_REPOSITORY, ZIG_COMMIT])
+        run_with_retries([*git, "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"])
         shutil.copytree(zig / ZIG_DARWIN_HEADERS, stage / "sdk")
         licenses = stage / "licenses"
         licenses.mkdir()
