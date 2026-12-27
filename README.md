@@ -85,6 +85,8 @@ by Clang and `opencl-clhpp-headers`, plus their installed `Depends` and
 `Pre-Depends`, resolved recursively with `apt-cache`. Clang's resource headers,
 including OpenMP, are copied separately.
 Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inventories.
+The `licenses` directory in the Linux and Windows archives holds the license files of
+the packages that provide the headers.
 macOS uses SDK system headers and the public headers of each framework, laid out as
 `Name.framework/Headers` with nested frameworks in `Name.framework/Frameworks`.
 The SDK's `Versions` directories and symlinks are not packaged. CI checks that

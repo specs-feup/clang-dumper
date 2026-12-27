@@ -57,19 +57,25 @@ def installed_dependencies(*roots):
     return [line for line in tree.splitlines() if not line.startswith((" ", "<")) and ":" not in line]
 
 
-def linux(stage, clang):
+def linux(stage, version):
+    clang = f"clang++-{version}"
     # Use the same libstdc++ installation and search order as the driver.
     probe = subprocess.run([clang, "-E", "-x", "c++", "-", "-v"], input="",
                            text=True, capture_output=True, check=True)
     search = probe.stderr.split("#include <...> search starts here:")[1].split("End of search list.")[0]
     usr = Path("/usr/include")
     dirs = [Path(line.strip()).resolve() for line in search.strip().splitlines()]
-    version = next(p.name for p in dirs if p.parent == usr / "c++")
-    packages = installed_dependencies(f"libstdc++-{version}-dev", "opencl-clhpp-headers")
+    gcc = next(p.name for p in dirs if p.parent == usr / "c++")
+    packages = installed_dependencies(f"libstdc++-{gcc}-dev", "opencl-clhpp-headers")
     files = output("dpkg-query", "-L", *packages).splitlines()
     copy_files(map(Path, files), usr, stage / "usr")
     resources = Path(output(clang, "-print-resource-dir")) / "include"
     shutil.copytree(resources, stage / "clang")
+    # Debian copyright files refer to the full license texts in common-licenses.
+    licenses = stage / "licenses"
+    shutil.copytree("/usr/share/common-licenses", licenses / "common-licenses")
+    for package in [*packages, f"libclang-common-{version}-dev"]:
+        shutil.copyfile(Path("/usr/share/doc") / package / "copyright", licenses / package)
     return [("-isystem", "clang" if p == resources else str(Path("usr") / p.relative_to(usr)))
             for p in dirs if p == resources or p.is_relative_to(usr)]
 
@@ -99,8 +105,11 @@ def windows(stage, arch, version):
     repo = "clangarm64" if arch == "arm64" else "clang64"
     sdk = Path(f".deps/msys2-{repo}-{version}") / repo
     headers = sdk / "include"
-    files = (sdk.parent / "runtime-headers.txt").read_text().splitlines()
-    copy_files((sdk.parent / name for name in files), headers, stage / "mingw")
+    files = [sdk.parent / name for name in (sdk.parent / "runtime-headers.txt").read_text().splitlines()]
+    copy_files(files, headers, stage / "mingw")
+    licenses = sdk / "share/licenses"
+    copy_files(files, licenses, stage / "licenses")
+    shutil.copytree(licenses / "clang", stage / "licenses/clang")
     shutil.copytree(sdk / "lib/clang" / version / "include", stage / "clang")
     return [("-isystem", path) for path in ("mingw/c++/v1", "clang", "mingw")]
 
@@ -122,7 +131,7 @@ def package(args, stage):
     version = os.environ["LLVM_VERSION"]
     compiler = [f"clang++-{version}"]
     if args.platform == "linux":
-        entries = linux(stage, compiler[0])
+        entries = linux(stage, version)
         compiler.append("-fopenmp")
         native = ["sys/socket.h", "crypt.h", "CL/opencl.hpp"]
     elif args.platform == "macos":
