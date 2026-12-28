@@ -61,10 +61,10 @@ ADDR_003
 ADDR_003
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 11
 <TEST_DIR>/template_names.cpp
-4
+5
 20
 0
 0
@@ -129,10 +129,10 @@ ADDR_006
 ADDR_006
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 15
 <TEST_DIR>/template_names.cpp
-5
+6
 24
 0
 0
@@ -218,10 +218,10 @@ ADDR_011
 ADDR_011
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-6
+7
 9
 <TEST_DIR>/template_names.cpp
-6
+7
 27
 0
 0
@@ -245,16 +245,124 @@ ADDR_011
 TypeAliasDecl
 <Visited Children>
 ADDR_012
-1
-ADDR_011
-<CXXRecordDeclData>
+0
+<BuiltinTypeData>
 ADDR_012
+BuiltinType
+int
+NONE
+0
+0
+0
+nullptr_type
+Int
+int
+<Id to Class Map>
+ADDR_012
+BuiltinType
+<Visited Children>
+ADDR_013
+0
+<FunctionProtoTypeData>
+ADDR_013
+FunctionProtoType
+int ()
+NONE
+0
+0
+0
+nullptr_type
+0
+0
+0
+0
+0
+0
+0
+C
+ADDR_012
+0
+0
+0
+0
+None
+None
+0
+<Id to Class Map>
+ADDR_013
+FunctionProtoType
+<Top Level Types>
+ADDR_013
+<Visited Children>
+ADDR_014
+0
+<CXXMethodDeclData>
+ADDR_014
+CXXMethodDecl
+<TEST_DIR>/template_names.cpp
+8
+9
+<TEST_DIR>/template_names.cpp
+8
+26
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box::Rebind
+count
+0
+1
+0
+External
+Default
+ADDR_013
+0
+0
+0
+Static
+0
+0
+0
+0
+0
+nullptr_decl
+ADDR_014
+nullptr_decl
+0
+ADDR_015
+0
+1
+0
+0
+0
+0
+0
+0
+nullptr_type
+nullptr_type
+0
+0
+<Id to Class Map>
+ADDR_014
+CXXMethodDecl
+<Visited Children>
+ADDR_015
+2
+ADDR_011
+ADDR_014
+<CXXRecordDeclData>
+ADDR_015
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 27
 <TEST_DIR>/template_names.cpp
-7
+9
 5
 0
 0
@@ -276,23 +384,23 @@ Struct
 1
 0
 0
-ADDR_012
+ADDR_015
 <Id to Class Map>
-ADDR_012
+ADDR_015
 CXXRecordDecl
 <Visited Children>
-ADDR_013
+ADDR_016
 2
 ADDR_006
-ADDR_012
+ADDR_015
 <TemplateDeclData>
-ADDR_013
+ADDR_016
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 5
 <TEST_DIR>/template_names.cpp
-7
+9
 5
 0
 0
@@ -311,15 +419,15 @@ External
 Default
 1
 ADDR_006
-ADDR_012
+ADDR_015
 <Id to Class Map>
-ADDR_013
+ADDR_016
 ClassTemplateDecl
 <Visited Children>
-ADDR_014
+ADDR_017
 0
 <TemplateTypeParmTypeData>
-ADDR_014
+ADDR_017
 TemplateTypeParmType
 U
 DEPENDENT
@@ -330,21 +438,21 @@ nullptr_type
 1
 0
 0
-ADDR_015
+ADDR_018
 <Id to Class Map>
-ADDR_014
+ADDR_017
 TemplateTypeParmType
 <Visited Children>
-ADDR_015
+ADDR_018
 0
 <TemplateTypeParmDeclData>
-ADDR_015
+ADDR_018
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 15
 <TEST_DIR>/template_names.cpp
-8
+10
 24
 0
 0
@@ -361,18 +469,18 @@ U
 0
 None
 Default
-ADDR_014
+ADDR_017
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_015
+ADDR_018
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_016
+ADDR_019
 0
 <TemplateSpecializationTypeData>
-ADDR_016
+ADDR_019
 TemplateSpecializationType
 Box<U>
 DEPENDENT
@@ -386,39 +494,39 @@ Box
 ADDR_009
 1
 Type
-ADDR_014
+ADDR_017
 <Id to Class Map>
-ADDR_016
+ADDR_019
 TemplateSpecializationType
 <Visited Children>
-ADDR_017
+ADDR_020
 0
 <ElaboratedTypeData>
-ADDR_017
+ADDR_020
 ElaboratedType
 Box<U>
 DEPENDENT
 0
 0
 0
-ADDR_016
+ADDR_019
 None
 
-ADDR_016
+ADDR_019
 <Id to Class Map>
-ADDR_017
+ADDR_020
 ElaboratedType
 <Visited Children>
-ADDR_018
+ADDR_021
 0
 <TypedefNameDeclData>
-ADDR_018
+ADDR_021
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 27
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -436,23 +544,23 @@ Alias
 None
 Default
 nullptr_type
-ADDR_017
+ADDR_020
 <Id to Class Map>
-ADDR_018
+ADDR_021
 TypeAliasDecl
 <Visited Children>
-ADDR_019
+ADDR_022
 2
-ADDR_015
 ADDR_018
+ADDR_021
 <TemplateDeclData>
-ADDR_019
+ADDR_022
 TypeAliasTemplateDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 5
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -470,24 +578,24 @@ Alias
 External
 Default
 1
-ADDR_015
 ADDR_018
+ADDR_021
 <Id to Class Map>
-ADDR_019
+ADDR_022
 TypeAliasTemplateDecl
 <Visited Children>
-ADDR_020
+ADDR_023
 2
-ADDR_013
-ADDR_019
+ADDR_016
+ADDR_022
 <CXXRecordDeclData>
-ADDR_020
+ADDR_023
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 23
 <TEST_DIR>/template_names.cpp
-9
+11
 1
 0
 0
@@ -509,23 +617,23 @@ Struct
 1
 0
 0
-ADDR_020
+ADDR_023
 <Id to Class Map>
-ADDR_020
+ADDR_023
 CXXRecordDecl
 <Visited Children>
 ADDR_009
 2
 ADDR_003
-ADDR_020
+ADDR_023
 <TemplateDeclData>
 ADDR_009
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 1
 <TEST_DIR>/template_names.cpp
-9
+11
 1
 0
 0
@@ -544,7 +652,7 @@ External
 Default
 1
 ADDR_003
-ADDR_020
+ADDR_023
 <Id to Class Map>
 ADDR_009
 ClassTemplateDecl
@@ -556,10 +664,10 @@ ADDR_009
 ADDR_001
 NamespaceDecl
 <TEST_DIR>/template_names.cpp
-3
+4
 1
 <TEST_DIR>/template_names.cpp
-10
+12
 1
 0
 0
@@ -581,6 +689,7 @@ namespace ns {
 template <typename T> struct Box {
     template <typename U> struct Rebind {
         using type = Box<U>;
+        static int count();
     };
     template <typename U> using Alias = Box<U>;
 };
@@ -590,18 +699,18 @@ template <typename T> struct Box {
 ADDR_001
 NamespaceDecl
 <Top Level Nodes>
-ADDR_021
+ADDR_024
 <Visited Children>
-ADDR_021
+ADDR_024
 0
 <UsingDeclData>
-ADDR_021
+ADDR_024
 UsingDecl
 <TEST_DIR>/template_names.cpp
-12
+14
 1
 <TEST_DIR>/template_names.cpp
-12
+14
 11
 0
 0
@@ -621,15 +730,15 @@ Default
 Namespace
 ADDR_001
 <Id to Class Map>
-ADDR_021
+ADDR_024
 UsingDecl
 <Top Level Nodes>
-ADDR_022
+ADDR_025
 <Visited Children>
-ADDR_023
+ADDR_026
 0
 <TemplateTypeParmTypeData>
-ADDR_023
+ADDR_026
 TemplateTypeParmType
 type-parameter-1-0
 DEPENDENT
@@ -640,18 +749,18 @@ nullptr_type
 1
 0
 0
-ADDR_024
+ADDR_027
 <Id to Class Map>
-ADDR_023
+ADDR_026
 TemplateTypeParmType
 <Visited Children>
-ADDR_024
+ADDR_027
 0
 <TemplateTypeParmDeclData>
-ADDR_024
+ADDR_027
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 21
 <end>
 0
@@ -669,21 +778,21 @@ TemplateTypeParmDecl
 0
 None
 Default
-ADDR_023
+ADDR_026
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_024
+ADDR_027
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_025
+ADDR_028
 0
 <NamedDeclData>
-ADDR_025
+ADDR_028
 UsingShadowDecl
 <TEST_DIR>/template_names.cpp
-12
+14
 11
 <end>
 0
@@ -702,21 +811,21 @@ Box
 None
 Default
 <Id to Class Map>
-ADDR_025
+ADDR_028
 UsingShadowDecl
 <Visited Children>
-ADDR_026
+ADDR_029
 2
-ADDR_024
+ADDR_027
 nullptr_decl
 <TemplateTemplateParmDeclData>
-ADDR_026
+ADDR_029
 TemplateTemplateParmDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 11
 <TEST_DIR>/template_names.cpp
-14
+16
 41
 0
 0
@@ -734,23 +843,23 @@ C
 External
 Default
 1
-ADDR_024
+ADDR_027
 nullptr_decl
 1
 Template
 UsingTemplate
-ADDR_025
+ADDR_028
 0
 0
 0
 <Id to Class Map>
-ADDR_026
+ADDR_029
 TemplateTemplateParmDecl
 <Visited Children>
-ADDR_027
+ADDR_030
 0
 <TypeData>
-ADDR_027
+ADDR_030
 InjectedClassNameType
 Holder<C>
 DEPENDENT
@@ -759,30 +868,13 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_027
+ADDR_030
 InjectedClassNameType
 <Visited Children>
-ADDR_028
-0
-<BuiltinTypeData>
-ADDR_028
-BuiltinType
-int
-NONE
-0
-0
-0
-nullptr_type
-Int
-int
-<Id to Class Map>
-ADDR_028
-BuiltinType
-<Visited Children>
-ADDR_029
+ADDR_031
 0
 <TemplateSpecializationTypeData>
-ADDR_029
+ADDR_031
 TemplateSpecializationType
 C<int>
 DEPENDENT
@@ -793,46 +885,46 @@ nullptr_type
 0
 nullptr_type
 C
-ADDR_026
+ADDR_029
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_029
+ADDR_031
 TemplateSpecializationType
 <Visited Children>
-ADDR_030
+ADDR_032
 0
 <ElaboratedTypeData>
-ADDR_030
+ADDR_032
 ElaboratedType
 C<int>
 DEPENDENT
 0
 0
 0
-ADDR_029
+ADDR_031
 None
 
-ADDR_029
+ADDR_031
 <Id to Class Map>
-ADDR_030
+ADDR_032
 ElaboratedType
 <Top Level Types>
-ADDR_030
+ADDR_032
 <Visited Children>
-ADDR_031
+ADDR_033
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_031
+ADDR_033
 FieldDecl
 <TEST_DIR>/template_names.cpp
-15
+17
 5
 <TEST_DIR>/template_names.cpp
-15
+17
 12
 0
 0
@@ -849,24 +941,24 @@ value
 1
 External
 Default
-ADDR_030
+ADDR_032
 0
 0
 <Id to Class Map>
-ADDR_031
+ADDR_033
 FieldDecl
 <Visited Children>
-ADDR_032
+ADDR_034
 1
-ADDR_031
+ADDR_033
 <CXXRecordDeclData>
-ADDR_032
+ADDR_034
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 46
 <TEST_DIR>/template_names.cpp
-16
+18
 1
 0
 0
@@ -883,28 +975,28 @@ Holder
 0
 External
 Default
-ADDR_027
+ADDR_030
 Struct
 1
 0
 0
-ADDR_032
+ADDR_034
 <Id to Class Map>
-ADDR_032
+ADDR_034
 CXXRecordDecl
 <Visited Children>
-ADDR_022
+ADDR_025
 2
-ADDR_026
-ADDR_032
+ADDR_029
+ADDR_034
 <TemplateDeclData>
-ADDR_022
+ADDR_025
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 1
 <TEST_DIR>/template_names.cpp
-16
+18
 1
 0
 0
@@ -922,18 +1014,18 @@ Holder
 External
 Default
 1
-ADDR_026
-ADDR_032
+ADDR_029
+ADDR_034
 <Id to Class Map>
-ADDR_022
+ADDR_025
 ClassTemplateDecl
 <Top Level Nodes>
-ADDR_033
+ADDR_035
 <Visited Children>
-ADDR_034
+ADDR_036
 0
 <TemplateTypeParmTypeData>
-ADDR_034
+ADDR_036
 TemplateTypeParmType
 T
 DEPENDENT
@@ -944,21 +1036,21 @@ nullptr_type
 0
 0
 0
-ADDR_035
+ADDR_037
 <Id to Class Map>
-ADDR_034
+ADDR_036
 TemplateTypeParmType
 <Visited Children>
-ADDR_035
+ADDR_037
 0
 <TemplateTypeParmDeclData>
-ADDR_035
+ADDR_037
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-18
+20
 11
 <TEST_DIR>/template_names.cpp
-18
+20
 20
 0
 0
@@ -975,18 +1067,18 @@ T
 0
 None
 Default
-ADDR_034
+ADDR_036
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_035
+ADDR_037
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_036
+ADDR_038
 0
 <TypeData>
-ADDR_036
+ADDR_038
 InjectedClassNameType
 Dependent<T>
 DEPENDENT
@@ -995,13 +1087,13 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_036
+ADDR_038
 InjectedClassNameType
 <Visited Children>
-ADDR_037
+ADDR_039
 0
 <TypeData>
-ADDR_037
+ADDR_039
 DependentNameType
 typename T::template Rebind<char>::type
 DEPENDENT
@@ -1010,23 +1102,23 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_037
+ADDR_039
 DependentNameType
 <Top Level Types>
-ADDR_037
+ADDR_039
 <Visited Children>
-ADDR_038
+ADDR_040
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_038
+ADDR_040
 FieldDecl
 <TEST_DIR>/template_names.cpp
-19
+21
 5
 <TEST_DIR>/template_names.cpp
-19
+21
 45
 0
 0
@@ -1043,17 +1135,17 @@ rebound
 1
 External
 Default
-ADDR_037
+ADDR_039
 0
 0
 <Id to Class Map>
-ADDR_038
+ADDR_040
 FieldDecl
 <Visited Children>
-ADDR_039
+ADDR_041
 0
 <TypeData>
-ADDR_039
+ADDR_041
 DependentTemplateSpecializationType
 typename T::template Alias<char>
 DEPENDENT
@@ -1062,23 +1154,23 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_039
+ADDR_041
 DependentTemplateSpecializationType
 <Top Level Types>
-ADDR_039
+ADDR_041
 <Visited Children>
-ADDR_040
+ADDR_042
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_040
+ADDR_042
 FieldDecl
 <TEST_DIR>/template_names.cpp
-20
+22
 5
 <TEST_DIR>/template_names.cpp
-20
+22
 38
 0
 0
@@ -1095,17 +1187,17 @@ alias
 1
 External
 Default
-ADDR_039
+ADDR_041
 0
 0
 <Id to Class Map>
-ADDR_040
+ADDR_042
 FieldDecl
 <Visited Children>
-ADDR_041
+ADDR_043
 0
 <TypeData>
-ADDR_041
+ADDR_043
 DependentNameType
 typename ns::Box<T>::template Rebind<char>::type
 DEPENDENT
@@ -1114,13 +1206,13 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_041
+ADDR_043
 DependentNameType
 <Visited Children>
-ADDR_042
+ADDR_044
 0
 <QualTypeData>
-ADDR_042
+ADDR_044
 QualType
 const typename ns::Box<T>::template Rebind<char>::type
 DEPENDENT
@@ -1132,25 +1224,25 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_041
+ADDR_043
 <Id to Class Map>
-ADDR_042
+ADDR_044
 QualType
 <Top Level Types>
-ADDR_042
+ADDR_044
 <Visited Children>
-ADDR_043
+ADDR_045
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_043
+ADDR_045
 FieldDecl
 <TEST_DIR>/template_names.cpp
-21
+23
 5
 <TEST_DIR>/template_names.cpp
-21
+23
 60
 0
 0
@@ -1167,26 +1259,26 @@ nested
 1
 External
 Default
-ADDR_042
+ADDR_044
 0
 0
 <Id to Class Map>
-ADDR_043
+ADDR_045
 FieldDecl
 <Visited Children>
-ADDR_044
+ADDR_046
 3
-ADDR_038
 ADDR_040
-ADDR_043
+ADDR_042
+ADDR_045
 <CXXRecordDeclData>
-ADDR_044
+ADDR_046
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-18
+20
 23
 <TEST_DIR>/template_names.cpp
-22
+24
 1
 0
 0
@@ -1203,28 +1295,28 @@ Dependent
 0
 External
 Default
-ADDR_036
+ADDR_038
 Struct
 1
 0
 0
-ADDR_044
+ADDR_046
 <Id to Class Map>
-ADDR_044
+ADDR_046
 CXXRecordDecl
 <Visited Children>
-ADDR_033
-2
 ADDR_035
-ADDR_044
+2
+ADDR_037
+ADDR_046
 <TemplateDeclData>
-ADDR_033
+ADDR_035
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-18
+20
 1
 <TEST_DIR>/template_names.cpp
-22
+24
 1
 0
 0
@@ -1242,18 +1334,18 @@ Dependent
 External
 Default
 1
-ADDR_035
-ADDR_044
+ADDR_037
+ADDR_046
 <Id to Class Map>
-ADDR_033
+ADDR_035
 ClassTemplateDecl
 <Top Level Nodes>
-ADDR_045
+ADDR_047
 <Visited Children>
-ADDR_046
+ADDR_048
 0
 <TemplateTypeParmTypeData>
-ADDR_046
+ADDR_048
 TemplateTypeParmType
 U
 DEPENDENT
@@ -1264,21 +1356,21 @@ nullptr_type
 0
 0
 0
-ADDR_047
+ADDR_049
 <Id to Class Map>
-ADDR_046
+ADDR_048
 TemplateTypeParmType
 <Visited Children>
-ADDR_047
+ADDR_049
 0
 <TemplateTypeParmDeclData>
-ADDR_047
+ADDR_049
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 15
 <TEST_DIR>/template_names.cpp
-5
+6
 24
 0
 0
@@ -1295,18 +1387,18 @@ U
 0
 None
 Default
-ADDR_046
+ADDR_048
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_047
+ADDR_049
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_048
+ADDR_050
 0
 <TypeData>
-ADDR_048
+ADDR_050
 InjectedClassNameType
 Rebind<U>
 DEPENDENT
@@ -1315,19 +1407,19 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_048
+ADDR_050
 InjectedClassNameType
 <Visited Children>
-ADDR_049
+ADDR_051
 0
 <CXXRecordDeclData>
-ADDR_049
+ADDR_051
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 27
 <TEST_DIR>/template_names.cpp
-5
+6
 34
 0
 0
@@ -1344,28 +1436,28 @@ Rebind
 0
 External
 Default
-ADDR_048
+ADDR_050
 Struct
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_049
+ADDR_051
 CXXRecordDecl
 <Visited Children>
-ADDR_050
+ADDR_052
 2
-ADDR_047
 ADDR_049
+ADDR_051
 <TemplateDeclData>
-ADDR_050
+ADDR_052
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 5
 <TEST_DIR>/template_names.cpp
-5
+6
 34
 0
 0
@@ -1383,16 +1475,16 @@ Rebind
 External
 Default
 1
-ADDR_047
 ADDR_049
+ADDR_051
 <Id to Class Map>
-ADDR_050
+ADDR_052
 ClassTemplateDecl
 <Visited Children>
-ADDR_051
+ADDR_053
 0
 <TemplateTypeParmTypeData>
-ADDR_051
+ADDR_053
 TemplateTypeParmType
 U
 DEPENDENT
@@ -1403,21 +1495,21 @@ nullptr_type
 0
 0
 0
-ADDR_052
+ADDR_054
 <Id to Class Map>
-ADDR_051
+ADDR_053
 TemplateTypeParmType
 <Visited Children>
-ADDR_052
+ADDR_054
 0
 <TemplateTypeParmDeclData>
-ADDR_052
+ADDR_054
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 15
 <TEST_DIR>/template_names.cpp
-8
+10
 24
 0
 0
@@ -1434,18 +1526,18 @@ U
 0
 None
 Default
-ADDR_051
+ADDR_053
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_052
+ADDR_054
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_053
+ADDR_055
 0
 <TemplateSpecializationTypeData>
-ADDR_053
+ADDR_055
 TemplateSpecializationType
 Box<U>
 DEPENDENT
@@ -1459,39 +1551,39 @@ Box
 ADDR_009
 1
 Type
-ADDR_051
-<Id to Class Map>
 ADDR_053
+<Id to Class Map>
+ADDR_055
 TemplateSpecializationType
 <Visited Children>
-ADDR_054
+ADDR_056
 0
 <ElaboratedTypeData>
-ADDR_054
+ADDR_056
 ElaboratedType
 Box<U>
 DEPENDENT
 0
 0
 0
-ADDR_053
+ADDR_055
 None
 
-ADDR_053
+ADDR_055
 <Id to Class Map>
-ADDR_054
+ADDR_056
 ElaboratedType
 <Visited Children>
-ADDR_055
+ADDR_057
 0
 <TypedefNameDeclData>
-ADDR_055
+ADDR_057
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 27
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -1509,23 +1601,23 @@ Alias
 None
 Default
 nullptr_type
-ADDR_054
+ADDR_056
 <Id to Class Map>
-ADDR_055
+ADDR_057
 TypeAliasDecl
 <Visited Children>
-ADDR_056
+ADDR_058
 2
-ADDR_052
-ADDR_055
+ADDR_054
+ADDR_057
 <TemplateDeclData>
-ADDR_056
+ADDR_058
 TypeAliasTemplateDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 5
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -1543,24 +1635,24 @@ Alias
 External
 Default
 1
-ADDR_052
-ADDR_055
+ADDR_054
+ADDR_057
 <Id to Class Map>
-ADDR_056
+ADDR_058
 TypeAliasTemplateDecl
 <Visited Children>
-ADDR_057
+ADDR_059
 2
-ADDR_050
-ADDR_056
+ADDR_052
+ADDR_058
 <ClassTemplateSpecializationDeclData>
-ADDR_057
+ADDR_059
 ClassTemplateSpecializationDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 1
 <TEST_DIR>/template_names.cpp
-9
+11
 1
 0
 0
@@ -1577,25 +1669,25 @@ Box
 0
 External
 Default
-ADDR_058
+ADDR_060
 Struct
 1
 0
 0
-ADDR_057
+ADDR_059
 ADDR_009
 ImplicitInstantiation
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_057
+ADDR_059
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_058
+ADDR_060
 0
 <TagTypeData>
-ADDR_058
+ADDR_060
 RecordType
 ns::Box<int>
 NONE
@@ -1603,59 +1695,59 @@ NONE
 0
 0
 nullptr_type
-ADDR_057
+ADDR_059
 <Id to Class Map>
-ADDR_058
+ADDR_060
 RecordType
 <Visited Children>
-ADDR_059
+ADDR_061
 0
 <TemplateSpecializationTypeData>
-ADDR_059
+ADDR_061
 TemplateSpecializationType
 Box<int>
 NONE
 0
 0
 0
-ADDR_058
+ADDR_060
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_059
+ADDR_061
 TemplateSpecializationType
 <Visited Children>
-ADDR_060
+ADDR_062
 0
 <ElaboratedTypeData>
-ADDR_060
+ADDR_062
 ElaboratedType
 ns::Box<int>
 NONE
 0
 0
 0
-ADDR_059
+ADDR_061
 None
 ns::
-ADDR_059
+ADDR_061
 <Id to Class Map>
-ADDR_060
+ADDR_062
 ElaboratedType
 <Top Level Types>
-ADDR_060
+ADDR_062
 <Top Level Types>
-ADDR_060
+ADDR_062
 <Visited Children>
-ADDR_061
+ADDR_063
 0
 <BuiltinTypeData>
-ADDR_061
+ADDR_063
 BuiltinType
 void
 NONE
@@ -1666,13 +1758,13 @@ nullptr_type
 Void
 void
 <Id to Class Map>
-ADDR_061
+ADDR_063
 BuiltinType
 <Visited Children>
-ADDR_062
+ADDR_064
 0
 <FunctionProtoTypeData>
-ADDR_062
+ADDR_064
 FunctionProtoType
 void () noexcept
 NONE
@@ -1688,7 +1780,7 @@ nullptr_type
 0
 0
 C
-ADDR_061
+ADDR_063
 0
 0
 0
@@ -1697,30 +1789,30 @@ None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_062
+ADDR_064
 FunctionProtoType
 <Top Level Types>
-ADDR_062
+ADDR_064
 <Visited Children>
-ADDR_063
+ADDR_065
 0
 <StmtData>
-ADDR_063
+ADDR_065
 CompoundStmt
 <TEST_DIR>/template_names.cpp
-4
+5
 30
 <end>
 0
 0
 <Id to Class Map>
-ADDR_063
+ADDR_065
 CompoundStmt
 <Visited Children>
-ADDR_064
+ADDR_066
 0
 <PointerTypeData>
-ADDR_064
+ADDR_066
 PointerType
 ns::Box<int> *
 NONE
@@ -1728,19 +1820,19 @@ NONE
 0
 0
 nullptr_type
-ADDR_058
+ADDR_060
 <Id to Class Map>
-ADDR_064
+ADDR_066
 PointerType
 <Visited Children>
-ADDR_065
+ADDR_067
 1
-ADDR_063
-<CXXConstructorDeclData>
 ADDR_065
+<CXXConstructorDeclData>
+ADDR_067
 CXXConstructorDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 30
 <end>
 0
@@ -1758,7 +1850,7 @@ Box
 1
 External
 Default
-ADDR_062
+ADDR_064
 0
 1
 0
@@ -1769,10 +1861,10 @@ None
 0
 0
 nullptr_decl
-ADDR_065
+ADDR_067
 nullptr_decl
 0
-ADDR_057
+ADDR_059
 0
 0
 1
@@ -1781,8 +1873,8 @@ ADDR_057
 0
 0
 0
-ADDR_064
-ADDR_058
+ADDR_066
+ADDR_060
 1
 0
 0
@@ -1792,21 +1884,21 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_065
+ADDR_067
 CXXConstructorDecl
 <Visited Children>
-ADDR_066
+ADDR_068
 0
 <CXXConstructExprData>
-ADDR_066
+ADDR_068
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-24
+26
 14
 <end>
 0
 0
-ADDR_060
+ADDR_062
 0
 0
 0
@@ -1816,22 +1908,22 @@ ADDR_060
 0
 Complete
 1
-ADDR_065
+ADDR_067
 <Id to Class Map>
-ADDR_066
+ADDR_068
 CXXConstructExpr
 <Visited Children>
-ADDR_045
+ADDR_047
 1
-ADDR_066
+ADDR_068
 <VarDeclData>
-ADDR_045
+ADDR_047
 VarDecl
 <TEST_DIR>/template_names.cpp
-24
+26
 1
 <TEST_DIR>/template_names.cpp
-24
+26
 14
 0
 0
@@ -1848,7 +1940,7 @@ qualified
 0
 External
 Default
-ADDR_060
+ADDR_062
 0
 None
 NONE
@@ -1859,67 +1951,67 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_045
+ADDR_047
 VarDecl
 <Top Level Nodes>
-ADDR_067
+ADDR_069
 <Visited Children>
-ADDR_068
+ADDR_070
 0
 <TemplateSpecializationTypeData>
-ADDR_068
+ADDR_070
 TemplateSpecializationType
 Box<int>
 NONE
 0
 0
 0
-ADDR_058
+ADDR_060
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_068
+ADDR_070
 TemplateSpecializationType
 <Visited Children>
-ADDR_069
+ADDR_071
 0
 <ElaboratedTypeData>
-ADDR_069
+ADDR_071
 ElaboratedType
 Box<int>
 NONE
 0
 0
 0
-ADDR_068
+ADDR_070
 None
 
-ADDR_068
+ADDR_070
 <Id to Class Map>
-ADDR_069
+ADDR_071
 ElaboratedType
 <Top Level Types>
-ADDR_069
+ADDR_071
 <Top Level Types>
-ADDR_069
+ADDR_071
 <Visited Children>
-ADDR_070
+ADDR_072
 0
 <CXXConstructExprData>
-ADDR_070
+ADDR_072
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-25
+27
 10
 <end>
 0
 0
-ADDR_069
+ADDR_071
 0
 0
 0
@@ -1929,22 +2021,22 @@ ADDR_069
 0
 Complete
 1
-ADDR_065
+ADDR_067
 <Id to Class Map>
-ADDR_070
+ADDR_072
 CXXConstructExpr
 <Visited Children>
-ADDR_067
+ADDR_069
 1
-ADDR_070
+ADDR_072
 <VarDeclData>
-ADDR_067
+ADDR_069
 VarDecl
 <TEST_DIR>/template_names.cpp
-25
+27
 1
 <TEST_DIR>/template_names.cpp
-25
+27
 10
 0
 0
@@ -1961,7 +2053,7 @@ imported
 0
 External
 Default
-ADDR_069
+ADDR_071
 0
 None
 NONE
@@ -1972,65 +2064,65 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_067
+ADDR_069
 VarDecl
 <Top Level Nodes>
-ADDR_071
+ADDR_073
 <Visited Children>
-ADDR_072
+ADDR_074
 0
 <TemplateSpecializationTypeData>
-ADDR_072
+ADDR_074
 TemplateSpecializationType
 Box<int>
 NONE
 0
 0
 0
-ADDR_058
+ADDR_060
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_072
+ADDR_074
 TemplateSpecializationType
 <Visited Children>
-ADDR_073
+ADDR_075
 0
 <ElaboratedTypeData>
-ADDR_073
+ADDR_075
 ElaboratedType
 Box<int>
 NONE
 0
 0
 0
-ADDR_072
+ADDR_074
 None
 
-ADDR_072
+ADDR_074
 <Id to Class Map>
-ADDR_073
+ADDR_075
 ElaboratedType
 <Top Level Types>
-ADDR_073
+ADDR_075
 <Visited Children>
-ADDR_074
+ADDR_076
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_074
+ADDR_076
 FieldDecl
 <TEST_DIR>/template_names.cpp
-15
+17
 5
 <TEST_DIR>/template_names.cpp
-15
+17
 12
 0
 0
@@ -2047,24 +2139,24 @@ value
 1
 External
 Default
-ADDR_073
+ADDR_075
 0
 0
 <Id to Class Map>
-ADDR_074
+ADDR_076
 FieldDecl
 <Visited Children>
-ADDR_075
+ADDR_077
 1
-ADDR_074
+ADDR_076
 <ClassTemplateSpecializationDeclData>
-ADDR_075
+ADDR_077
 ClassTemplateSpecializationDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 1
 <TEST_DIR>/template_names.cpp
-16
+18
 1
 0
 0
@@ -2081,26 +2173,26 @@ Holder
 0
 External
 Default
-ADDR_076
+ADDR_078
 Struct
 1
 0
 0
-ADDR_075
-ADDR_022
+ADDR_077
+ADDR_025
 ImplicitInstantiation
 1
 Template
 Template
 ADDR_009
 <Id to Class Map>
-ADDR_075
+ADDR_077
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_076
+ADDR_078
 0
 <TagTypeData>
-ADDR_076
+ADDR_078
 RecordType
 Holder<>
 NONE
@@ -2108,74 +2200,74 @@ NONE
 0
 0
 nullptr_type
-ADDR_075
+ADDR_077
 <Id to Class Map>
-ADDR_076
+ADDR_078
 RecordType
 <Visited Children>
-ADDR_077
+ADDR_079
 0
 <TemplateSpecializationTypeData>
-ADDR_077
+ADDR_079
 TemplateSpecializationType
 Holder<>
 NONE
 0
 0
 0
-ADDR_076
+ADDR_078
 0
 nullptr_type
 Holder
-ADDR_022
+ADDR_025
 0
 <Id to Class Map>
-ADDR_077
+ADDR_079
 TemplateSpecializationType
 <Visited Children>
-ADDR_078
+ADDR_080
 0
 <ElaboratedTypeData>
-ADDR_078
+ADDR_080
 ElaboratedType
 Holder<>
 NONE
 0
 0
 0
-ADDR_077
+ADDR_079
 None
 
-ADDR_077
+ADDR_079
 <Id to Class Map>
-ADDR_078
+ADDR_080
 ElaboratedType
 <Top Level Types>
-ADDR_078
+ADDR_080
 <Top Level Types>
-ADDR_078
+ADDR_080
 <Top Level Types>
-ADDR_062
+ADDR_064
 <Visited Children>
-ADDR_079
+ADDR_081
 0
 <StmtData>
-ADDR_079
+ADDR_081
 CompoundStmt
 <TEST_DIR>/template_names.cpp
-14
+16
 53
 <end>
 0
 0
 <Id to Class Map>
-ADDR_079
+ADDR_081
 CompoundStmt
 <Visited Children>
-ADDR_080
+ADDR_082
 0
 <PointerTypeData>
-ADDR_080
+ADDR_082
 PointerType
 Holder<> *
 NONE
@@ -2183,25 +2275,25 @@ NONE
 0
 0
 nullptr_type
-ADDR_076
+ADDR_078
 <Id to Class Map>
-ADDR_080
+ADDR_082
 PointerType
 <Top Level Types>
-ADDR_073
+ADDR_075
 <Visited Children>
-ADDR_081
+ADDR_083
 0
 <CXXConstructExprData>
-ADDR_081
+ADDR_083
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-14
+16
 53
 <end>
 0
 0
-ADDR_073
+ADDR_075
 0
 0
 0
@@ -2211,19 +2303,19 @@ ADDR_073
 0
 Complete
 1
-ADDR_065
+ADDR_067
 <Id to Class Map>
-ADDR_081
+ADDR_083
 CXXConstructExpr
 <Visited Children>
-ADDR_082
+ADDR_084
 1
-ADDR_079
+ADDR_081
 <CXXConstructorDeclData>
-ADDR_082
+ADDR_084
 CXXConstructorDecl
 <TEST_DIR>/template_names.cpp
-14
+16
 53
 <end>
 0
@@ -2241,7 +2333,7 @@ Holder
 1
 External
 Default
-ADDR_062
+ADDR_064
 0
 1
 0
@@ -2252,10 +2344,10 @@ None
 0
 0
 nullptr_decl
-ADDR_082
+ADDR_084
 nullptr_decl
 0
-ADDR_075
+ADDR_077
 0
 0
 1
@@ -2264,14 +2356,14 @@ ADDR_075
 0
 0
 0
-ADDR_080
-ADDR_076
+ADDR_082
+ADDR_078
 1
 0
 1
 ANY_MEMBER_INITIALIZER
-ADDR_074
-ADDR_081
+ADDR_076
+ADDR_083
 0
 0
 1
@@ -2280,21 +2372,21 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_082
+ADDR_084
 CXXConstructorDecl
 <Visited Children>
-ADDR_083
+ADDR_085
 0
 <CXXConstructExprData>
-ADDR_083
+ADDR_085
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-26
+28
 10
 <end>
 0
 0
-ADDR_078
+ADDR_080
 0
 0
 0
@@ -2304,22 +2396,22 @@ ADDR_078
 0
 Complete
 1
-ADDR_082
+ADDR_084
 <Id to Class Map>
-ADDR_083
+ADDR_085
 CXXConstructExpr
 <Visited Children>
-ADDR_071
+ADDR_073
 1
-ADDR_083
+ADDR_085
 <VarDeclData>
-ADDR_071
+ADDR_073
 VarDecl
 <TEST_DIR>/template_names.cpp
-26
+28
 1
 <TEST_DIR>/template_names.cpp
-26
+28
 10
 0
 0
@@ -2336,7 +2428,7 @@ byDefault
 0
 External
 Default
-ADDR_078
+ADDR_080
 0
 None
 NONE
@@ -2347,26 +2439,26 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_071
+ADDR_073
 VarDecl
 <Top Level Nodes>
-ADDR_084
+ADDR_086
 <Visited Children>
-ADDR_085
+ADDR_087
 0
 <TemplateSpecializationTypeData>
-ADDR_085
+ADDR_087
 TemplateSpecializationType
 Holder<ns::Box>
 NONE
 0
 0
 0
-ADDR_076
+ADDR_078
 0
 nullptr_type
 Holder
-ADDR_022
+ADDR_025
 1
 Template
 QualifiedTemplate
@@ -2374,43 +2466,43 @@ ns::
 0
 ADDR_009
 <Id to Class Map>
-ADDR_085
+ADDR_087
 TemplateSpecializationType
 <Visited Children>
-ADDR_086
+ADDR_088
 0
 <ElaboratedTypeData>
-ADDR_086
+ADDR_088
 ElaboratedType
 Holder<ns::Box>
 NONE
 0
 0
 0
-ADDR_085
+ADDR_087
 None
 
-ADDR_085
+ADDR_087
 <Id to Class Map>
-ADDR_086
+ADDR_088
 ElaboratedType
 <Top Level Types>
-ADDR_086
+ADDR_088
 <Top Level Types>
-ADDR_086
+ADDR_088
 <Visited Children>
-ADDR_087
+ADDR_089
 0
 <CXXConstructExprData>
-ADDR_087
+ADDR_089
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-27
+29
 17
 <end>
 0
 0
-ADDR_086
+ADDR_088
 0
 0
 0
@@ -2420,22 +2512,22 @@ ADDR_086
 0
 Complete
 1
-ADDR_082
+ADDR_084
 <Id to Class Map>
-ADDR_087
+ADDR_089
 CXXConstructExpr
 <Visited Children>
-ADDR_084
+ADDR_086
 1
-ADDR_087
+ADDR_089
 <VarDeclData>
-ADDR_084
+ADDR_086
 VarDecl
 <TEST_DIR>/template_names.cpp
-27
+29
 1
 <TEST_DIR>/template_names.cpp
-27
+29
 17
 0
 0
@@ -2452,7 +2544,7 @@ byName
 0
 External
 Default
-ADDR_086
+ADDR_088
 0
 None
 NONE
@@ -2463,15 +2555,15 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_084
+ADDR_086
 VarDecl
 <Top Level Nodes>
-ADDR_088
+ADDR_090
 <Visited Children>
-ADDR_089
+ADDR_091
 0
 <TemplateTypeParmTypeData>
-ADDR_089
+ADDR_091
 TemplateTypeParmType
 U
 DEPENDENT
@@ -2482,21 +2574,21 @@ nullptr_type
 0
 0
 0
-ADDR_090
+ADDR_092
 <Id to Class Map>
-ADDR_089
+ADDR_091
 TemplateTypeParmType
 <Visited Children>
-ADDR_090
+ADDR_092
 0
 <TemplateTypeParmDeclData>
-ADDR_090
+ADDR_092
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 15
 <TEST_DIR>/template_names.cpp
-5
+6
 24
 0
 0
@@ -2513,18 +2605,18 @@ U
 0
 None
 Default
-ADDR_089
+ADDR_091
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_090
+ADDR_092
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_091
+ADDR_093
 0
 <TypeData>
-ADDR_091
+ADDR_093
 InjectedClassNameType
 Rebind<U>
 DEPENDENT
@@ -2533,19 +2625,19 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_091
+ADDR_093
 InjectedClassNameType
 <Visited Children>
-ADDR_092
+ADDR_094
 0
 <CXXRecordDeclData>
-ADDR_092
+ADDR_094
 CXXRecordDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 27
 <TEST_DIR>/template_names.cpp
-5
+6
 34
 0
 0
@@ -2562,28 +2654,28 @@ Rebind
 0
 External
 Default
-ADDR_091
+ADDR_093
 Struct
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_092
+ADDR_094
 CXXRecordDecl
 <Visited Children>
-ADDR_093
+ADDR_095
 2
-ADDR_090
 ADDR_092
+ADDR_094
 <TemplateDeclData>
-ADDR_093
+ADDR_095
 ClassTemplateDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 5
 <TEST_DIR>/template_names.cpp
-5
+6
 34
 0
 0
@@ -2601,16 +2693,16 @@ Rebind
 External
 Default
 1
-ADDR_090
 ADDR_092
+ADDR_094
 <Id to Class Map>
-ADDR_093
+ADDR_095
 ClassTemplateDecl
 <Visited Children>
-ADDR_094
+ADDR_096
 0
 <TemplateTypeParmTypeData>
-ADDR_094
+ADDR_096
 TemplateTypeParmType
 U
 DEPENDENT
@@ -2621,21 +2713,21 @@ nullptr_type
 0
 0
 0
-ADDR_095
+ADDR_097
 <Id to Class Map>
-ADDR_094
+ADDR_096
 TemplateTypeParmType
 <Visited Children>
-ADDR_095
+ADDR_097
 0
 <TemplateTypeParmDeclData>
-ADDR_095
+ADDR_097
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 15
 <TEST_DIR>/template_names.cpp
-8
+10
 24
 0
 0
@@ -2652,18 +2744,18 @@ U
 0
 None
 Default
-ADDR_094
+ADDR_096
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_095
+ADDR_097
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_096
+ADDR_098
 0
 <TemplateSpecializationTypeData>
-ADDR_096
+ADDR_098
 TemplateSpecializationType
 Box<U>
 DEPENDENT
@@ -2677,39 +2769,39 @@ Box
 ADDR_009
 1
 Type
-ADDR_094
-<Id to Class Map>
 ADDR_096
+<Id to Class Map>
+ADDR_098
 TemplateSpecializationType
 <Visited Children>
-ADDR_097
+ADDR_099
 0
 <ElaboratedTypeData>
-ADDR_097
+ADDR_099
 ElaboratedType
 Box<U>
 DEPENDENT
 0
 0
 0
-ADDR_096
+ADDR_098
 None
 
-ADDR_096
+ADDR_098
 <Id to Class Map>
-ADDR_097
+ADDR_099
 ElaboratedType
 <Visited Children>
-ADDR_098
+ADDR_100
 0
 <TypedefNameDeclData>
-ADDR_098
+ADDR_100
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 27
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -2727,23 +2819,23 @@ Alias
 None
 Default
 nullptr_type
-ADDR_097
+ADDR_099
 <Id to Class Map>
-ADDR_098
+ADDR_100
 TypeAliasDecl
 <Visited Children>
-ADDR_099
+ADDR_101
 2
-ADDR_095
-ADDR_098
+ADDR_097
+ADDR_100
 <TemplateDeclData>
-ADDR_099
+ADDR_101
 TypeAliasTemplateDecl
 <TEST_DIR>/template_names.cpp
-8
+10
 5
 <TEST_DIR>/template_names.cpp
-8
+10
 46
 0
 0
@@ -2761,16 +2853,16 @@ Alias
 External
 Default
 1
-ADDR_095
-ADDR_098
+ADDR_097
+ADDR_100
 <Id to Class Map>
-ADDR_099
+ADDR_101
 TypeAliasTemplateDecl
 <Visited Children>
-ADDR_100
+ADDR_102
 0
 <BuiltinTypeData>
-ADDR_100
+ADDR_102
 BuiltinType
 char
 NONE
@@ -2781,21 +2873,21 @@ nullptr_type
 Char_S
 char
 <Id to Class Map>
-ADDR_100
+ADDR_102
 BuiltinType
 <Visited Children>
-ADDR_101
+ADDR_103
 2
-ADDR_093
-ADDR_099
-<ClassTemplateSpecializationDeclData>
+ADDR_095
 ADDR_101
+<ClassTemplateSpecializationDeclData>
+ADDR_103
 ClassTemplateSpecializationDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 1
 <TEST_DIR>/template_names.cpp
-9
+11
 1
 0
 0
@@ -2812,25 +2904,25 @@ Box
 0
 External
 Default
-ADDR_102
+ADDR_104
 Struct
 1
 0
 0
-ADDR_101
+ADDR_103
 ADDR_009
 ImplicitInstantiation
 1
 Type
-ADDR_100
+ADDR_102
 <Id to Class Map>
-ADDR_101
+ADDR_103
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_102
+ADDR_104
 0
 <TagTypeData>
-ADDR_102
+ADDR_104
 RecordType
 ns::Box<char>
 NONE
@@ -2838,78 +2930,78 @@ NONE
 0
 0
 nullptr_type
-ADDR_101
+ADDR_103
 <Id to Class Map>
-ADDR_102
+ADDR_104
 RecordType
 <Visited Children>
-ADDR_103
+ADDR_105
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_103
+ADDR_105
 SubstTemplateTypeParmType
 char
 NONE
 0
 0
 0
-ADDR_100
-ADDR_047
-ADDR_100
+ADDR_102
+ADDR_049
+ADDR_102
 <Id to Class Map>
-ADDR_103
+ADDR_105
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_104
+ADDR_106
 0
 <TemplateSpecializationTypeData>
-ADDR_104
+ADDR_106
 TemplateSpecializationType
 Box<char>
 NONE
 0
 0
 0
-ADDR_102
+ADDR_104
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_103
+ADDR_105
 <Id to Class Map>
-ADDR_104
+ADDR_106
 TemplateSpecializationType
 <Visited Children>
-ADDR_105
+ADDR_107
 0
 <ElaboratedTypeData>
-ADDR_105
+ADDR_107
 ElaboratedType
 Box<char>
 NONE
 0
 0
 0
-ADDR_104
+ADDR_106
 None
 
-ADDR_104
+ADDR_106
 <Id to Class Map>
-ADDR_105
+ADDR_107
 ElaboratedType
 <Visited Children>
-ADDR_106
+ADDR_108
 0
 <TypedefNameDeclData>
-ADDR_106
+ADDR_108
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-6
+7
 9
 <TEST_DIR>/template_names.cpp
-6
+7
 27
 0
 0
@@ -2926,60 +3018,60 @@ type
 0
 None
 Default
+ADDR_109
 ADDR_107
-ADDR_105
 <Id to Class Map>
-ADDR_106
+ADDR_108
 TypeAliasDecl
 <Visited Children>
-ADDR_107
+ADDR_109
 0
 <TypedefTypeData>
-ADDR_107
+ADDR_109
 TypedefType
 ns::Box<int>::Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_105
-ADDR_106
-<Id to Class Map>
 ADDR_107
+ADDR_108
+<Id to Class Map>
+ADDR_109
 TypedefType
 <Visited Children>
-ADDR_108
+ADDR_110
 0
 <ElaboratedTypeData>
-ADDR_108
+ADDR_110
 ElaboratedType
 typename Box<int>::template Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_107
+ADDR_109
 Typename
 Box<int>::template Rebind<char>::
-ADDR_107
+ADDR_109
 <Id to Class Map>
-ADDR_108
+ADDR_110
 ElaboratedType
 <Top Level Types>
-ADDR_108
+ADDR_110
 <Visited Children>
-ADDR_109
+ADDR_111
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_109
+ADDR_111
 FieldDecl
 <TEST_DIR>/template_names.cpp
-19
+21
 5
 <TEST_DIR>/template_names.cpp
-19
+21
 45
 0
 0
@@ -2996,124 +3088,124 @@ rebound
 1
 External
 Default
-ADDR_108
+ADDR_110
 0
 0
 <Id to Class Map>
-ADDR_109
+ADDR_111
 FieldDecl
 <Visited Children>
-ADDR_110
+ADDR_112
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_110
+ADDR_112
 SubstTemplateTypeParmType
 char
 NONE
 0
 0
 0
-ADDR_100
-ADDR_052
-ADDR_100
+ADDR_102
+ADDR_054
+ADDR_102
 <Id to Class Map>
-ADDR_110
+ADDR_112
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_111
+ADDR_113
 0
 <TemplateSpecializationTypeData>
-ADDR_111
+ADDR_113
 TemplateSpecializationType
 Box<char>
 NONE
 0
 0
 0
-ADDR_102
+ADDR_104
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_110
+ADDR_112
 <Id to Class Map>
-ADDR_111
+ADDR_113
 TemplateSpecializationType
 <Visited Children>
-ADDR_112
+ADDR_114
 0
 <ElaboratedTypeData>
-ADDR_112
+ADDR_114
 ElaboratedType
 Box<char>
 NONE
 0
 0
 0
-ADDR_111
+ADDR_113
 None
 
-ADDR_111
+ADDR_113
 <Id to Class Map>
-ADDR_112
+ADDR_114
 ElaboratedType
 <Visited Children>
-ADDR_113
+ADDR_115
 0
 <TemplateSpecializationTypeData>
-ADDR_113
+ADDR_115
 TemplateSpecializationType
-Alias<char>
+template Alias<char>
 NONE
 0
 0
 0
-ADDR_112
+ADDR_114
 1
-ADDR_112
+ADDR_114
 Alias
-ADDR_056
+ADDR_058
 1
 Type
-ADDR_100
+ADDR_102
 <Id to Class Map>
-ADDR_113
+ADDR_115
 TemplateSpecializationType
 <Visited Children>
-ADDR_114
+ADDR_116
 0
 <ElaboratedTypeData>
-ADDR_114
+ADDR_116
 ElaboratedType
 typename Box<int>::template Alias<char>
 NONE
 0
 0
 0
-ADDR_113
+ADDR_115
 Typename
 Box<int>::
-ADDR_113
+ADDR_115
 <Id to Class Map>
-ADDR_114
+ADDR_116
 ElaboratedType
 <Top Level Types>
-ADDR_114
+ADDR_116
 <Visited Children>
-ADDR_115
+ADDR_117
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_115
+ADDR_117
 FieldDecl
 <TEST_DIR>/template_names.cpp
-20
+22
 5
 <TEST_DIR>/template_names.cpp
-20
+22
 38
 0
 0
@@ -3130,17 +3222,17 @@ alias
 1
 External
 Default
-ADDR_114
+ADDR_116
 0
 0
 <Id to Class Map>
-ADDR_115
+ADDR_117
 FieldDecl
 <Visited Children>
-ADDR_116
+ADDR_118
 0
 <TemplateTypeParmTypeData>
-ADDR_116
+ADDR_118
 TemplateTypeParmType
 U
 DEPENDENT
@@ -3151,21 +3243,21 @@ nullptr_type
 0
 0
 0
-ADDR_117
+ADDR_119
 <Id to Class Map>
-ADDR_116
+ADDR_118
 TemplateTypeParmType
 <Visited Children>
-ADDR_117
+ADDR_119
 0
 <TemplateTypeParmDeclData>
-ADDR_117
+ADDR_119
 TemplateTypeParmDecl
 <TEST_DIR>/template_names.cpp
-5
+6
 15
 <TEST_DIR>/template_names.cpp
-5
+6
 24
 0
 0
@@ -3182,81 +3274,81 @@ U
 0
 None
 Default
-ADDR_116
+ADDR_118
 TYPENAME
 0
 nullptr_type
 <Id to Class Map>
-ADDR_117
+ADDR_119
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_118
+ADDR_120
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_118
+ADDR_120
 SubstTemplateTypeParmType
 char
 NONE
 0
 0
 0
-ADDR_100
-ADDR_117
-ADDR_100
+ADDR_102
+ADDR_119
+ADDR_102
 <Id to Class Map>
-ADDR_118
+ADDR_120
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_119
+ADDR_121
 0
 <TemplateSpecializationTypeData>
-ADDR_119
+ADDR_121
 TemplateSpecializationType
 Box<char>
 NONE
 0
 0
 0
-ADDR_102
+ADDR_104
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_118
+ADDR_120
 <Id to Class Map>
-ADDR_119
+ADDR_121
 TemplateSpecializationType
 <Visited Children>
-ADDR_120
+ADDR_122
 0
 <ElaboratedTypeData>
-ADDR_120
+ADDR_122
 ElaboratedType
 Box<char>
 NONE
 0
 0
 0
-ADDR_119
+ADDR_121
 None
 
-ADDR_119
+ADDR_121
 <Id to Class Map>
-ADDR_120
+ADDR_122
 ElaboratedType
 <Visited Children>
-ADDR_121
+ADDR_123
 0
 <TypedefNameDeclData>
-ADDR_121
+ADDR_123
 TypeAliasDecl
 <TEST_DIR>/template_names.cpp
-6
+7
 9
 <TEST_DIR>/template_names.cpp
-6
+7
 27
 0
 0
@@ -3273,50 +3365,50 @@ type
 0
 None
 Default
+ADDR_124
 ADDR_122
-ADDR_120
 <Id to Class Map>
-ADDR_121
+ADDR_123
 TypeAliasDecl
 <Visited Children>
-ADDR_122
+ADDR_124
 0
 <TypedefTypeData>
-ADDR_122
+ADDR_124
 TypedefType
 ns::Box<ns::Box<int>>::Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_120
-ADDR_121
-<Id to Class Map>
 ADDR_122
+ADDR_123
+<Id to Class Map>
+ADDR_124
 TypedefType
 <Visited Children>
-ADDR_123
+ADDR_125
 0
 <ElaboratedTypeData>
-ADDR_123
+ADDR_125
 ElaboratedType
 typename ns::Box<Box<int>>::template Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_122
+ADDR_124
 Typename
 ns::Box<Box<int>>::template Rebind<char>::
-ADDR_122
+ADDR_124
 <Id to Class Map>
-ADDR_123
+ADDR_125
 ElaboratedType
 <Visited Children>
-ADDR_124
+ADDR_126
 0
 <QualTypeData>
-ADDR_124
+ADDR_126
 QualType
 const ns::Box<char>
 NONE
@@ -3328,47 +3420,7 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_102
-<Id to Class Map>
-ADDR_124
-QualType
-<Visited Children>
-ADDR_125
-0
-<QualTypeData>
-ADDR_125
-QualType
-const Box<char>
-NONE
-0
-0
-0
-ADDR_102
-1
-CONST
-NONE
-0
-ADDR_119
-<Id to Class Map>
-ADDR_125
-QualType
-<Visited Children>
-ADDR_126
-0
-<QualTypeData>
-ADDR_126
-QualType
-const Box<char>
-NONE
-0
-0
-0
-ADDR_119
-1
-CONST
-NONE
-0
-ADDR_120
+ADDR_104
 <Id to Class Map>
 ADDR_126
 QualType
@@ -3377,56 +3429,96 @@ ADDR_127
 0
 <QualTypeData>
 ADDR_127
+QualType
+const Box<char>
+NONE
+0
+0
+0
+ADDR_104
+1
+CONST
+NONE
+0
+ADDR_121
+<Id to Class Map>
+ADDR_127
+QualType
+<Visited Children>
+ADDR_128
+0
+<QualTypeData>
+ADDR_128
+QualType
+const Box<char>
+NONE
+0
+0
+0
+ADDR_121
+1
+CONST
+NONE
+0
+ADDR_122
+<Id to Class Map>
+ADDR_128
+QualType
+<Visited Children>
+ADDR_129
+0
+<QualTypeData>
+ADDR_129
 QualType
 const ns::Box<ns::Box<int>>::Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_120
+ADDR_122
 1
 CONST
 NONE
 0
-ADDR_122
+ADDR_124
 <Id to Class Map>
-ADDR_127
+ADDR_129
 QualType
 <Visited Children>
-ADDR_128
+ADDR_130
 0
 <QualTypeData>
-ADDR_128
+ADDR_130
 QualType
 const typename ns::Box<Box<int>>::template Rebind<char>::type
 NONE
 0
 0
 0
-ADDR_122
+ADDR_124
 1
 CONST
 NONE
 0
-ADDR_123
+ADDR_125
 <Id to Class Map>
-ADDR_128
+ADDR_130
 QualType
 <Top Level Types>
-ADDR_128
+ADDR_130
 <Visited Children>
-ADDR_129
+ADDR_131
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_129
+ADDR_131
 FieldDecl
 <TEST_DIR>/template_names.cpp
-21
+23
 5
 <TEST_DIR>/template_names.cpp
-21
+23
 60
 0
 0
@@ -3443,26 +3535,26 @@ nested
 1
 External
 Default
-ADDR_128
+ADDR_130
 0
 0
 <Id to Class Map>
-ADDR_129
+ADDR_131
 FieldDecl
 <Visited Children>
-ADDR_130
+ADDR_132
 3
-ADDR_109
-ADDR_115
-ADDR_129
+ADDR_111
+ADDR_117
+ADDR_131
 <ClassTemplateSpecializationDeclData>
-ADDR_130
+ADDR_132
 ClassTemplateSpecializationDecl
 <TEST_DIR>/template_names.cpp
-18
+20
 1
 <TEST_DIR>/template_names.cpp
-22
+24
 1
 0
 0
@@ -3479,25 +3571,25 @@ Dependent
 0
 External
 Default
-ADDR_131
+ADDR_133
 Struct
 1
 0
 0
-ADDR_130
-ADDR_033
+ADDR_132
+ADDR_035
 ImplicitInstantiation
 1
 Type
-ADDR_058
+ADDR_060
 <Id to Class Map>
-ADDR_130
+ADDR_132
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_131
+ADDR_133
 0
 <TagTypeData>
-ADDR_131
+ADDR_133
 RecordType
 Dependent<ns::Box<int>>
 NONE
@@ -3505,116 +3597,116 @@ NONE
 0
 0
 nullptr_type
-ADDR_130
+ADDR_132
 <Id to Class Map>
-ADDR_131
+ADDR_133
 RecordType
 <Visited Children>
-ADDR_132
+ADDR_134
 0
 <TemplateSpecializationTypeData>
-ADDR_132
+ADDR_134
 TemplateSpecializationType
 Box<int>
 NONE
 0
 0
 0
-ADDR_058
+ADDR_060
 0
 nullptr_type
 Box
 ADDR_009
 1
 Type
-ADDR_028
+ADDR_012
 <Id to Class Map>
-ADDR_132
+ADDR_134
 TemplateSpecializationType
 <Visited Children>
-ADDR_133
+ADDR_135
 0
 <ElaboratedTypeData>
-ADDR_133
+ADDR_135
 ElaboratedType
 ns::Box<int>
 NONE
 0
 0
 0
-ADDR_132
+ADDR_134
 None
 ns::
-ADDR_132
+ADDR_134
 <Id to Class Map>
-ADDR_133
+ADDR_135
 ElaboratedType
 <Visited Children>
-ADDR_134
+ADDR_136
 0
 <TemplateSpecializationTypeData>
-ADDR_134
+ADDR_136
 TemplateSpecializationType
 Dependent<ns::Box<int>>
 NONE
 0
 0
 0
-ADDR_131
+ADDR_133
 0
 nullptr_type
 Dependent
-ADDR_033
+ADDR_035
 1
 Type
-ADDR_133
+ADDR_135
 <Id to Class Map>
-ADDR_134
+ADDR_136
 TemplateSpecializationType
 <Visited Children>
-ADDR_135
+ADDR_137
 0
 <ElaboratedTypeData>
-ADDR_135
+ADDR_137
 ElaboratedType
 Dependent<ns::Box<int>>
 NONE
 0
 0
 0
-ADDR_134
+ADDR_136
 None
 
-ADDR_134
+ADDR_136
 <Id to Class Map>
-ADDR_135
+ADDR_137
 ElaboratedType
 <Top Level Types>
-ADDR_135
+ADDR_137
 <Top Level Types>
-ADDR_135
+ADDR_137
 <Top Level Types>
-ADDR_062
+ADDR_064
 <Visited Children>
-ADDR_136
+ADDR_138
 0
 <StmtData>
-ADDR_136
+ADDR_138
 CompoundStmt
 <TEST_DIR>/template_names.cpp
-18
+20
 30
 <end>
 0
 0
 <Id to Class Map>
-ADDR_136
+ADDR_138
 CompoundStmt
 <Visited Children>
-ADDR_137
+ADDR_139
 0
 <PointerTypeData>
-ADDR_137
+ADDR_139
 PointerType
 Dependent<ns::Box<int>> *
 NONE
@@ -3622,34 +3714,34 @@ NONE
 0
 0
 nullptr_type
-ADDR_131
+ADDR_133
 <Id to Class Map>
-ADDR_137
+ADDR_139
 PointerType
 <Top Level Types>
-ADDR_108
+ADDR_110
 <Top Level Types>
-ADDR_062
+ADDR_064
 <Visited Children>
-ADDR_138
+ADDR_140
 0
 <StmtData>
-ADDR_138
+ADDR_140
 CompoundStmt
 <TEST_DIR>/template_names.cpp
-4
+5
 30
 <end>
 0
 0
 <Id to Class Map>
-ADDR_138
+ADDR_140
 CompoundStmt
 <Visited Children>
-ADDR_139
+ADDR_141
 0
 <PointerTypeData>
-ADDR_139
+ADDR_141
 PointerType
 ns::Box<char> *
 NONE
@@ -3657,19 +3749,19 @@ NONE
 0
 0
 nullptr_type
-ADDR_102
+ADDR_104
 <Id to Class Map>
-ADDR_139
+ADDR_141
 PointerType
 <Visited Children>
-ADDR_140
+ADDR_142
 1
-ADDR_138
-<CXXConstructorDeclData>
 ADDR_140
+<CXXConstructorDeclData>
+ADDR_142
 CXXConstructorDecl
 <TEST_DIR>/template_names.cpp
-4
+5
 30
 <end>
 0
@@ -3687,7 +3779,7 @@ Box
 1
 External
 Default
-ADDR_062
+ADDR_064
 0
 1
 0
@@ -3698,10 +3790,10 @@ None
 0
 0
 nullptr_decl
-ADDR_140
+ADDR_142
 nullptr_decl
 0
-ADDR_101
+ADDR_103
 0
 0
 1
@@ -3710,8 +3802,8 @@ ADDR_101
 0
 0
 0
-ADDR_139
-ADDR_102
+ADDR_141
+ADDR_104
 1
 0
 0
@@ -3721,21 +3813,21 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_140
+ADDR_142
 CXXConstructorDecl
 <Visited Children>
-ADDR_141
+ADDR_143
 0
 <CXXConstructExprData>
-ADDR_141
+ADDR_143
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-18
+20
 30
 <end>
 0
 0
-ADDR_108
+ADDR_110
 0
 0
 0
@@ -3745,75 +3837,75 @@ ADDR_108
 0
 Complete
 1
-ADDR_140
+ADDR_142
 <Id to Class Map>
-ADDR_141
+ADDR_143
 CXXConstructExpr
 <Top Level Types>
-ADDR_114
-<Visited Children>
-ADDR_142
-0
-<CXXConstructExprData>
-ADDR_142
-CXXConstructExpr
-<TEST_DIR>/template_names.cpp
-18
-30
-<end>
-0
-0
-ADDR_114
-0
-0
-0
-0
-0
-0
-0
-Complete
-1
-ADDR_140
-<Id to Class Map>
-ADDR_142
-CXXConstructExpr
-<Top Level Types>
-ADDR_128
-<Visited Children>
-ADDR_143
-0
-<CXXConstructExprData>
-ADDR_143
-CXXConstructExpr
-<TEST_DIR>/template_names.cpp
-18
-30
-<end>
-0
-0
-ADDR_128
-0
-0
-0
-0
-0
-0
-0
-Complete
-1
-ADDR_140
-<Id to Class Map>
-ADDR_143
-CXXConstructExpr
+ADDR_116
 <Visited Children>
 ADDR_144
+0
+<CXXConstructExprData>
+ADDR_144
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+ADDR_116
+0
+0
+0
+0
+0
+0
+0
+Complete
 1
-ADDR_136
+ADDR_142
+<Id to Class Map>
+ADDR_144
+CXXConstructExpr
+<Top Level Types>
+ADDR_130
+<Visited Children>
+ADDR_145
+0
+<CXXConstructExprData>
+ADDR_145
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+ADDR_130
+0
+0
+0
+0
+0
+0
+0
+Complete
+1
+ADDR_142
+<Id to Class Map>
+ADDR_145
+CXXConstructExpr
+<Visited Children>
+ADDR_146
+1
+ADDR_138
 <CXXConstructorDeclData>
-ADDR_144
+ADDR_146
 CXXConstructorDecl
 <TEST_DIR>/template_names.cpp
-18
+20
 30
 <end>
 0
@@ -3831,7 +3923,7 @@ Dependent
 1
 External
 Default
-ADDR_062
+ADDR_064
 0
 1
 0
@@ -3842,10 +3934,10 @@ None
 0
 0
 nullptr_decl
-ADDR_144
+ADDR_146
 nullptr_decl
 0
-ADDR_130
+ADDR_132
 0
 0
 1
@@ -3854,24 +3946,24 @@ ADDR_130
 0
 0
 0
-ADDR_137
-ADDR_131
+ADDR_139
+ADDR_133
 1
 0
 3
 ANY_MEMBER_INITIALIZER
-ADDR_109
-ADDR_141
-0
-0
-ANY_MEMBER_INITIALIZER
-ADDR_115
-ADDR_142
-0
-0
-ANY_MEMBER_INITIALIZER
-ADDR_129
+ADDR_111
 ADDR_143
+0
+0
+ANY_MEMBER_INITIALIZER
+ADDR_117
+ADDR_144
+0
+0
+ANY_MEMBER_INITIALIZER
+ADDR_131
+ADDR_145
 0
 0
 1
@@ -3880,21 +3972,21 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_144
+ADDR_146
 CXXConstructorDecl
 <Visited Children>
-ADDR_145
+ADDR_147
 0
 <CXXConstructExprData>
-ADDR_145
+ADDR_147
 CXXConstructExpr
 <TEST_DIR>/template_names.cpp
-28
+30
 25
 <end>
 0
 0
-ADDR_135
+ADDR_137
 0
 0
 0
@@ -3904,22 +3996,22 @@ ADDR_135
 0
 Complete
 1
-ADDR_144
+ADDR_146
 <Id to Class Map>
-ADDR_145
+ADDR_147
 CXXConstructExpr
 <Visited Children>
-ADDR_088
+ADDR_090
 1
-ADDR_145
+ADDR_147
 <VarDeclData>
-ADDR_088
+ADDR_090
 VarDecl
 <TEST_DIR>/template_names.cpp
-28
+30
 1
 <TEST_DIR>/template_names.cpp
-28
+30
 25
 0
 0
@@ -3936,7 +4028,7 @@ instantiated
 0
 External
 Default
-ADDR_135
+ADDR_137
 0
 None
 NONE
@@ -3947,5 +4039,1813 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_088
+ADDR_090
+VarDecl
+<Top Level Nodes>
+ADDR_148
+<Top Level Types>
+ADDR_013
+<Top Level Types>
+ADDR_013
+<Visited Children>
+ADDR_149
+0
+<TagTypeData>
+ADDR_149
+RecordType
+ns::Box<int>::Rebind<char>
+NONE
+0
+0
+0
+nullptr_type
+ADDR_150
+<Id to Class Map>
+ADDR_149
+RecordType
+<Visited Children>
+ADDR_150
+2
+ADDR_108
+ADDR_151
+<ClassTemplateSpecializationDeclData>
+ADDR_150
+ClassTemplateSpecializationDecl
+<TEST_DIR>/template_names.cpp
+6
+5
+<TEST_DIR>/template_names.cpp
+6
+34
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<int>
+Rebind
+0
+1
+0
+External
+Default
+ADDR_149
+Struct
+1
+0
+0
+ADDR_150
+ADDR_052
+ImplicitInstantiation
+1
+Type
+ADDR_102
+<Id to Class Map>
+ADDR_150
+ClassTemplateSpecializationDecl
+<Visited Children>
+ADDR_151
+0
+<CXXMethodDeclData>
+ADDR_151
+CXXMethodDecl
+<TEST_DIR>/template_names.cpp
+8
+9
+<TEST_DIR>/template_names.cpp
+8
+26
+0
+0
+0
+0
+1
+0
+0
+0
+ns::Box<int>::Rebind<char>
+count
+0
+1
+0
+External
+Default
+ADDR_013
+0
+0
+2
+Static
+0
+0
+0
+0
+0
+nullptr_decl
+ADDR_151
+nullptr_decl
+0
+ADDR_150
+0
+1
+0
+0
+0
+0
+0
+0
+nullptr_type
+nullptr_type
+0
+0
+<Id to Class Map>
+ADDR_151
+CXXMethodDecl
+<Visited Children>
+ADDR_152
+0
+<DeclRefExprData>
+ADDR_152
+DeclRefExpr
+<TEST_DIR>/template_names.cpp
+32
+10
+<TEST_DIR>/template_names.cpp
+32
+47
+0
+0
+ADDR_013
+1
+0
+0
+ns::Box<int>::template Rebind<char>::
+0
+ADDR_151
+<Id to Class Map>
+ADDR_152
+DeclRefExpr
+<Visited Children>
+ADDR_153
+0
+<PointerTypeData>
+ADDR_153
+PointerType
+int (*)()
+NONE
+0
+0
+0
+nullptr_type
+ADDR_013
+<Id to Class Map>
+ADDR_153
+PointerType
+<Top Level Types>
+ADDR_153
+<Visited Children>
+ADDR_154
+1
+ADDR_152
+<ExprData>
+ADDR_154
+ImplicitCastExpr
+<TEST_DIR>/template_names.cpp
+32
+10
+<TEST_DIR>/template_names.cpp
+32
+47
+0
+0
+ADDR_153
+0
+0
+0
+<Id to Class Map>
+ADDR_154
+ImplicitCastExpr
+<Top Level Types>
+ADDR_012
+<Visited Children>
+ADDR_155
+1
+ADDR_154
+<CallExprData>
+ADDR_155
+CallExpr
+<TEST_DIR>/template_names.cpp
+32
+10
+<TEST_DIR>/template_names.cpp
+32
+53
+0
+0
+ADDR_012
+0
+0
+0
+ADDR_151
+<Id to Class Map>
+ADDR_155
+CallExpr
+<Visited Children>
+ADDR_156
+0
+<DecltypeTypeData>
+ADDR_156
+DecltypeType
+decltype(ns::Box<int>::template Rebind<char>::count())
+NONE
+0
+0
+0
+ADDR_012
+1
+ADDR_155
+<Id to Class Map>
+ADDR_156
+DecltypeType
+<Top Level Types>
+ADDR_156
+<Visited Children>
+ADDR_148
+0
+<VarDeclData>
+ADDR_148
+VarDecl
+<TEST_DIR>/template_names.cpp
+32
+1
+<TEST_DIR>/template_names.cpp
+32
+56
+0
+0
+0
+0
+0
+0
+0
+0
+
+inDecltype
+0
+0
+0
+External
+Default
+ADDR_156
+0
+None
+NONE
+0
+CINIT
+0
+0
+0
+1
+<Id to Class Map>
+ADDR_148
+VarDecl
+<Top Level Nodes>
+ADDR_157
+<Visited Children>
+ADDR_158
+0
+<ElaboratedTypeData>
+ADDR_158
+ElaboratedType
+ns::Box<int>::template Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_109
+None
+ns::Box<int>::template Rebind<char>::
+ADDR_109
+<Id to Class Map>
+ADDR_158
+ElaboratedType
+<Visited Children>
+ADDR_159
+0
+<FunctionProtoTypeData>
+ADDR_159
+FunctionProtoType
+void (ns::Box<int>::template Rebind<char>::type)
+NONE
+0
+0
+0
+nullptr_type
+0
+0
+0
+0
+0
+0
+0
+C
+ADDR_063
+1
+1
+ADDR_158
+0
+0
+None
+None
+0
+<Id to Class Map>
+ADDR_159
+FunctionProtoType
+<Visited Children>
+ADDR_160
+0
+<TypeData>
+ADDR_160
+ParenType
+void (ns::Box<int>::template Rebind<char>::type)
+NONE
+0
+0
+0
+ADDR_159
+<Id to Class Map>
+ADDR_160
+ParenType
+<Visited Children>
+ADDR_161
+0
+<PointerTypeData>
+ADDR_161
+PointerType
+void (*)(ns::Box<int>::template Rebind<char>::type)
+NONE
+0
+0
+0
+nullptr_type
+ADDR_160
+<Id to Class Map>
+ADDR_161
+PointerType
+<Top Level Types>
+ADDR_161
+<Visited Children>
+ADDR_157
+0
+<VarDeclData>
+ADDR_157
+VarDecl
+<TEST_DIR>/template_names.cpp
+33
+1
+<TEST_DIR>/template_names.cpp
+33
+61
+0
+0
+0
+0
+0
+0
+0
+0
+
+inFunction
+0
+0
+0
+External
+Default
+ADDR_161
+0
+None
+NONE
+0
+CINIT
+0
+0
+0
+1
+<Id to Class Map>
+ADDR_157
+VarDecl
+<Top Level Types>
+ADDR_158
+<Visited Children>
+ADDR_162
+0
+<ParmVarDeclData>
+ADDR_162
+ParmVarDecl
+<TEST_DIR>/template_names.cpp
+33
+20
+<TEST_DIR>/template_names.cpp
+33
+57
+0
+0
+0
+0
+0
+0
+0
+0
+
+
+0
+0
+0
+None
+Default
+ADDR_158
+0
+None
+NONE
+0
+CINIT
+0
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_162
+ParmVarDecl
+<Top Level Nodes>
+ADDR_163
+<Visited Children>
+ADDR_164
+0
+<TemplateTypeParmTypeData>
+ADDR_164
+TemplateTypeParmType
+U
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_165
+<Id to Class Map>
+ADDR_164
+TemplateTypeParmType
+<Visited Children>
+ADDR_165
+0
+<TemplateTypeParmDeclData>
+ADDR_165
+TemplateTypeParmDecl
+<TEST_DIR>/template_names.cpp
+6
+15
+<TEST_DIR>/template_names.cpp
+6
+24
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>::Rebind
+U
+0
+1
+0
+None
+Default
+ADDR_164
+TYPENAME
+0
+nullptr_type
+<Id to Class Map>
+ADDR_165
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_166
+0
+<SubstTemplateTypeParmTypeData>
+ADDR_166
+SubstTemplateTypeParmType
+char
+NONE
+0
+0
+0
+ADDR_102
+ADDR_165
+ADDR_102
+<Id to Class Map>
+ADDR_166
+SubstTemplateTypeParmType
+<Visited Children>
+ADDR_167
+0
+<TemplateSpecializationTypeData>
+ADDR_167
+TemplateSpecializationType
+Box<char>
+NONE
+0
+0
+0
+ADDR_104
+0
+nullptr_type
+Box
+ADDR_009
+1
+Type
+ADDR_166
+<Id to Class Map>
+ADDR_167
+TemplateSpecializationType
+<Visited Children>
+ADDR_168
+0
+<ElaboratedTypeData>
+ADDR_168
+ElaboratedType
+Box<char>
+NONE
+0
+0
+0
+ADDR_167
+None
+
+ADDR_167
+<Id to Class Map>
+ADDR_168
+ElaboratedType
+<Visited Children>
+ADDR_169
+0
+<TypedefNameDeclData>
+ADDR_169
+TypeAliasDecl
+<TEST_DIR>/template_names.cpp
+7
+9
+<TEST_DIR>/template_names.cpp
+7
+27
+0
+0
+0
+0
+1
+0
+0
+0
+ns::Box<ns::Box<char>>::Rebind<char>
+type
+0
+1
+0
+None
+Default
+ADDR_170
+ADDR_168
+<Id to Class Map>
+ADDR_169
+TypeAliasDecl
+<Visited Children>
+ADDR_170
+0
+<TypedefTypeData>
+ADDR_170
+TypedefType
+ns::Box<ns::Box<char>>::Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_168
+ADDR_169
+<Id to Class Map>
+ADDR_170
+TypedefType
+<Visited Children>
+ADDR_171
+0
+<ElaboratedTypeData>
+ADDR_171
+ElaboratedType
+typename Box<Box<char>>::template Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_170
+Typename
+Box<Box<char>>::template Rebind<char>::
+ADDR_170
+<Id to Class Map>
+ADDR_171
+ElaboratedType
+<Top Level Types>
+ADDR_171
+<Visited Children>
+ADDR_172
+2
+nullptr_expr
+nullptr_expr
+<FieldDeclData>
+ADDR_172
+FieldDecl
+<TEST_DIR>/template_names.cpp
+21
+5
+<TEST_DIR>/template_names.cpp
+21
+45
+0
+0
+0
+0
+0
+0
+0
+0
+Dependent<ns::Box<ns::Box<char>>>
+rebound
+0
+1
+1
+External
+Default
+ADDR_171
+0
+0
+<Id to Class Map>
+ADDR_172
+FieldDecl
+<Visited Children>
+ADDR_173
+0
+<TemplateTypeParmTypeData>
+ADDR_173
+TemplateTypeParmType
+U
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_174
+<Id to Class Map>
+ADDR_173
+TemplateTypeParmType
+<Visited Children>
+ADDR_174
+0
+<TemplateTypeParmDeclData>
+ADDR_174
+TemplateTypeParmDecl
+<TEST_DIR>/template_names.cpp
+10
+15
+<TEST_DIR>/template_names.cpp
+10
+24
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>
+U
+0
+1
+0
+None
+Default
+ADDR_173
+TYPENAME
+0
+nullptr_type
+<Id to Class Map>
+ADDR_174
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_175
+0
+<SubstTemplateTypeParmTypeData>
+ADDR_175
+SubstTemplateTypeParmType
+char
+NONE
+0
+0
+0
+ADDR_102
+ADDR_174
+ADDR_102
+<Id to Class Map>
+ADDR_175
+SubstTemplateTypeParmType
+<Visited Children>
+ADDR_176
+0
+<TemplateSpecializationTypeData>
+ADDR_176
+TemplateSpecializationType
+Box<char>
+NONE
+0
+0
+0
+ADDR_104
+0
+nullptr_type
+Box
+ADDR_009
+1
+Type
+ADDR_175
+<Id to Class Map>
+ADDR_176
+TemplateSpecializationType
+<Visited Children>
+ADDR_177
+0
+<ElaboratedTypeData>
+ADDR_177
+ElaboratedType
+Box<char>
+NONE
+0
+0
+0
+ADDR_176
+None
+
+ADDR_176
+<Id to Class Map>
+ADDR_177
+ElaboratedType
+<Visited Children>
+ADDR_178
+0
+<TemplateSpecializationTypeData>
+ADDR_178
+TemplateSpecializationType
+Box<U>
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+nullptr_type
+Box
+ADDR_009
+1
+Type
+ADDR_173
+<Id to Class Map>
+ADDR_178
+TemplateSpecializationType
+<Visited Children>
+ADDR_179
+0
+<ElaboratedTypeData>
+ADDR_179
+ElaboratedType
+Box<U>
+DEPENDENT
+0
+0
+0
+ADDR_178
+None
+
+ADDR_178
+<Id to Class Map>
+ADDR_179
+ElaboratedType
+<Visited Children>
+ADDR_180
+0
+<TypedefNameDeclData>
+ADDR_180
+TypeAliasDecl
+<TEST_DIR>/template_names.cpp
+10
+27
+<TEST_DIR>/template_names.cpp
+10
+46
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>
+Alias
+0
+1
+0
+None
+Default
+nullptr_type
+ADDR_179
+<Id to Class Map>
+ADDR_180
+TypeAliasDecl
+<Visited Children>
+ADDR_181
+2
+ADDR_174
+ADDR_180
+<TemplateDeclData>
+ADDR_181
+TypeAliasTemplateDecl
+<TEST_DIR>/template_names.cpp
+10
+5
+<TEST_DIR>/template_names.cpp
+10
+46
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>
+Alias
+0
+1
+0
+External
+Default
+1
+ADDR_174
+ADDR_180
+<Id to Class Map>
+ADDR_181
+TypeAliasTemplateDecl
+<Visited Children>
+ADDR_182
+0
+<TemplateSpecializationTypeData>
+ADDR_182
+TemplateSpecializationType
+template Alias<char>
+NONE
+0
+0
+0
+ADDR_177
+1
+ADDR_177
+Alias
+ADDR_181
+1
+Type
+ADDR_102
+<Id to Class Map>
+ADDR_182
+TemplateSpecializationType
+<Visited Children>
+ADDR_183
+0
+<ElaboratedTypeData>
+ADDR_183
+ElaboratedType
+typename Box<Box<char>>::template Alias<char>
+NONE
+0
+0
+0
+ADDR_182
+Typename
+Box<Box<char>>::
+ADDR_182
+<Id to Class Map>
+ADDR_183
+ElaboratedType
+<Top Level Types>
+ADDR_183
+<Visited Children>
+ADDR_184
+2
+nullptr_expr
+nullptr_expr
+<FieldDeclData>
+ADDR_184
+FieldDecl
+<TEST_DIR>/template_names.cpp
+22
+5
+<TEST_DIR>/template_names.cpp
+22
+38
+0
+0
+0
+0
+0
+0
+0
+0
+Dependent<ns::Box<ns::Box<char>>>
+alias
+0
+1
+1
+External
+Default
+ADDR_183
+0
+0
+<Id to Class Map>
+ADDR_184
+FieldDecl
+<Visited Children>
+ADDR_185
+0
+<TemplateTypeParmTypeData>
+ADDR_185
+TemplateTypeParmType
+U
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_186
+<Id to Class Map>
+ADDR_185
+TemplateTypeParmType
+<Visited Children>
+ADDR_186
+0
+<TemplateTypeParmDeclData>
+ADDR_186
+TemplateTypeParmDecl
+<TEST_DIR>/template_names.cpp
+6
+15
+<TEST_DIR>/template_names.cpp
+6
+24
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<ns::Box<char>>>::Rebind
+U
+0
+1
+0
+None
+Default
+ADDR_185
+TYPENAME
+0
+nullptr_type
+<Id to Class Map>
+ADDR_186
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_187
+0
+<SubstTemplateTypeParmTypeData>
+ADDR_187
+SubstTemplateTypeParmType
+char
+NONE
+0
+0
+0
+ADDR_102
+ADDR_186
+ADDR_102
+<Id to Class Map>
+ADDR_187
+SubstTemplateTypeParmType
+<Visited Children>
+ADDR_188
+0
+<TemplateSpecializationTypeData>
+ADDR_188
+TemplateSpecializationType
+Box<char>
+NONE
+0
+0
+0
+ADDR_104
+0
+nullptr_type
+Box
+ADDR_009
+1
+Type
+ADDR_187
+<Id to Class Map>
+ADDR_188
+TemplateSpecializationType
+<Visited Children>
+ADDR_189
+0
+<ElaboratedTypeData>
+ADDR_189
+ElaboratedType
+Box<char>
+NONE
+0
+0
+0
+ADDR_188
+None
+
+ADDR_188
+<Id to Class Map>
+ADDR_189
+ElaboratedType
+<Visited Children>
+ADDR_190
+0
+<TypedefNameDeclData>
+ADDR_190
+TypeAliasDecl
+<TEST_DIR>/template_names.cpp
+7
+9
+<TEST_DIR>/template_names.cpp
+7
+27
+0
+0
+0
+0
+1
+0
+0
+0
+ns::Box<ns::Box<ns::Box<char>>>::Rebind<char>
+type
+0
+1
+0
+None
+Default
+ADDR_191
+ADDR_189
+<Id to Class Map>
+ADDR_190
+TypeAliasDecl
+<Visited Children>
+ADDR_191
+0
+<TypedefTypeData>
+ADDR_191
+TypedefType
+ns::Box<ns::Box<ns::Box<char>>>::Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_189
+ADDR_190
+<Id to Class Map>
+ADDR_191
+TypedefType
+<Visited Children>
+ADDR_192
+0
+<ElaboratedTypeData>
+ADDR_192
+ElaboratedType
+typename ns::Box<Box<Box<char>>>::template Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_191
+Typename
+ns::Box<Box<Box<char>>>::template Rebind<char>::
+ADDR_191
+<Id to Class Map>
+ADDR_192
+ElaboratedType
+<Visited Children>
+ADDR_193
+0
+<QualTypeData>
+ADDR_193
+QualType
+const Box<char>
+NONE
+0
+0
+0
+ADDR_104
+1
+CONST
+NONE
+0
+ADDR_188
+<Id to Class Map>
+ADDR_193
+QualType
+<Visited Children>
+ADDR_194
+0
+<QualTypeData>
+ADDR_194
+QualType
+const Box<char>
+NONE
+0
+0
+0
+ADDR_188
+1
+CONST
+NONE
+0
+ADDR_189
+<Id to Class Map>
+ADDR_194
+QualType
+<Visited Children>
+ADDR_195
+0
+<QualTypeData>
+ADDR_195
+QualType
+const ns::Box<ns::Box<ns::Box<char>>>::Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_189
+1
+CONST
+NONE
+0
+ADDR_191
+<Id to Class Map>
+ADDR_195
+QualType
+<Visited Children>
+ADDR_196
+0
+<QualTypeData>
+ADDR_196
+QualType
+const typename ns::Box<Box<Box<char>>>::template Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_191
+1
+CONST
+NONE
+0
+ADDR_192
+<Id to Class Map>
+ADDR_196
+QualType
+<Top Level Types>
+ADDR_196
+<Visited Children>
+ADDR_197
+2
+nullptr_expr
+nullptr_expr
+<FieldDeclData>
+ADDR_197
+FieldDecl
+<TEST_DIR>/template_names.cpp
+23
+5
+<TEST_DIR>/template_names.cpp
+23
+60
+0
+0
+0
+0
+0
+0
+0
+0
+Dependent<ns::Box<ns::Box<char>>>
+nested
+0
+1
+1
+External
+Default
+ADDR_196
+0
+0
+<Id to Class Map>
+ADDR_197
+FieldDecl
+<Visited Children>
+ADDR_198
+0
+<TypeData>
+ADDR_198
+InjectedClassNameType
+Rebind<U>
+DEPENDENT
+0
+0
+0
+nullptr_type
+<Id to Class Map>
+ADDR_198
+InjectedClassNameType
+<Visited Children>
+ADDR_199
+0
+<CXXRecordDeclData>
+ADDR_199
+CXXRecordDecl
+<TEST_DIR>/template_names.cpp
+6
+27
+<TEST_DIR>/template_names.cpp
+6
+34
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>
+Rebind
+0
+1
+0
+External
+Default
+ADDR_198
+Struct
+0
+0
+0
+nullptr_decl
+<Id to Class Map>
+ADDR_199
+CXXRecordDecl
+<Visited Children>
+ADDR_200
+2
+ADDR_165
+ADDR_199
+<TemplateDeclData>
+ADDR_200
+ClassTemplateDecl
+<TEST_DIR>/template_names.cpp
+6
+5
+<TEST_DIR>/template_names.cpp
+6
+34
+0
+0
+0
+0
+0
+0
+0
+0
+ns::Box<ns::Box<char>>
+Rebind
+0
+1
+0
+External
+Default
+1
+ADDR_165
+ADDR_199
+<Id to Class Map>
+ADDR_200
+ClassTemplateDecl
+<Visited Children>
+ADDR_201
+2
+ADDR_200
+ADDR_181
+<ClassTemplateSpecializationDeclData>
+ADDR_201
+ClassTemplateSpecializationDecl
+<TEST_DIR>/template_names.cpp
+5
+1
+<TEST_DIR>/template_names.cpp
+11
+1
+0
+0
+0
+0
+0
+0
+0
+0
+ns
+Box
+0
+0
+0
+External
+Default
+ADDR_202
+Struct
+1
+0
+0
+ADDR_201
+ADDR_009
+ImplicitInstantiation
+1
+Type
+ADDR_104
+<Id to Class Map>
+ADDR_201
+ClassTemplateSpecializationDecl
+<Visited Children>
+ADDR_202
+0
+<TagTypeData>
+ADDR_202
+RecordType
+ns::Box<ns::Box<char>>
+NONE
+0
+0
+0
+nullptr_type
+ADDR_201
+<Id to Class Map>
+ADDR_202
+RecordType
+<Visited Children>
+ADDR_203
+3
+ADDR_172
+ADDR_184
+ADDR_197
+<ClassTemplateSpecializationDeclData>
+ADDR_203
+ClassTemplateSpecializationDecl
+<TEST_DIR>/template_names.cpp
+20
+1
+<TEST_DIR>/template_names.cpp
+24
+1
+0
+0
+0
+0
+0
+0
+0
+0
+
+Dependent
+0
+0
+0
+External
+Default
+ADDR_204
+Struct
+1
+0
+0
+ADDR_203
+ADDR_035
+ImplicitInstantiation
+1
+Type
+ADDR_202
+<Id to Class Map>
+ADDR_203
+ClassTemplateSpecializationDecl
+<Visited Children>
+ADDR_204
+0
+<TagTypeData>
+ADDR_204
+RecordType
+Dependent<ns::Box<ns::Box<char>>>
+NONE
+0
+0
+0
+nullptr_type
+ADDR_203
+<Id to Class Map>
+ADDR_204
+RecordType
+<Visited Children>
+ADDR_205
+0
+<ElaboratedTypeData>
+ADDR_205
+ElaboratedType
+ns::Box<int>::template Rebind<char>::type
+NONE
+0
+0
+0
+ADDR_109
+None
+ns::Box<int>::template Rebind<char>::
+ADDR_109
+<Id to Class Map>
+ADDR_205
+ElaboratedType
+<Visited Children>
+ADDR_206
+0
+<TemplateSpecializationTypeData>
+ADDR_206
+TemplateSpecializationType
+Box<ns::Box<int>::template Rebind<char>::type>
+NONE
+0
+0
+0
+ADDR_202
+0
+nullptr_type
+Box
+ADDR_009
+1
+Type
+ADDR_205
+<Id to Class Map>
+ADDR_206
+TemplateSpecializationType
+<Visited Children>
+ADDR_207
+0
+<ElaboratedTypeData>
+ADDR_207
+ElaboratedType
+ns::Box<ns::Box<int>::template Rebind<char>::type>
+NONE
+0
+0
+0
+ADDR_206
+None
+ns::
+ADDR_206
+<Id to Class Map>
+ADDR_207
+ElaboratedType
+<Visited Children>
+ADDR_208
+0
+<TemplateSpecializationTypeData>
+ADDR_208
+TemplateSpecializationType
+Dependent<ns::Box<ns::Box<int>::template Rebind<char>::type>>
+NONE
+0
+0
+0
+ADDR_204
+0
+nullptr_type
+Dependent
+ADDR_035
+1
+Type
+ADDR_207
+<Id to Class Map>
+ADDR_208
+TemplateSpecializationType
+<Visited Children>
+ADDR_209
+0
+<ElaboratedTypeData>
+ADDR_209
+ElaboratedType
+Dependent<ns::Box<ns::Box<int>::template Rebind<char>::type>>
+NONE
+0
+0
+0
+ADDR_208
+None
+
+ADDR_208
+<Id to Class Map>
+ADDR_209
+ElaboratedType
+<Top Level Types>
+ADDR_209
+<Top Level Types>
+ADDR_209
+<Top Level Types>
+ADDR_064
+<Visited Children>
+ADDR_210
+0
+<StmtData>
+ADDR_210
+CompoundStmt
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+<Id to Class Map>
+ADDR_210
+CompoundStmt
+<Visited Children>
+ADDR_211
+0
+<PointerTypeData>
+ADDR_211
+PointerType
+Dependent<ns::Box<ns::Box<char>>> *
+NONE
+0
+0
+0
+nullptr_type
+ADDR_204
+<Id to Class Map>
+ADDR_211
+PointerType
+<Top Level Types>
+ADDR_171
+<Visited Children>
+ADDR_212
+0
+<CXXConstructExprData>
+ADDR_212
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+ADDR_171
+0
+0
+0
+0
+0
+0
+0
+Complete
+1
+ADDR_142
+<Id to Class Map>
+ADDR_212
+CXXConstructExpr
+<Top Level Types>
+ADDR_183
+<Visited Children>
+ADDR_213
+0
+<CXXConstructExprData>
+ADDR_213
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+ADDR_183
+0
+0
+0
+0
+0
+0
+0
+Complete
+1
+ADDR_142
+<Id to Class Map>
+ADDR_213
+CXXConstructExpr
+<Top Level Types>
+ADDR_196
+<Visited Children>
+ADDR_214
+0
+<CXXConstructExprData>
+ADDR_214
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+ADDR_196
+0
+0
+0
+0
+0
+0
+0
+Complete
+1
+ADDR_142
+<Id to Class Map>
+ADDR_214
+CXXConstructExpr
+<Visited Children>
+ADDR_215
+1
+ADDR_210
+<CXXConstructorDeclData>
+ADDR_215
+CXXConstructorDecl
+<TEST_DIR>/template_names.cpp
+20
+30
+<end>
+0
+0
+1
+1
+1
+0
+0
+0
+Dependent<ns::Box<ns::Box<char>>>
+Dependent
+3
+1
+1
+External
+Default
+ADDR_064
+0
+1
+0
+None
+1
+0
+0
+0
+0
+nullptr_decl
+ADDR_215
+nullptr_decl
+0
+ADDR_203
+0
+0
+1
+0
+0
+0
+0
+0
+ADDR_211
+ADDR_204
+1
+0
+3
+ANY_MEMBER_INITIALIZER
+ADDR_172
+ADDR_212
+0
+0
+ANY_MEMBER_INITIALIZER
+ADDR_184
+ADDR_213
+0
+0
+ANY_MEMBER_INITIALIZER
+ADDR_197
+ADDR_214
+0
+0
+1
+0
+ResolvedFalse
+nullptr_expr
+0
+<Id to Class Map>
+ADDR_215
+CXXConstructorDecl
+<Visited Children>
+ADDR_216
+0
+<CXXConstructExprData>
+ADDR_216
+CXXConstructExpr
+<TEST_DIR>/template_names.cpp
+34
+63
+<end>
+0
+0
+ADDR_209
+0
+0
+0
+0
+0
+0
+0
+Complete
+1
+ADDR_215
+<Id to Class Map>
+ADDR_216
+CXXConstructExpr
+<Visited Children>
+ADDR_163
+1
+ADDR_216
+<VarDeclData>
+ADDR_163
+VarDecl
+<TEST_DIR>/template_names.cpp
+34
+1
+<TEST_DIR>/template_names.cpp
+34
+63
+0
+0
+0
+0
+0
+0
+0
+0
+
+inArgument
+0
+0
+0
+External
+Default
+ADDR_209
+0
+None
+NONE
+0
+CALL_INIT
+0
+0
+0
+1
+<Id to Class Map>
+ADDR_163
 VarDecl

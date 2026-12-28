@@ -1,9 +1,11 @@
 // Clava generates "std::vector<int>" from a qualifier and a template name that are dumped
-// separately, so their spelling must not repeat the qualifier or have invalid keywords.
+// separately, so the name must not repeat the qualifier. It copies types such as decltypes and
+// functions as they are printed, so they must be valid C++.
 namespace ns {
 template <typename T> struct Box {
     template <typename U> struct Rebind {
         using type = Box<U>;
+        static int count();
     };
     template <typename U> using Alias = Box<U>;
 };
@@ -26,3 +28,7 @@ Box<int> imported;
 Holder<> byDefault;
 Holder<ns::Box> byName;
 Dependent<ns::Box<int>> instantiated;
+
+decltype(ns::Box<int>::template Rebind<char>::count()) inDecltype;
+void (*inFunction)(ns::Box<int>::template Rebind<char>::type);
+Dependent<ns::Box<ns::Box<int>::template Rebind<char>::type>> inArgument;

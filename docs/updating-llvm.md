@@ -109,7 +109,7 @@ python3 test/replay_outputs.py --raw-output-dir raw/macos-arm64/tool --failure-o
 
 - **Clang 21** prints `template` correctly
   ([llvm-project#133610](https://github.com/llvm/llvm-project/pull/133610)), so
-  `removeInvalidTemplateKeywords()` can go. The same change removes
+  `removeRepeatedTemplate()` can go. The same change removes
   `NestedNameSpecifier::TypeSpecWithTemplate`, which `ClangNodes.cpp` and
   `ChildrenVisitorExtras.cpp` use.
 - **Clang 22** removes `ElaboratedType`

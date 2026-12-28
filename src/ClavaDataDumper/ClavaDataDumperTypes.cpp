@@ -68,7 +68,7 @@ void clava::ClavaDataDumper::DumpTypeData(const Type *T) {
  */
 void clava::ClavaDataDumper::DumpTypeData(const Type *T,
                                           Qualifiers &qualifiers) {
-  clava::dump(clava::removeInvalidTemplateKeywords(
+  clava::dump(clava::removeRepeatedTemplate(
       QualType::getAsString(T, qualifiers, Context->getPrintingPolicy())));
 
   if (T->isDependentType()) {
