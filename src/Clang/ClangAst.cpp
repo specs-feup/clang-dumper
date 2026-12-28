@@ -125,7 +125,8 @@ bool MyASTConsumer::HandleTopLevelDecl(DeclGroupRef DR) {
 
     for (auto *D : DR) {
         try {
-            if (D == nullptr) {
+            // Ignore decls that are not in the source code: they are not dumped
+            if (D == nullptr || D->isImplicit()) {
                 continue;
             }
 

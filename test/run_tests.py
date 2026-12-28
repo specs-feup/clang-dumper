@@ -100,6 +100,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "ShortcutPosition.h": T(flags=["-x", "c++"]),
     "TemplateTemplateParmDecl.cpp": T(),
     "VectorType.cpp": T(),
+    "anonymous_namespace.cpp": T(validate_node_closure=True),
     "array_filler.c": T(),
     "ast-dump-c-attr.c": T(),
     "ast-dump-expr.c": T(requires={"x86"}),
