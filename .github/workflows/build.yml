@@ -521,7 +521,8 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          gh release download --pattern '*.tar.zst' --dir latest
+          # Continue without a comparison if the latest release has no such files.
+          gh release download --pattern '*.tar.zst' --dir latest || mkdir -p latest
           status=0
           python3 scripts/release_report.py latest archives > report.md || status=$?
           cat report.md
@@ -587,7 +588,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --pattern '*.tar.zst' --dir latest
+          # Continue without a comparison if the latest release has no such files.
+          gh release download --pattern '*.tar.zst' --dir latest || mkdir -p latest
           python3 scripts/release_report.py latest release-assets
 
       - name: Generate release manifest

@@ -37,6 +37,9 @@ class ReleaseReportTest(unittest.TestCase):
         text, failed = report(({FINE}, {}), ({FINE}, {}))
         self.assertFalse(failed)
         self.assertIn("No licenses changed", text)
+        text, _ = report((set(), {}), ({FINE}, {}))
+        self.assertIn("no `.tar.zst` archives to compare with", text)
+        self.assertNotIn("Added since", text)
 
     def test_compares_sizes(self) -> None:
         old = {"linux-x64": {"tool": (4_000_000, 8_000_000), "includes": (1_000_000, 2_000_000)}}

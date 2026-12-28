@@ -125,9 +125,11 @@ def report(old, new):
     else:
         lines = ["## ✅ No action needed", "", "We can ship everything in the executables and header packages."]
     for title, changes in (("Added", new_licenses - old_licenses), ("Removed", old_licenses - new_licenses)):
-        if changes:
+        if old_licenses and changes:
             lines += ["", f"**{title} since the latest release:**", "", *listed(changes)]
-    if old_licenses == new_licenses:
+    if not old_licenses:
+        lines += ["", "The latest release has no `.tar.zst` archives to compare with."]
+    elif old_licenses == new_licenses:
         lines += ["", "No licenses changed since the latest release."]
     return "\n".join([*lines, "", *size_table(old_sizes, new_sizes)]), bool(problems)
 
