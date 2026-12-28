@@ -376,9 +376,11 @@ if(WIN32 AND CMAKE_CROSSCOMPILING)
 elseif(EMSCRIPTEN)
     # The loader has the name of the .wasm file it loads built in, so build
     # both with their release names
-    set_target_properties(tool PROPERTIES OUTPUT_NAME clang-dumper-wasm SUFFIX .mjs)
+    set_target_properties(tool PROPERTIES OUTPUT_NAME clang-dumper SUFFIX .mjs)
     # The dumper throws exceptions; its LLVM libraries are built without RTTI
-    target_compile_options(tool PRIVATE -fwasm-exceptions -fno-rtti)
+    foreach(target dumper_objects tool)
+        target_compile_options(${target} PRIVATE -fwasm-exceptions -fno-rtti)
+    endforeach()
     target_link_libraries(tool PRIVATE clangTooling LLVMX86AsmParser LLVMX86Desc LLVMX86Info)
     target_link_options(tool PRIVATE
         -fwasm-exceptions
@@ -391,7 +393,7 @@ elseif(EMSCRIPTEN)
         -sEXIT_RUNTIME=1
         -sFORCE_FILESYSTEM
         -sEXPORTED_RUNTIME_METHODS=FS,callMain
-        # Lets the tests read the host's headers; only active under Node
+        # Lets the tests read files from disk; only active under Node
         -lnodefs.js
         -sALLOW_MEMORY_GROWTH
         -sINITIAL_MEMORY=64MB

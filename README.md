@@ -76,31 +76,29 @@ overwritten.
 ```sh
 scripts/setup_wasm_sdk.sh
 scripts/build_wasm.sh
-python3 test/run_tests.py --path build-wasm/clang-dumper-wasm.mjs --baseline-platform linux-x64
+python3 test/run_tests.py --path build-wasm/clang-dumper.mjs --baseline-platform linux-x64 --include-root test-includes
 ```
 
 The first script installs Emscripten and builds the LLVM/Clang libraries from
 source, under `.deps/`. That build is slow, but only runs again when the LLVM or
 Emscripten version in `llvm-version.env` changes; delete `.deps/llvm-wasm` after
-editing its flags. CI caches the libraries.
+editing its flags. CI caches the libraries. The tests need
+`clang-dumper-linux-x64-includes.tar.zst` extracted inside the repository, here in
+`test-includes`.
 
-Releases include two files that only work together. Take both from the same
-release and keep their names, since the loader looks for the binary next to it:
-
-- `clang-dumper-wasm.mjs`: ES module loader (`wasm-loader` in the release manifest)
-- `clang-dumper-wasm.wasm`: binary (`wasm-binary` in the release manifest)
-
-They run in Node and in browser module workers. The target is
-`x86_64-unknown-linux-gnu`, so use the headers in
-`clang-dumper-linux-x64-includes.zip`:
+Releases include `clang-dumper-wasm-wasm32.tar.zst`, with the ES module loader
+`clang-dumper.mjs` and the binary `clang-dumper.wasm`. Keep them together, since the
+loader looks for the binary next to it. They run in Node and in browser module workers.
+The target is `x86_64-unknown-linux-gnu`, so use the headers in
+`clang-dumper-linux-x64-includes.tar.zst`:
 
 ```js
-import createDumper from "./clang-dumper-wasm.mjs";
+import createDumper from "./clang-dumper.mjs";
 
 // Compile once and reuse for every run
-const binary = await WebAssembly.compileStreaming(fetch("clang-dumper-wasm.wasm"));
+const binary = await WebAssembly.compileStreaming(fetch("clang-dumper.wasm"));
 
-async function dump(source, headers, includeDirs) {
+async function dump(source, headers, entrypoints) {
   const stderr = [];
   const dumper = await createDumper({
     stdout: () => {},
@@ -111,18 +109,19 @@ async function dump(source, headers, includeDirs) {
     },
   });
 
-  // Absolute path -> contents, from the include package
+  // Path in the include package -> contents
   for (const [path, contents] of headers) {
-    dumper.FS.mkdirTree(path.slice(0, path.lastIndexOf("/")));
-    dumper.FS.writeFile(path, contents);
+    const file = `/includes/${path}`;
+    dumper.FS.mkdirTree(file.slice(0, file.lastIndexOf("/")));
+    dumper.FS.writeFile(file, contents);
   }
   dumper.FS.writeFile("/input.cpp", source);
 
-  // Same arguments and exit code as the native tool. includeDirs are the paths
-  // in entrypoints.txt, in order, under the folder the headers were written to.
+  // Same arguments and exit code as the native tool. entrypoints is the parsed
+  // entrypoints.json of the include package.
   const exitCode = dumper.callMain([
     "-id=1", "-system-header-threshold=1", "/input.cpp", "--",
-    "-nostdinc", "-nostdinc++", ...includeDirs.flatMap((dir) => ["-isystem", dir]),
+    "-nostdinc", ...entrypoints.flatMap(([flag, dir]) => [flag, `/includes/${dir}`]),
   ]);
   return { exitCode, dump: new TextDecoder().decode(new Uint8Array(stderr)) };
 }
@@ -181,10 +180,11 @@ scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-incl
 
 ## Release Archives
 
-Each platform has two `.tar.zst` archives: the executable, named `clang-dumper` or
+Each native platform has two `.tar.zst` archives: the executable, named `clang-dumper` or
 `clang-dumper.exe`, and the headers. Both have a `licenses` directory with the license
 files of what they contain. For the executable, `scripts/package_tool.py` finds them from
-the libraries that were linked into it, and fails if one has none.
+the libraries that were linked into it, and fails if one has none. The WebAssembly archive
+holds the loader, the binary and their `licenses`.
 
 ## License Checks
 

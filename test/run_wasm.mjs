@@ -1,7 +1,7 @@
 // Runs the WebAssembly tool as if it were the native one:
-//   node run_wasm.mjs <clang-dumper-wasm.mjs> <tool arguments...>
-// The host's /usr and this repository are visible at their own paths, so the
-// tool finds the same headers as a native build. Input paths must be absolute.
+//   node run_wasm.mjs <clang-dumper.mjs> <tool arguments...>
+// The tool only sees this repository, at its own path, so the include package
+// has to be extracted inside it. Paths must be absolute.
 import { readFileSync, writeSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -38,10 +38,9 @@ const dumper = await createDumper({
   },
 });
 
-for (const root of ["/usr", resolve(import.meta.dirname, "..")]) {
-  dumper.FS.mkdirTree(root);
-  dumper.FS.mount(dumper.FS.filesystems.NODEFS, { root }, root);
-}
+const root = resolve(import.meta.dirname, "..");
+dumper.FS.mkdirTree(root);
+dumper.FS.mount(dumper.FS.filesystems.NODEFS, { root }, root);
 
 try {
   process.exitCode = dumper.callMain(args);

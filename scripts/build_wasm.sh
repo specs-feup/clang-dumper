@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds build-wasm/clang-dumper-wasm.{mjs,wasm}. Run scripts/setup_wasm_sdk.sh first.
+# Builds build-wasm/clang-dumper.{mjs,wasm}. Run scripts/setup_wasm_sdk.sh first.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

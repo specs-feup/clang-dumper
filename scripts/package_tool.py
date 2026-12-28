@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack an executable with the license files of the libraries linked into it.
 
-Usage: package_tool.py <linux|macos|windows> <executable> <output>
+Usage: package_tool.py <linux|macos|windows|wasm> <executable> <output>
 
 The libraries come from the link itself, so a new one cannot go unnoticed: a library
 without a license file is an error.
@@ -49,13 +49,28 @@ def windows(build, dest):
     shutil.copytree(sdk / "share/licenses", dest, dirs_exist_ok=True)
 
 
+def wasm(build, dest):
+    # The executable is the JavaScript loader, which reads the binary next to it.
+    shutil.copy(build / "clang-dumper.wasm", dest.parent)
+    # Every library comes from LLVM or Emscripten, which keep license files next to the sources.
+    cache = (build / "CMakeCache.txt").read_text()
+    llvm = Path(re.search(r"^LLVM_DIR:\w+=(.+)/build/lib/cmake/llvm$", cache, re.M)[1]) / "src/llvm"
+    emscripten = Path(re.search(r"^CMAKE_TOOLCHAIN_FILE:\w+=(.+)/cmake/Modules/", cache, re.M)[1])
+    paths = [llvm / "LICENSE.TXT", emscripten / "LICENSE"]
+    for sources in (llvm / "lib", emscripten / "system/lib"):
+        paths += [*sources.rglob("LICENSE*"), *sources.rglob("COPYRIGHT*")]
+    for path in paths:
+        (dest / path.parent.name).mkdir(exist_ok=True)
+        shutil.copyfile(path, dest / path.parent.name / path.name)
+
+
 def main():
     platform, executable, output = sys.argv[1], *map(Path, sys.argv[2:])
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
         shutil.copy(executable, stage / f"clang-dumper{executable.suffix}")
         (stage / "licenses").mkdir()
-        {"linux": linux, "macos": macos, "windows": windows}[platform](executable.parent, stage / "licenses")
+        {"linux": linux, "macos": macos, "windows": windows, "wasm": wasm}[platform](executable.parent, stage / "licenses")
         pack(stage, output)
 
 

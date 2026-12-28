@@ -76,9 +76,11 @@ emcmake cmake -S "${LLVM_WASM_DIR}/src/llvm" -B "${LLVM_WASM_DIR}/build" -G Ninj
 cmake --build "${LLVM_WASM_DIR}/build" \
   --target clangTooling LLVMX86AsmParser LLVMX86Desc LLVMX86Info
 
-# Keep only what the dumper build reads: archives, headers and CMake packages
+# Keep only what the dumper build and scripts/package_tool.py read: archives,
+# headers, CMake packages and license files
 rm -rf "${LLVM_WASM_DIR}/build/NATIVE"
 find "${LLVM_WASM_DIR}" -type f \
-  ! -name '*.a' ! -path '*/include/*' ! -path '*/cmake/*' -delete
+  ! -name '*.a' ! -path '*/include/*' ! -path '*/cmake/*' \
+  ! -name 'LICENSE*' ! -name 'COPYRIGHT*' -delete
 find "${LLVM_WASM_DIR}" -type d -empty -delete
 echo "${VERSIONS}" > "${STAMP}"
