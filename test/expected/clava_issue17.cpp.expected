@@ -47,6 +47,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_001
 <Id to Class Map>
 ADDR_002
@@ -63,6 +65,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_004
 <Id to Class Map>
 ADDR_003
@@ -190,26 +194,44 @@ EnumDecl
 <Visited Children>
 ADDR_008
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_008
-ElaboratedType
+EnumType
 enum AnEnum
 NONE
 0
 0
 0
-ADDR_003
+nullptr_type
 Enum
 
-ADDR_003
+ADDR_004
 <Id to Class Map>
 ADDR_008
-ElaboratedType
+EnumType
 <Visited Children>
 ADDR_009
 0
-<TypedefNameDeclData>
+<TypedefTypeData>
 ADDR_009
+TypedefType
+AnEnum
+NONE
+0
+0
+0
+ADDR_008
+None
+
+ADDR_010
+<Id to Class Map>
+ADDR_009
+TypedefType
+<Visited Children>
+ADDR_010
+0
+<TypedefNameDeclData>
+ADDR_010
 TypedefDecl
 <TEST_DIR>/clava_issue17.cpp
 2
@@ -232,16 +254,16 @@ AnEnum
 0
 None
 Default
-nullptr_type
+ADDR_009
 ADDR_008
 <Id to Class Map>
-ADDR_009
+ADDR_010
 TypedefDecl
 <Visited Children>
 ADDR_001
 2
 ADDR_004
-ADDR_009
+ADDR_010
 <CXXRecordDeclData>
 ADDR_001
 CXXRecordDecl

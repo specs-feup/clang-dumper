@@ -145,8 +145,26 @@ ADDR_002
 <Visited Children>
 ADDR_005
 0
-<TypedefNameDeclData>
+<TypedefTypeData>
 ADDR_005
+TypedefType
+type
+NONE
+0
+0
+0
+ADDR_002
+None
+
+ADDR_006
+<Id to Class Map>
+ADDR_005
+TypedefType
+<Visited Children>
+ADDR_006
+0
+<TypedefNameDeclData>
+ADDR_006
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/limits
 336
@@ -169,45 +187,29 @@ type
 0
 None
 Default
-ADDR_006
+ADDR_005
 ADDR_002
 <Id to Class Map>
-ADDR_005
+ADDR_006
 TypedefDecl
 <Visited Children>
-ADDR_006
+ADDR_007
 0
 <TypedefTypeData>
-ADDR_006
-TypedefType
-std::__libcpp_numeric_limits<double, true>::type
-NONE
-0
-0
-0
-ADDR_002
-ADDR_005
-<Id to Class Map>
-ADDR_006
-TypedefType
-<Visited Children>
 ADDR_007
-0
-<ElaboratedTypeData>
-ADDR_007
-ElaboratedType
+TypedefType
 typename __base::type
 NONE
 0
 0
 0
-ADDR_006
+ADDR_002
 Typename
 __base::
 ADDR_006
 <Id to Class Map>
 ADDR_007
-ElaboratedType
+TypedefType
 <Visited Children>
 ADDR_008
 0
@@ -246,12 +248,14 @@ ADDR_009
 <TypedefTypeData>
 ADDR_009
 TypedefType
-std::numeric_limits<double>::type
+type
 NONE
 0
 0
 0
 ADDR_007
+None
+
 ADDR_008
 <Id to Class Map>
 ADDR_009
@@ -259,26 +263,8 @@ TypedefType
 <Visited Children>
 ADDR_010
 0
-<ElaboratedTypeData>
-ADDR_010
-ElaboratedType
-type
-NONE
-0
-0
-0
-ADDR_009
-None
-
-ADDR_009
-<Id to Class Map>
-ADDR_010
-ElaboratedType
-<Visited Children>
-ADDR_011
-0
 <FunctionProtoTypeData>
-ADDR_011
+ADDR_010
 FunctionProtoType
 type () noexcept
 NONE
@@ -294,7 +280,7 @@ nullptr_type
 0
 0
 C
-ADDR_010
+ADDR_009
 0
 0
 0
@@ -303,15 +289,15 @@ None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_011
+ADDR_010
 FunctionProtoType
 <Top Level Types>
-ADDR_011
+ADDR_010
 <Visited Children>
-ADDR_012
+ADDR_011
 0
 <AttributeData>
-ADDR_012
+ADDR_011
 WarnUnusedResultAttr
 <SYSTEM_INCLUDE>/c++/limits
 459
@@ -325,15 +311,15 @@ WarnUnusedResult
 0
 0
 <Id to Class Map>
-ADDR_012
+ADDR_011
 WarnUnusedResultAttr
 <Top Level Attributes>
-ADDR_012
+ADDR_011
 <Visited Children>
-ADDR_013
+ADDR_012
 0
 <AttributeData>
-ADDR_013
+ADDR_012
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/limits
 459
@@ -341,7 +327,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -351,15 +337,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_013
+ADDR_012
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_013
+ADDR_012
 <Visited Children>
-ADDR_014
+ADDR_013
 0
 <AttributeData>
-ADDR_014
+ADDR_013
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/limits
 459
@@ -367,10 +353,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -379,17 +365,17 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_014
+ADDR_013
 AbiTagAttr
 <Top Level Attributes>
-ADDR_014
+ADDR_013
 <Top Level Types>
-ADDR_011
+ADDR_010
 <Visited Children>
-ADDR_015
+ADDR_014
 0
 <StmtData>
-ADDR_015
+ADDR_014
 CompoundStmt
 <SYSTEM_INCLUDE>/c++/limits
 459
@@ -400,13 +386,13 @@ CompoundStmt
 0
 1
 <Id to Class Map>
-ADDR_015
+ADDR_014
 CompoundStmt
 <Visited Children>
-ADDR_016
+ADDR_015
 0
 <TagTypeData>
-ADDR_016
+ADDR_015
 RecordType
 std::numeric_limits<double>
 NONE
@@ -414,15 +400,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_017
-<Id to Class Map>
+None
+
 ADDR_016
+<Id to Class Map>
+ADDR_015
 RecordType
 <Visited Children>
-ADDR_018
+ADDR_017
 0
 <TemplateTypeParmTypeData>
-ADDR_018
+ADDR_017
 TemplateTypeParmType
 _Tp
 DEPENDENT
@@ -433,15 +421,15 @@ nullptr_type
 0
 0
 0
-ADDR_019
-<Id to Class Map>
 ADDR_018
+<Id to Class Map>
+ADDR_017
 TemplateTypeParmType
 <Visited Children>
-ADDR_019
+ADDR_018
 0
 <TemplateTypeParmDeclData>
-ADDR_019
+ADDR_018
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/limits
 136
@@ -464,18 +452,18 @@ _Tp
 0
 None
 Default
-ADDR_018
+ADDR_017
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_019
+ADDR_018
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_020
+ADDR_019
 0
 <BuiltinTypeData>
-ADDR_020
+ADDR_019
 BuiltinType
 bool
 NONE
@@ -486,15 +474,15 @@ nullptr_type
 Bool
 bool
 <Id to Class Map>
-ADDR_020
+ADDR_019
 BuiltinType
 <Top Level Types>
-ADDR_020
+ADDR_019
 <Visited Children>
-ADDR_021
+ADDR_020
 0
 <BuiltinTypeData>
-ADDR_021
+ADDR_020
 BuiltinType
 <dependent type>
 DEPENDENT
@@ -505,15 +493,15 @@ nullptr_type
 Dependent
 <dependent type>
 <Id to Class Map>
-ADDR_021
+ADDR_020
 BuiltinType
 <Top Level Types>
-ADDR_021
+ADDR_020
 <Visited Children>
-ADDR_022
+ADDR_021
 0
 <DependentScopeDeclRefExprData>
-ADDR_022
+ADDR_021
 DependentScopeDeclRefExpr
 <SYSTEM_INCLUDE>/c++/limits
 136
@@ -523,7 +511,7 @@ DependentScopeDeclRefExpr
 49
 0
 1
-ADDR_021
+ADDR_020
 1
 0
 0
@@ -532,13 +520,13 @@ is_arithmetic<_Tp>::
 0
 0
 <Id to Class Map>
-ADDR_022
+ADDR_021
 DependentScopeDeclRefExpr
 <Visited Children>
-ADDR_023
+ADDR_022
 0
 <NonTypeTemplateParmDeclData>
-ADDR_023
+ADDR_022
 NonTypeTemplateParmDecl
 <SYSTEM_INCLUDE>/c++/limits
 136
@@ -561,37 +549,40 @@ NonTypeTemplateParmDecl
 0
 External
 Default
-ADDR_020
+ADDR_019
 0
-ADDR_022
+ADDR_021
 0
 0
 0
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_022
 NonTypeTemplateParmDecl
 <Visited Children>
-ADDR_024
+ADDR_023
 0
-<TypeData>
-ADDR_024
+<TagTypeData>
+ADDR_023
 InjectedClassNameType
-__libcpp_numeric_limits<_Tp, value-parameter-0-1>
+std::__libcpp_numeric_limits<_Tp, value-parameter-0-1>
 DEPENDENT
 0
 0
 0
 nullptr_type
-<Id to Class Map>
+None
+
 ADDR_024
+<Id to Class Map>
+ADDR_023
 InjectedClassNameType
 <Visited Children>
-ADDR_025
+ADDR_024
 0
 <CXXRecordDeclData>
-ADDR_025
+ADDR_024
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/limits
 137
@@ -614,20 +605,20 @@ __libcpp_numeric_limits
 0
 External
 Default
-ADDR_024
+ADDR_023
 Class
 1
 0
 0
-ADDR_025
+ADDR_024
 <Id to Class Map>
-ADDR_025
+ADDR_024
 CXXRecordDecl
 <Visited Children>
-ADDR_026
+ADDR_025
 0
 <TemplateDeclData>
-ADDR_026
+ADDR_025
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/limits
 136
@@ -651,17 +642,17 @@ __libcpp_numeric_limits
 External
 Default
 2
-ADDR_019
-ADDR_023
-ADDR_025
+ADDR_018
+ADDR_022
+ADDR_024
 <Id to Class Map>
-ADDR_026
+ADDR_025
 ClassTemplateDecl
 <Visited Children>
-ADDR_027
+ADDR_026
 0
 <ClassTemplateSpecializationDeclData>
-ADDR_027
+ADDR_026
 ClassTemplateSpecializationDecl
 <SYSTEM_INCLUDE>/c++/limits
 333
@@ -684,13 +675,13 @@ __libcpp_numeric_limits
 0
 External
 Default
-ADDR_028
+ADDR_027
 Class
 1
 0
 0
-ADDR_027
 ADDR_026
+ADDR_025
 ExplicitSpecialization
 2
 Type
@@ -698,13 +689,13 @@ ADDR_002
 Integral
 1
 <Id to Class Map>
-ADDR_027
+ADDR_026
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_028
+ADDR_027
 0
 <TagTypeData>
-ADDR_028
+ADDR_027
 RecordType
 std::__libcpp_numeric_limits<double, true>
 NONE
@@ -712,15 +703,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_027
+None
+
+ADDR_026
 <Id to Class Map>
-ADDR_028
+ADDR_027
 RecordType
 <Visited Children>
-ADDR_029
+ADDR_028
 0
 <TemplateTypeParmTypeData>
-ADDR_029
+ADDR_028
 TemplateTypeParmType
 _Tp
 DEPENDENT
@@ -731,15 +724,15 @@ nullptr_type
 0
 0
 0
-ADDR_030
-<Id to Class Map>
 ADDR_029
+<Id to Class Map>
+ADDR_028
 TemplateTypeParmType
 <Visited Children>
-ADDR_030
+ADDR_029
 0
 <TemplateTypeParmDeclData>
-ADDR_030
+ADDR_029
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/limits
 451
@@ -762,18 +755,18 @@ _Tp
 0
 None
 Default
-ADDR_029
+ADDR_028
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_030
+ADDR_029
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_031
+ADDR_030
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_031
+ADDR_030
 SubstTemplateTypeParmType
 double
 NONE
@@ -781,111 +774,82 @@ NONE
 0
 0
 ADDR_002
-ADDR_030
+ADDR_029
 ADDR_002
 <Id to Class Map>
-ADDR_031
+ADDR_030
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_032
-0
-<TemplateSpecializationTypeData>
-ADDR_032
-TemplateSpecializationType
-__libcpp_numeric_limits<double>
-NONE
-0
-0
-0
-ADDR_028
-0
-nullptr_type
-__libcpp_numeric_limits
-ADDR_026
-1
-Type
 ADDR_031
-<Id to Class Map>
-ADDR_032
-TemplateSpecializationType
-<Visited Children>
-ADDR_033
 0
-<ElaboratedTypeData>
-ADDR_033
-ElaboratedType
+<TemplateSpecializationTypeData>
+ADDR_031
+TemplateSpecializationType
 __libcpp_numeric_limits<double>
 NONE
 0
 0
 0
-ADDR_032
+ADDR_027
 None
 
-ADDR_032
-<Id to Class Map>
-ADDR_033
-ElaboratedType
-<Visited Children>
-ADDR_034
-0
-<TypeData>
-ADDR_034
-InjectedClassNameType
-numeric_limits<_Tp>
-DEPENDENT
-0
-0
-0
-nullptr_type
-<Id to Class Map>
-ADDR_034
-InjectedClassNameType
-<Visited Children>
-ADDR_035
-0
-<TemplateSpecializationTypeData>
-ADDR_035
-TemplateSpecializationType
-__libcpp_numeric_limits<_Tp>
-DEPENDENT
-0
-0
-0
-nullptr_type
 0
 nullptr_type
 __libcpp_numeric_limits
-ADDR_026
+ADDR_025
 1
 Type
-ADDR_029
+ADDR_030
 <Id to Class Map>
-ADDR_035
+ADDR_031
 TemplateSpecializationType
 <Visited Children>
-ADDR_036
+ADDR_032
 0
-<ElaboratedTypeData>
-ADDR_036
-ElaboratedType
+<TagTypeData>
+ADDR_032
+InjectedClassNameType
+std::numeric_limits<_Tp>
+DEPENDENT
+0
+0
+0
+nullptr_type
+None
+
+ADDR_033
+<Id to Class Map>
+ADDR_032
+InjectedClassNameType
+<Visited Children>
+ADDR_034
+0
+<TemplateSpecializationTypeData>
+ADDR_034
+TemplateSpecializationType
 __libcpp_numeric_limits<_Tp>
 DEPENDENT
 0
 0
 0
-ADDR_035
+nullptr_type
 None
 
-ADDR_035
+0
+nullptr_type
+__libcpp_numeric_limits
+ADDR_025
+1
+Type
+ADDR_028
 <Id to Class Map>
-ADDR_036
-ElaboratedType
+ADDR_034
+TemplateSpecializationType
 <Visited Children>
-ADDR_037
+ADDR_033
 0
 <CXXRecordDeclData>
-ADDR_037
+ADDR_033
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/limits
 452
@@ -908,7 +872,7 @@ numeric_limits
 0
 External
 Default
-ADDR_034
+ADDR_032
 Class
 1
 0
@@ -917,16 +881,16 @@ Class
 0
 PRIVATE
 PRIVATE
-ADDR_036
-ADDR_037
+ADDR_034
+ADDR_033
 <Id to Class Map>
-ADDR_037
+ADDR_033
 CXXRecordDecl
 <Visited Children>
-ADDR_038
+ADDR_035
 0
 <TemplateDeclData>
-ADDR_038
+ADDR_035
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/limits
 451
@@ -950,16 +914,16 @@ numeric_limits
 External
 Default
 1
-ADDR_030
-ADDR_037
+ADDR_029
+ADDR_033
 <Id to Class Map>
-ADDR_038
+ADDR_035
 ClassTemplateDecl
 <Visited Children>
-ADDR_017
+ADDR_016
 0
 <ClassTemplateSpecializationDeclData>
-ADDR_017
+ADDR_016
 ClassTemplateSpecializationDecl
 <SYSTEM_INCLUDE>/c++/limits
 451
@@ -982,7 +946,7 @@ numeric_limits
 0
 External
 Default
-ADDR_016
+ADDR_015
 Class
 1
 0
@@ -991,22 +955,22 @@ Class
 0
 PRIVATE
 PRIVATE
-ADDR_033
-ADDR_017
-ADDR_038
+ADDR_031
+ADDR_016
+ADDR_035
 ImplicitInstantiation
 1
 Type
 ADDR_002
 <Id to Class Map>
-ADDR_017
+ADDR_016
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_039
+ADDR_036
 1
-ADDR_015
+ADDR_014
 <CXXMethodDeclData>
-ADDR_039
+ADDR_036
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/limits
 459
@@ -1022,9 +986,9 @@ CXXMethodDecl
 0
 0
 3
+ADDR_011
 ADDR_012
 ADDR_013
-ADDR_014
 std::numeric_limits<double>
 max
 0
@@ -1032,7 +996,7 @@ max
 0
 External
 Default
-ADDR_011
+ADDR_010
 0
 1
 2
@@ -1043,10 +1007,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_039
+ADDR_036
 nullptr_decl
 0
-ADDR_017
+ADDR_016
 0
 1
 0
@@ -1060,13 +1024,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_039
+ADDR_036
 CXXMethodDecl
 <Visited Children>
-ADDR_040
+ADDR_037
 0
 <DeclRefExprData>
-ADDR_040
+ADDR_037
 DeclRefExpr
 <TEST_DIR>/dbl_max.cpp
 5
@@ -1076,21 +1040,21 @@ DeclRefExpr
 48
 0
 0
-ADDR_011
+ADDR_010
 1
 0
 0
 std::numeric_limits<double>::
 0
-ADDR_039
+ADDR_036
 <Id to Class Map>
-ADDR_040
+ADDR_037
 DeclRefExpr
 <Visited Children>
-ADDR_041
+ADDR_038
 0
 <PointerTypeData>
-ADDR_041
+ADDR_038
 PointerType
 type (*)() noexcept
 NONE
@@ -1098,18 +1062,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_011
+ADDR_010
 <Id to Class Map>
-ADDR_041
+ADDR_038
 PointerType
 <Top Level Types>
-ADDR_041
+ADDR_038
 <Visited Children>
-ADDR_042
+ADDR_039
 1
-ADDR_040
+ADDR_037
 <ExprData>
-ADDR_042
+ADDR_039
 ImplicitCastExpr
 <TEST_DIR>/dbl_max.cpp
 5
@@ -1119,21 +1083,21 @@ ImplicitCastExpr
 48
 0
 0
-ADDR_041
+ADDR_038
 0
 0
 0
 <Id to Class Map>
-ADDR_042
+ADDR_039
 ImplicitCastExpr
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Visited Children>
-ADDR_043
+ADDR_040
 1
-ADDR_042
+ADDR_039
 <CallExprData>
-ADDR_043
+ADDR_040
 CallExpr
 <TEST_DIR>/dbl_max.cpp
 5
@@ -1143,18 +1107,18 @@ CallExpr
 52
 0
 0
-ADDR_010
+ADDR_009
 0
 0
 0
-ADDR_039
+ADDR_036
 <Id to Class Map>
-ADDR_043
+ADDR_040
 CallExpr
 <Visited Children>
 ADDR_004
 1
-ADDR_043
+ADDR_040
 <VarDeclData>
 ADDR_004
 VarDecl

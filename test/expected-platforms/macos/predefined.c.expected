@@ -334,13 +334,47 @@ ADDR_006
 <Id to Class Map>
 ADDR_013
 QualType
-<Top Level Types>
-ADDR_013
 <Visited Children>
 ADDR_014
 0
-<ParmVarDeclData>
+<AttributedTypeData>
 ADDR_014
+AttributedType
+const char *restrict _Nonnull
+NONE
+0
+0
+0
+ADDR_013
+ADDR_013
+ADDR_013
+<Id to Class Map>
+ADDR_014
+AttributedType
+<Visited Children>
+ADDR_015
+0
+<AttributedTypeData>
+ADDR_015
+AttributedType
+const char *restrict _Nonnull _Nonnull
+NONE
+0
+0
+0
+ADDR_014
+ADDR_014
+ADDR_014
+<Id to Class Map>
+ADDR_015
+AttributedType
+<Top Level Types>
+ADDR_015
+<Visited Children>
+ADDR_016
+0
+<ParmVarDeclData>
+ADDR_016
 ParmVarDecl
 <SYSTEM_INCLUDE>/_printf.h
 34
@@ -363,7 +397,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_013
+ADDR_015
 0
 None
 NONE
@@ -375,14 +409,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_014
+ADDR_016
 ParmVarDecl
 <Visited Children>
-ADDR_015
+ADDR_017
 1
-ADDR_014
+ADDR_016
 <FunctionDeclData>
-ADDR_015
+ADDR_017
 FunctionDecl
 <SYSTEM_INCLUDE>/_printf.h
 34
@@ -428,13 +462,13 @@ ADDR_012
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_015
+ADDR_017
 FunctionDecl
 <Visited Children>
-ADDR_016
+ADDR_018
 0
 <DeclRefExprData>
-ADDR_016
+ADDR_018
 DeclRefExpr
 <TEST_DIR>/predefined.c
 4
@@ -448,15 +482,15 @@ ADDR_007
 0
 
 0
-ADDR_015
+ADDR_017
 <Id to Class Map>
-ADDR_016
+ADDR_018
 DeclRefExpr
 <Visited Children>
-ADDR_017
+ADDR_019
 0
 <PointerTypeData>
-ADDR_017
+ADDR_019
 PointerType
 int (*)(const char *, ...)
 NONE
@@ -466,16 +500,16 @@ NONE
 nullptr_type
 ADDR_007
 <Id to Class Map>
-ADDR_017
+ADDR_019
 PointerType
 <Top Level Types>
-ADDR_017
+ADDR_019
 <Visited Children>
-ADDR_018
+ADDR_020
 1
-ADDR_016
-<ExprData>
 ADDR_018
+<ExprData>
+ADDR_020
 ImplicitCastExpr
 <TEST_DIR>/predefined.c
 4
@@ -483,18 +517,18 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_017
+ADDR_019
 0
 0
 0
 <Id to Class Map>
-ADDR_018
+ADDR_020
 ImplicitCastExpr
 <Visited Children>
-ADDR_019
+ADDR_021
 0
 <ConstantArrayTypeData>
-ADDR_019
+ADDR_021
 ConstantArrayType
 char[9]
 NONE
@@ -507,15 +541,15 @@ Normal
 ADDR_004
 9
 <Id to Class Map>
-ADDR_019
+ADDR_021
 ConstantArrayType
 <Top Level Types>
-ADDR_019
+ADDR_021
 <Visited Children>
-ADDR_020
+ADDR_022
 0
 <StringLiteralData>
-ADDR_020
+ADDR_022
 StringLiteral
 <TEST_DIR>/predefined.c
 4
@@ -523,7 +557,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_019
+ADDR_021
 1
 0
 0
@@ -543,13 +577,13 @@ ORDINARY
 37
 115
 <Id to Class Map>
-ADDR_020
+ADDR_022
 StringLiteral
 <Visited Children>
-ADDR_021
+ADDR_023
 0
 <PointerTypeData>
-ADDR_021
+ADDR_023
 PointerType
 char *
 NONE
@@ -559,16 +593,16 @@ NONE
 nullptr_type
 ADDR_004
 <Id to Class Map>
-ADDR_021
+ADDR_023
 PointerType
 <Top Level Types>
-ADDR_021
+ADDR_023
 <Visited Children>
-ADDR_022
+ADDR_024
 1
-ADDR_020
-<ExprData>
 ADDR_022
+<ExprData>
+ADDR_024
 ImplicitCastExpr
 <TEST_DIR>/predefined.c
 4
@@ -576,21 +610,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_021
+ADDR_023
 0
 0
 0
 <Id to Class Map>
-ADDR_022
+ADDR_024
 ImplicitCastExpr
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_023
+ADDR_025
 1
-ADDR_022
+ADDR_024
 <ExprData>
-ADDR_023
+ADDR_025
 ImplicitCastExpr
 <TEST_DIR>/predefined.c
 4
@@ -603,13 +637,13 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_025
 ImplicitCastExpr
 <Visited Children>
-ADDR_024
+ADDR_026
 0
 <ConstantArrayTypeData>
-ADDR_024
+ADDR_026
 ConstantArrayType
 const char[5]
 NONE
@@ -622,15 +656,15 @@ Normal
 ADDR_005
 5
 <Id to Class Map>
-ADDR_024
+ADDR_026
 ConstantArrayType
 <Top Level Types>
-ADDR_024
+ADDR_026
 <Visited Children>
-ADDR_025
+ADDR_027
 0
 <StringLiteralData>
-ADDR_025
+ADDR_027
 StringLiteral
 <TEST_DIR>/predefined.c
 4
@@ -638,7 +672,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_024
+ADDR_026
 1
 0
 0
@@ -654,16 +688,16 @@ ORDINARY
 105
 110
 <Id to Class Map>
-ADDR_025
+ADDR_027
 StringLiteral
 <Top Level Types>
-ADDR_024
+ADDR_026
 <Visited Children>
-ADDR_026
+ADDR_028
 1
-ADDR_025
+ADDR_027
 <PredefinedExprData>
-ADDR_026
+ADDR_028
 PredefinedExpr
 <TEST_DIR>/predefined.c
 4
@@ -671,22 +705,22 @@ PredefinedExpr
 <end>
 0
 0
-ADDR_024
+ADDR_026
 1
 0
 0
 Func
 <Id to Class Map>
-ADDR_026
+ADDR_028
 PredefinedExpr
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_027
+ADDR_029
 1
-ADDR_026
+ADDR_028
 <ExprData>
-ADDR_027
+ADDR_029
 ImplicitCastExpr
 <TEST_DIR>/predefined.c
 4
@@ -699,18 +733,18 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_027
+ADDR_029
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_028
+ADDR_030
 3
-ADDR_018
-ADDR_023
-ADDR_027
+ADDR_020
+ADDR_025
+ADDR_029
 <CallExprData>
-ADDR_028
+ADDR_030
 CallExpr
 <TEST_DIR>/predefined.c
 4
@@ -724,16 +758,16 @@ ADDR_002
 0
 0
 0
-ADDR_015
+ADDR_017
 <Id to Class Map>
-ADDR_028
+ADDR_030
 CallExpr
 <Visited Children>
-ADDR_029
+ADDR_031
 1
-ADDR_028
+ADDR_030
 <StmtData>
-ADDR_029
+ADDR_031
 CompoundStmt
 <TEST_DIR>/predefined.c
 3
@@ -744,12 +778,12 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_029
+ADDR_031
 CompoundStmt
 <Visited Children>
 ADDR_001
 1
-ADDR_029
+ADDR_031
 <FunctionDeclData>
 ADDR_001
 FunctionDecl

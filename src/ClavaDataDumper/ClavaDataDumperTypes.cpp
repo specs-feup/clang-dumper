@@ -34,7 +34,10 @@ const std::map<std::string, clava::ClavaDataDumper::TypeDataEntry>
         TYPE_DATA_ENTRY(DependentSizedArrayType),
         TYPE_DATA_ENTRY_AS(RecordType, TagType),
         TYPE_DATA_ENTRY_AS(EnumType, TagType),
-        TYPE_DATA_ENTRY(ElaboratedType),
+        TYPE_DATA_ENTRY_AS(InjectedClassNameType, TagType),
+        TYPE_DATA_ENTRY_AS(UsingType, TypeWithKeyword),
+        TYPE_DATA_ENTRY_AS(UnresolvedUsingType, TypeWithKeyword),
+        TYPE_DATA_ENTRY_AS(DependentNameType, TypeWithKeyword),
         TYPE_DATA_ENTRY(TemplateTypeParmType),
         TYPE_DATA_ENTRY(TemplateSpecializationType),
         TYPE_DATA_ENTRY(TypedefType),
@@ -238,9 +241,9 @@ void clava::ClavaDataDumper::DumpFunctionProtoTypeData(
 }
 
 void clava::ClavaDataDumper::DumpTagTypeData(const TagType *T) {
-  DumpTypeData(T);
+  DumpTypeWithKeywordData(T);
 
-  clava::dump(clava::getId(T->getDecl(), id));
+  clava::dump(clava::getId(T->getDecl()->getDefinitionOrSelf(), id));
 }
 
 void clava::ClavaDataDumper::DumpArrayTypeData(const ArrayType *T) {
@@ -280,20 +283,15 @@ void clava::ClavaDataDumper::DumpDependentSizedArrayTypeData(
   dumpVariableSizeArrayTypeData(T, T->getSizeExpr());
 }
 
+// How the type is written: "struct ns::S" has the keyword "struct" and the
+// qualifier "ns::"
 void clava::ClavaDataDumper::DumpTypeWithKeywordData(const TypeWithKeyword *T) {
   // Hierarchy
   DumpTypeData(T);
 
   clava::dump(clava::ELABORATED_TYPE_KEYWORD[llvm::to_underlying(
       T->getKeyword())]);
-}
-
-void clava::ClavaDataDumper::DumpElaboratedTypeData(const ElaboratedType *T) {
-  // Hierarchy
-  DumpTypeWithKeywordData(T);
-
-  clava::dump(T->getQualifier(), Context);
-  clava::dump(clava::getId(T->getNamedType(), id));
+  clava::dump(T->getPrefix(), Context);
 }
 
 void clava::ClavaDataDumper::DumpTemplateTypeParmTypeData(
@@ -310,7 +308,7 @@ void clava::ClavaDataDumper::DumpTemplateTypeParmTypeData(
 void clava::ClavaDataDumper::DumpTemplateSpecializationTypeData(
     const TemplateSpecializationType *T) {
   // Hierarchy
-  DumpTypeData(T);
+  DumpTypeWithKeywordData(T);
 
   clava::dump(T->isTypeAlias());
   if (T->isTypeAlias()) {
@@ -319,16 +317,17 @@ void clava::ClavaDataDumper::DumpTemplateSpecializationTypeData(
     clava::dump(clava::getId((const Type *)nullptr, id));
   }
 
-  // The ElaboratedType around this type already has the qualifier, and Clava
-  // prints both, so leave it out of the name
+  // The name without the qualifier, which is dumped above
   TemplateName templateName = T->getTemplateName();
-  if (const auto *qualified = templateName.getAsQualifiedTemplateName()) {
-    templateName = qualified->getUnderlyingTemplate();
+  if (const auto *dependent = templateName.getAsDependentTemplateName()) {
+    clava::dump((dependent->hasTemplateKeyword() ? "template " : "") +
+                dependent->getName().getIdentifier()->getName().str());
+  } else {
+    clava::dump([&](llvm::raw_string_ostream &stream) {
+      templateName.print(stream, Context->getPrintingPolicy(),
+                         TemplateName::Qualified::None);
+    });
   }
-  clava::dump([&](llvm::raw_string_ostream &stream) {
-    templateName.print(stream, Context->getPrintingPolicy(),
-                       TemplateName::Qualified::None);
-  });
   clava::dump(clava::getId(T->getTemplateName().getAsTemplateDecl(), id));
 
   int numArgs = T->template_arguments().size();
@@ -340,7 +339,7 @@ void clava::ClavaDataDumper::DumpTemplateSpecializationTypeData(
 
 void clava::ClavaDataDumper::DumpTypedefTypeData(const TypedefType *T) {
   // Hierarchy
-  DumpTypeData(T);
+  DumpTypeWithKeywordData(T);
 
   clava::dump(clava::getId(T->getDecl(), id));
 }

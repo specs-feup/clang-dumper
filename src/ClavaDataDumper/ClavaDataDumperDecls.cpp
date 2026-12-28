@@ -111,7 +111,7 @@ void clava::ClavaDataDumper::DumpTypeDeclData(const TypeDecl *D) {
     // Hierarchy
     DumpNamedDeclData(D);
 
-    clava::dump(clava::getId(D->getTypeForDecl(), id));
+    clava::dump(clava::getId(Context->getTypeDeclType(D), id));
 }
 
 void clava::ClavaDataDumper::DumpUnresolvedUsingTypenameDeclData(

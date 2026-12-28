@@ -423,10 +423,25 @@ BuiltinType
 <Visited Children>
 ADDR_019
 0
-<FunctionProtoTypeData>
+<TypeData>
 ADDR_019
+PredefinedSugarType
+__size_t
+NONE
+0
+0
+0
+ADDR_018
+<Id to Class Map>
+ADDR_019
+PredefinedSugarType
+<Visited Children>
+ADDR_020
+0
+<FunctionProtoTypeData>
+ADDR_020
 FunctionProtoType
-void *(unsigned long long)
+void *(__size_t)
 NONE
 0
 0
@@ -443,22 +458,22 @@ C
 ADDR_017
 1
 1
-ADDR_018
+ADDR_019
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_019
+ADDR_020
 FunctionProtoType
 <Top Level Types>
-ADDR_019
-<Visited Children>
 ADDR_020
+<Visited Children>
+ADDR_021
 0
 <AttributeData>
-ADDR_020
+ADDR_021
 BuiltinAttr
 <invalid>
 0
@@ -469,61 +484,61 @@ Builtin
 0
 0
 <Id to Class Map>
-ADDR_020
+ADDR_021
 BuiltinAttr
 <Top Level Attributes>
+ADDR_021
+<Visited Children>
+ADDR_022
+0
+<AttributeData>
+ADDR_022
+AllocSizeAttr
+<SYSTEM_INCLUDE>/corecrt_malloc.h
+44
+17
+<end>
+0
+1
+AllocSize
+1
+1
+0
+0
+<Id to Class Map>
+ADDR_022
+AllocSizeAttr
+<Top Level Attributes>
+ADDR_022
+<Visited Children>
+ADDR_023
+0
+<AttributeData>
+ADDR_023
+AllocSizeAttr
+<SYSTEM_INCLUDE>/corecrt_malloc.h
+44
+17
+<end>
+0
+1
+AllocSize
+1
+0
+0
+0
+<Id to Class Map>
+ADDR_023
+AllocSizeAttr
+<Top Level Attributes>
+ADDR_023
+<Top Level Types>
 ADDR_020
 <Visited Children>
-ADDR_021
+ADDR_024
 0
 <AttributeData>
-ADDR_021
-AllocSizeAttr
-<SYSTEM_INCLUDE>/corecrt_malloc.h
-44
-17
-<end>
-0
-1
-AllocSize
-1
-1
-0
-0
-<Id to Class Map>
-ADDR_021
-AllocSizeAttr
-<Top Level Attributes>
-ADDR_021
-<Visited Children>
-ADDR_022
-0
-<AttributeData>
-ADDR_022
-AllocSizeAttr
-<SYSTEM_INCLUDE>/corecrt_malloc.h
-44
-17
-<end>
-0
-1
-AllocSize
-1
-0
-0
-0
-<Id to Class Map>
-ADDR_022
-AllocSizeAttr
-<Top Level Attributes>
-ADDR_022
-<Top Level Types>
-ADDR_019
-<Visited Children>
-ADDR_023
-0
-<AttributeData>
-ADDR_023
+ADDR_024
 BuiltinAttr
 <invalid>
 0
@@ -534,39 +549,39 @@ Builtin
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_024
 BuiltinAttr
 <Top Level Attributes>
-ADDR_023
-<Visited Children>
 ADDR_024
-0
-<AttributeData>
-ADDR_024
-AllocSizeAttr
-<SYSTEM_INCLUDE>/corecrt_malloc.h
-44
-17
-<end>
-0
-1
-AllocSize
-1
-0
-0
-0
-<Id to Class Map>
-ADDR_024
-AllocSizeAttr
-<Top Level Attributes>
-ADDR_024
-<Top Level Types>
-ADDR_019
 <Visited Children>
 ADDR_025
+0
+<AttributeData>
+ADDR_025
+AllocSizeAttr
+<SYSTEM_INCLUDE>/corecrt_malloc.h
+44
+17
+<end>
+0
+1
+AllocSize
+1
+0
+0
+0
+<Id to Class Map>
+ADDR_025
+AllocSizeAttr
+<Top Level Attributes>
+ADDR_025
+<Top Level Types>
+ADDR_020
+<Visited Children>
+ADDR_026
 0
 <FunctionDeclData>
-ADDR_025
+ADDR_026
 FunctionDecl
 <SYSTEM_INCLUDE>/corecrt_malloc.h
 44
@@ -580,8 +595,8 @@ FunctionDecl
 0
 0
 2
-ADDR_023
 ADDR_024
+ADDR_025
 
 malloc
 0
@@ -589,7 +604,7 @@ malloc
 0
 External
 Default
-ADDR_019
+ADDR_020
 0
 0
 0
@@ -600,17 +615,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_025
+ADDR_026
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_025
+ADDR_026
 FunctionDecl
 <Visited Children>
-ADDR_026
+ADDR_027
 0
 <TypedefNameDeclData>
-ADDR_026
+ADDR_027
 TypedefDecl
 <SYSTEM_INCLUDE>/corecrt.h
 28
@@ -633,16 +648,16 @@ size_t
 0
 None
 Default
-ADDR_027
+ADDR_028
 ADDR_018
 <Id to Class Map>
-ADDR_026
+ADDR_027
 TypedefDecl
 <Visited Children>
-ADDR_027
+ADDR_028
 0
 <TypedefTypeData>
-ADDR_027
+ADDR_028
 TypedefType
 size_t
 NONE
@@ -650,28 +665,12 @@ NONE
 0
 0
 ADDR_018
-ADDR_026
-<Id to Class Map>
-ADDR_027
-TypedefType
-<Visited Children>
-ADDR_028
-0
-<ElaboratedTypeData>
-ADDR_028
-ElaboratedType
-size_t
-NONE
-0
-0
-0
-ADDR_027
 None
 
 ADDR_027
 <Id to Class Map>
 ADDR_028
-ElaboratedType
+TypedefType
 <Top Level Types>
 ADDR_028
 <Visited Children>
@@ -736,9 +735,9 @@ FunctionDecl
 0
 0
 3
-ADDR_020
 ADDR_021
 ADDR_022
+ADDR_023
 
 malloc
 0
@@ -746,7 +745,7 @@ malloc
 0
 External
 Default
-ADDR_019
+ADDR_020
 0
 0
 0
@@ -756,8 +755,8 @@ None
 0
 0
 0
-ADDR_025
-ADDR_025
+ADDR_026
+ADDR_026
 nullptr_decl
 0
 <Id to Class Map>
@@ -775,7 +774,7 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_019
+ADDR_020
 0
 0
 0
@@ -791,13 +790,13 @@ ADDR_032
 <PointerTypeData>
 ADDR_032
 PointerType
-void *(*)(unsigned long long)
+void *(*)(__size_t)
 NONE
 0
 0
 0
 nullptr_type
-ADDR_019
+ADDR_020
 <Id to Class Map>
 ADDR_032
 PointerType
@@ -916,7 +915,7 @@ ADDR_002
 ADDR_037
 ImplicitCastExpr
 <Top Level Types>
-ADDR_018
+ADDR_019
 <Visited Children>
 ADDR_038
 0
@@ -971,7 +970,7 @@ UnaryExprOrTypeTraitExpr
 45
 0
 0
-ADDR_018
+ADDR_019
 0
 0
 0

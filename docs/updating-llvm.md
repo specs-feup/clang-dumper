@@ -50,7 +50,10 @@ Explain each difference before you update an expected file. IDs are numbered in 
 so one new node renumbers the rest: replace `ADDR_[0-9]+` with a constant before you diff.
 
 Look closely at strings. Clava copies type names, qualifiers and template names to the code it
-generates. `template_names.cpp` tests the ones that Clang 19 changed.
+generates. `template_names.cpp` and `written_types.cpp` test them.
+
+Write what Clang has. If Clang renames, merges or removes something, change the output with it and
+list in the pull request what Clava has to change. Do not rebuild the previous output in the dumper.
 
 ## 3. Expected outputs
 
@@ -108,9 +111,3 @@ after each change. It needs neither a build nor CI:
 ```sh
 python3 test/replay_outputs.py --raw-output-dir raw/macos-arm64/tool --failure-output-dir failures
 ```
-
-## 5. Known changes in later versions
-
-- **Clang 22** removes `ElaboratedType`
-  ([llvm-project#147835](https://github.com/llvm/llvm-project/pull/147835)). Clava depends on that
-  node, so plan this update together with Clava.

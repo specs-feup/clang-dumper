@@ -345,13 +345,8 @@ public:
       std::vector<std::string> &visitedChildren);
   void VisitPointerTypeChildren(const PointerType *T,
                                 std::vector<std::string> &visitedChildren);
-  void VisitElaboratedTypeChildren(const ElaboratedType *T,
-                                   std::vector<std::string> &visitedChildren);
   void VisitReferenceTypeChildren(const ReferenceType *T,
                                   std::vector<std::string> &visitedChildren);
-  void
-  VisitInjectedClassNameTypeChildren(const InjectedClassNameType *T,
-                                     std::vector<std::string> &visitedChildren);
   void
   VisitTemplateTypeParmTypeChildren(const TemplateTypeParmType *T,
                                     std::vector<std::string> &visitedChildren);
@@ -385,7 +380,7 @@ public:
                                 std::vector<std::string> &visitedChildren);
 
   // Children visitors for other types of classes
-  void VisitNestedNameSpecifierChildren(NestedNameSpecifier *qualifier);
+  void VisitNestedNameSpecifierChildren(NestedNameSpecifier qualifier);
 
   // These methods return true if the node had been already visited
 

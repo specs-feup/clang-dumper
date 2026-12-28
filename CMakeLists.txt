@@ -272,9 +272,11 @@ function(clang_dumper_find_clang_archives out_var llvm_libdir)
         clangFrontendTool
         clangSerialization
         clangDriver
+        clangOptions
         clangParse
         clangSema
         clangAnalysis
+        clangAnalysisLifetimeSafety
         clangASTMatchers
         clangAST
         clangLex
@@ -422,8 +424,9 @@ else()
     clang_dumper_find_clang_archives(CLANG_ARCHIVES "${LLVM_LIBDIR}")
     message(STATUS "Static Clang archives: ${CLANG_ARCHIVES}")
     execute_process(COMMAND ${LLVM_CONFIG_EXE} --libs --system-libs --link-static OUTPUT_VARIABLE LLVM_LIBS_RAW OUTPUT_STRIP_TRAILING_WHITESPACE)
-    string(REGEX REPLACE "\n" " " LLVM_LIBS_RAW "${LLVM_LIBS_RAW}")
-    string(REGEX MATCHALL "-l[^ ]+" LLVM_LIBS_WITH_PREFIX "${LLVM_LIBS_RAW}")
+    # Some builds of LLVM also print the path of libz3.so, which only the static analyzer uses
+    string(REGEX REPLACE "[ \n]+" ";" LLVM_LIBS_WITH_PREFIX "${LLVM_LIBS_RAW}")
+    list(FILTER LLVM_LIBS_WITH_PREFIX INCLUDE REGEX "^-l")
     set(LLVM_LIBS_CLEAN "")
     foreach(flag IN LISTS LLVM_LIBS_WITH_PREFIX)
         string(REGEX REPLACE "^-l" "" name "${flag}")

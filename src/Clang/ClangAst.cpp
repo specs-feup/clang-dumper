@@ -159,6 +159,13 @@ bool MyASTConsumer::HandleTopLevelDecl(DeclGroupRef DR) {
 // For each source file provided to the tool, a new FrontendAction is created.
 std::unique_ptr<ASTConsumer>
 DumpAstAction::CreateASTConsumer(CompilerInstance &CI, StringRef file) {
+    // The dump is written to llvm::errs(), which is unbuffered by default and
+    // would issue one write syscall per insertion. Clang diagnostics use the
+    // same stream object, so buffering keeps their order relative to the dump.
+    // Do it here for each file and not earlier: Clang 22 creates its diagnostics
+    // printer just before this, and the printer would take over the buffer.
+    llvm::errs().SetBuffered();
+
     int counter = DumpResources::runId;
     
     // If runId is 0 (default value), use the global counter instead
@@ -299,11 +306,6 @@ void DumpResources::init(int runId, int systemLevelThreshold) {
 
     DumpResources::runId = runId;
     DumpResources::systemHeaderThreshold = systemLevelThreshold;
-
-    // The dump is written to llvm::errs(), which is unbuffered by default and
-    // would issue one write syscall per insertion. Clang diagnostics use the
-    // same stream object, so buffering keeps their order relative to the dump.
-    llvm::errs().SetBuffered();
 
     if (HandlerCoverageReport) {
         clava::enableHandlerCoverageReport();

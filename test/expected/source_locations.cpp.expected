@@ -403,8 +403,26 @@ BuiltinType
 <Visited Children>
 ADDR_013
 0
-<TypedefNameDeclData>
+<TypedefTypeData>
 ADDR_013
+TypedefType
+uint8_t
+NONE
+0
+0
+0
+ADDR_012
+None
+
+ADDR_014
+<Id to Class Map>
+ADDR_013
+TypedefType
+<Visited Children>
+ADDR_014
+0
+<TypedefNameDeclData>
+ADDR_014
 TypeAliasDecl
 <TEST_DIR>/source_locations.cpp
 12
@@ -427,16 +445,16 @@ uint8_t
 0
 None
 Default
-nullptr_type
+ADDR_013
 ADDR_012
 <Id to Class Map>
-ADDR_013
+ADDR_014
 TypeAliasDecl
 <Visited Children>
-ADDR_014
+ADDR_015
 0
 <TemplateTypeParmTypeData>
-ADDR_014
+ADDR_015
 TemplateTypeParmType
 T
 DEPENDENT
@@ -447,15 +465,15 @@ nullptr_type
 0
 0
 0
-ADDR_015
+ADDR_016
 <Id to Class Map>
-ADDR_014
+ADDR_015
 TemplateTypeParmType
 <Visited Children>
-ADDR_015
+ADDR_016
 0
 <TemplateTypeParmDeclData>
-ADDR_015
+ADDR_016
 TemplateTypeParmDecl
 <TEST_DIR>/source_locations.cpp
 13
@@ -478,18 +496,18 @@ T
 0
 None
 Default
-ADDR_014
+ADDR_015
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_015
+ADDR_016
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_016
+ADDR_017
 0
 <AttributeData>
-ADDR_016
+ADDR_017
 OwnerAttr
 <invalid>
 0
@@ -500,30 +518,33 @@ Owner
 0
 0
 <Id to Class Map>
-ADDR_016
+ADDR_017
 OwnerAttr
 <Top Level Attributes>
-ADDR_016
+ADDR_017
 <Visited Children>
-ADDR_017
+ADDR_018
 0
-<TypeData>
-ADDR_017
+<TagTypeData>
+ADDR_018
 InjectedClassNameType
-vector<T>
+std::vector<T>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_019
 <Id to Class Map>
-ADDR_017
+ADDR_018
 InjectedClassNameType
 <Visited Children>
-ADDR_018
+ADDR_019
 0
 <CXXRecordDeclData>
-ADDR_018
+ADDR_019
 CXXRecordDecl
 <TEST_DIR>/source_locations.cpp
 13
@@ -539,7 +560,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_016
+ADDR_017
 std
 vector
 0
@@ -547,22 +568,22 @@ vector
 0
 External
 Default
-ADDR_017
+ADDR_018
 Class
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_018
+ADDR_019
 CXXRecordDecl
 <Visited Children>
-ADDR_019
+ADDR_020
 2
-ADDR_015
-ADDR_018
-<TemplateDeclData>
+ADDR_016
 ADDR_019
+<TemplateDeclData>
+ADDR_020
 ClassTemplateDecl
 <TEST_DIR>/source_locations.cpp
 13
@@ -586,16 +607,16 @@ vector
 External
 Default
 1
-ADDR_015
-ADDR_018
-<Id to Class Map>
+ADDR_016
 ADDR_019
+<Id to Class Map>
+ADDR_020
 ClassTemplateDecl
 <Visited Children>
 ADDR_011
 2
-ADDR_013
-ADDR_019
+ADDR_014
+ADDR_020
 <NamespaceDeclData>
 ADDR_011
 NamespaceDecl
@@ -630,12 +651,12 @@ template <class T> class vector;
 ADDR_011
 NamespaceDecl
 <Top Level Nodes>
-ADDR_020
-<Visited Children>
 ADDR_021
+<Visited Children>
+ADDR_022
 0
 <TemplateTypeParmTypeData>
-ADDR_021
+ADDR_022
 TemplateTypeParmType
 BinaryType
 DEPENDENT
@@ -646,15 +667,15 @@ nullptr_type
 0
 0
 0
-ADDR_022
+ADDR_023
 <Id to Class Map>
-ADDR_021
+ADDR_022
 TemplateTypeParmType
 <Visited Children>
-ADDR_023
+ADDR_024
 0
 <ClassTemplateSpecializationDeclData>
-ADDR_023
+ADDR_024
 ClassTemplateSpecializationDecl
 <TEST_DIR>/source_locations.cpp
 13
@@ -677,25 +698,25 @@ vector
 0
 External
 Default
-ADDR_024
+ADDR_025
 Class
 0
 0
 0
 nullptr_decl
-ADDR_019
+ADDR_020
 Undeclared
 1
 Type
 ADDR_012
 <Id to Class Map>
-ADDR_023
+ADDR_024
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_024
+ADDR_025
 0
 <TagTypeData>
-ADDR_024
+ADDR_025
 RecordType
 std::vector<unsigned char>
 NONE
@@ -703,15 +724,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_023
-<Id to Class Map>
+None
+
 ADDR_024
+<Id to Class Map>
+ADDR_025
 RecordType
 <Visited Children>
-ADDR_025
+ADDR_026
 0
 <TypedefTypeData>
-ADDR_025
+ADDR_026
 TypedefType
 std::uint8_t
 NONE
@@ -719,17 +742,19 @@ NONE
 0
 0
 ADDR_012
-ADDR_013
+None
+std::
+ADDR_014
 <Id to Class Map>
-ADDR_025
+ADDR_026
 TypedefType
 <Visited Children>
-ADDR_026
+ADDR_027
 0
-<ElaboratedTypeData>
-ADDR_026
-ElaboratedType
-std::uint8_t
+<TemplateSpecializationTypeData>
+ADDR_027
+TemplateSpecializationType
+std::vector<std::uint8_t>
 NONE
 0
 0
@@ -737,26 +762,10 @@ NONE
 ADDR_025
 None
 std::
-ADDR_025
-<Id to Class Map>
-ADDR_026
-ElaboratedType
-<Visited Children>
-ADDR_027
-0
-<TemplateSpecializationTypeData>
-ADDR_027
-TemplateSpecializationType
-vector<std::uint8_t>
-NONE
-0
-0
-0
-ADDR_024
 0
 nullptr_type
 vector
-ADDR_019
+ADDR_020
 1
 Type
 ADDR_026
@@ -764,28 +773,10 @@ ADDR_026
 ADDR_027
 TemplateSpecializationType
 <Visited Children>
-ADDR_028
-0
-<ElaboratedTypeData>
-ADDR_028
-ElaboratedType
-std::vector<std::uint8_t>
-NONE
-0
-0
-0
-ADDR_027
-None
-std::
-ADDR_027
-<Id to Class Map>
-ADDR_028
-ElaboratedType
-<Visited Children>
-ADDR_022
+ADDR_023
 0
 <TemplateTypeParmDeclData>
-ADDR_022
+ADDR_023
 TemplateTypeParmDecl
 <TEST_DIR>/source_locations.cpp
 16
@@ -808,18 +799,18 @@ BinaryType
 0
 None
 Default
-ADDR_021
+ADDR_022
 CLASS
 0
-ADDR_028
+ADDR_027
 <Id to Class Map>
-ADDR_022
+ADDR_023
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_029
+ADDR_028
 0
-<TypeData>
-ADDR_029
+<TagTypeData>
+ADDR_028
 InjectedClassNameType
 Holder<BinaryType>
 DEPENDENT
@@ -827,14 +818,17 @@ DEPENDENT
 0
 0
 nullptr_type
-<Id to Class Map>
+None
+
 ADDR_029
+<Id to Class Map>
+ADDR_028
 InjectedClassNameType
 <Visited Children>
-ADDR_030
+ADDR_029
 0
 <CXXRecordDeclData>
-ADDR_030
+ADDR_029
 CXXRecordDecl
 <TEST_DIR>/source_locations.cpp
 17
@@ -857,22 +851,22 @@ Holder
 0
 External
 Default
-ADDR_029
+ADDR_028
 Class
 1
 0
 0
-ADDR_030
+ADDR_029
 <Id to Class Map>
-ADDR_030
+ADDR_029
 CXXRecordDecl
 <Visited Children>
-ADDR_020
+ADDR_021
 2
-ADDR_022
-ADDR_030
+ADDR_023
+ADDR_029
 <TemplateDeclData>
-ADDR_020
+ADDR_021
 ClassTemplateDecl
 <TEST_DIR>/source_locations.cpp
 16
@@ -896,8 +890,8 @@ Holder
 External
 Default
 1
-ADDR_022
-ADDR_030
+ADDR_023
+ADDR_029
 <Id to Class Map>
-ADDR_020
+ADDR_021
 ClassTemplateDecl

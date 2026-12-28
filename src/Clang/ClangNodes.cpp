@@ -340,43 +340,29 @@ const std::string clava::getSource(ASTContext *Context,
     return buildSourceText(sm, sourceRange) + "\n%CLAVA_SOURCE_END%";
 }
 
-void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
-
-    // Dump qualifier
-    if (qualifier != nullptr) {
-        std::string qualifierStr;
-        llvm::raw_string_ostream qualifierStream(qualifierStr);
-        qualifier->print(qualifierStream, Context->getPrintingPolicy());
-        clava::dump(qualifierStream.str());
-    } else {
-        clava::dump("");
-    }
+void clava::dump(NestedNameSpecifier qualifier, ASTContext *Context) {
+    clava::dump([&](llvm::raw_string_ostream &stream) {
+        qualifier.print(stream, Context->getPrintingPolicy());
+    });
 }
 
-void clava::dump(NestedNameSpecifier *qualifier, int id) {
-    auto qualifierKind = qualifier->getKind();
+void clava::dump(NestedNameSpecifier qualifier, int id) {
+    clava::dump(clava::NESTED_NAMED_SPECIFIER[llvm::to_underlying(
+        qualifier.getKind())]);
 
-    // Dump name
-    clava::dump(clava::NESTED_NAMED_SPECIFIER[qualifier->getKind()]);
-    switch (qualifierKind) {
-    case clang::NestedNameSpecifier::Namespace:
-        clava::dump(getId(qualifier->getAsNamespace(), id));
+    switch (qualifier.getKind()) {
+    case NestedNameSpecifier::Kind::Namespace:
+        clava::dump(getId(qualifier.getAsNamespaceAndPrefix().Namespace, id));
         break;
-    case clang::NestedNameSpecifier::NamespaceAlias:
-        clava::dump(getId(qualifier->getAsNamespaceAlias(), id));
+    case NestedNameSpecifier::Kind::Type:
+        clava::dump(getId(qualifier.getAsType(), id));
         break;
-    case clang::NestedNameSpecifier::TypeSpec:
-        clava::dump(getId(qualifier->getAsType(), id));
+    case NestedNameSpecifier::Kind::MicrosoftSuper:
+        clava::dump(getId(qualifier.getAsMicrosoftSuper(), id));
         break;
-    case clang::NestedNameSpecifier::Global:
+    case NestedNameSpecifier::Kind::Global:
+    case NestedNameSpecifier::Kind::Null:
         break;
-    case clang::NestedNameSpecifier::Super:
-        clava::dump(getId(qualifier->getAsRecordDecl(), id));
-        break;
-    default:
-        throw std::invalid_argument(
-            "ClangNodes::dump(NestedNameSpecifier):: Case not implemented, '" +
-            clava::NESTED_NAMED_SPECIFIER[qualifier->getKind()] + "'");
     }
 }
 
@@ -436,18 +422,8 @@ void clava::dump(const TemplateArgument &templateArg, int id,
     }
 }
 
-TemplateName clava::unwrapUnqualified(const TemplateName &templateName) {
-    const auto *qualified = templateName.getAsQualifiedTemplateName();
-    if (qualified && !qualified->getQualifier() &&
-        !qualified->hasTemplateKeyword()) {
-        return qualified->getUnderlyingTemplate();
-    }
-    return templateName;
-}
-
-void clava::dump(const TemplateName &writtenName, int id,
+void clava::dump(const TemplateName &templateName, int id,
                  ASTContext *Context) {
-    const TemplateName templateName = unwrapUnqualified(writtenName);
     clava::dump(clava::TEMPLATE_NAME_KIND[templateName.getKind()]);
 
     switch (templateName.getKind()) {

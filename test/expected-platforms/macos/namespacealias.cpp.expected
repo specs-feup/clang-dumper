@@ -360,10 +360,10 @@ PreferredNameAttr
 37
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -388,10 +388,10 @@ VisibilityAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -522,12 +522,14 @@ ADDR_018
 <TypedefTypeData>
 ADDR_018
 TypedefType
-std::ostream::char_type
+char_type
 NONE
 0
 0
 0
 ADDR_017
+None
+
 ADDR_019
 <Id to Class Map>
 ADDR_018
@@ -656,15 +658,18 @@ CXXRecordDecl
 <Visited Children>
 ADDR_023
 0
-<TypeData>
+<TagTypeData>
 ADDR_023
 InjectedClassNameType
-char_traits<_CharT>
+std::char_traits<_CharT>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_022
 <Id to Class Map>
 ADDR_023
 InjectedClassNameType
@@ -747,7 +752,7 @@ ClassTemplateSpecializationDecl
 80
 1
 <SYSTEM_INCLUDE>/c++/__string/char_traits.h
-170
+177
 1
 0
 1
@@ -790,6 +795,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_026
 <Id to Class Map>
 ADDR_027
@@ -911,6 +918,8 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 char_traits
@@ -921,24 +930,6 @@ ADDR_015
 <Id to Class Map>
 ADDR_033
 TemplateSpecializationType
-<Visited Children>
-ADDR_034
-0
-<ElaboratedTypeData>
-ADDR_034
-ElaboratedType
-char_traits<_CharT>
-DEPENDENT
-0
-0
-0
-ADDR_033
-None
-
-ADDR_033
-<Id to Class Map>
-ADDR_034
-ElaboratedType
 <Visited Children>
 ADDR_029
 0
@@ -969,15 +960,15 @@ Default
 ADDR_028
 CLASS
 0
-ADDR_034
+ADDR_033
 <Id to Class Map>
 ADDR_029
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_035
+ADDR_034
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_035
+ADDR_034
 SubstTemplateTypeParmType
 std::char_traits<char>
 NONE
@@ -988,29 +979,31 @@ ADDR_027
 ADDR_029
 ADDR_027
 <Id to Class Map>
-ADDR_035
+ADDR_034
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_036
+ADDR_035
 0
 <TypedefTypeData>
-ADDR_036
+ADDR_035
 TypedefType
-std::ostream::traits_type
+traits_type
 NONE
 0
 0
 0
-ADDR_035
-ADDR_037
-<Id to Class Map>
+ADDR_034
+None
+
 ADDR_036
+<Id to Class Map>
+ADDR_035
 TypedefType
 <Visited Children>
-ADDR_037
+ADDR_036
 0
 <TypedefNameDeclData>
-ADDR_037
+ADDR_036
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 50
@@ -1033,11 +1026,29 @@ traits_type
 0
 None
 Default
-ADDR_036
 ADDR_035
+ADDR_034
+<Id to Class Map>
+ADDR_036
+TypedefDecl
+<Visited Children>
+ADDR_037
+0
+<TypedefTypeData>
+ADDR_037
+TypedefType
+int_type
+NONE
+0
+0
+0
+ADDR_002
+None
+
+ADDR_038
 <Id to Class Map>
 ADDR_037
-TypedefDecl
+TypedefType
 <Visited Children>
 ADDR_038
 0
@@ -1065,7 +1076,7 @@ int_type
 0
 None
 Default
-ADDR_039
+ADDR_037
 ADDR_002
 <Id to Class Map>
 ADDR_038
@@ -1076,12 +1087,14 @@ ADDR_039
 <TypedefTypeData>
 ADDR_039
 TypedefType
-std::char_traits<char>::int_type
+typename traits_type::int_type
 NONE
 0
 0
 0
 ADDR_002
+Typename
+traits_type::
 ADDR_038
 <Id to Class Map>
 ADDR_039
@@ -1089,21 +1102,21 @@ TypedefType
 <Visited Children>
 ADDR_040
 0
-<ElaboratedTypeData>
+<TypedefTypeData>
 ADDR_040
-ElaboratedType
-typename traits_type::int_type
+TypedefType
+int_type
 NONE
 0
 0
 0
 ADDR_039
-Typename
-traits_type::
-ADDR_039
+None
+
+ADDR_041
 <Id to Class Map>
 ADDR_040
-ElaboratedType
+TypedefType
 <Visited Children>
 ADDR_041
 0
@@ -1131,8 +1144,8 @@ int_type
 0
 None
 Default
-nullptr_type
 ADDR_040
+ADDR_039
 <Id to Class Map>
 ADDR_041
 TypedefDecl
@@ -1228,15 +1241,18 @@ CXXRecordDecl
 <Visited Children>
 ADDR_045
 0
-<TypeData>
+<TagTypeData>
 ADDR_045
 InjectedClassNameType
-fpos<_State>
+std::fpos<_State>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_044
 <Id to Class Map>
 ADDR_045
 InjectedClassNameType
@@ -1357,6 +1373,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_048
 <Id to Class Map>
 ADDR_049
@@ -1414,6 +1432,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_050
 <Id to Class Map>
 ADDR_051
@@ -1421,21 +1441,21 @@ RecordType
 <Visited Children>
 ADDR_052
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_052
-ElaboratedType
+RecordType
 union __mbstate_t
 NONE
 0
 0
 0
-ADDR_049
+nullptr_type
 Union
 
-ADDR_049
+ADDR_048
 <Id to Class Map>
 ADDR_052
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_053
 0
@@ -1480,6 +1500,8 @@ NONE
 0
 0
 ADDR_052
+None
+
 ADDR_053
 <Id to Class Map>
 ADDR_054
@@ -1487,26 +1509,8 @@ TypedefType
 <Visited Children>
 ADDR_055
 0
-<ElaboratedTypeData>
-ADDR_055
-ElaboratedType
-__mbstate_t
-NONE
-0
-0
-0
-ADDR_054
-None
-
-ADDR_054
-<Id to Class Map>
-ADDR_055
-ElaboratedType
-<Visited Children>
-ADDR_056
-0
 <TypedefNameDeclData>
-ADDR_056
+ADDR_055
 TypedefDecl
 <SYSTEM_INCLUDE>/arch/_types.h
 72
@@ -1529,50 +1533,52 @@ __darwin_mbstate_t
 0
 None
 Default
-ADDR_057
+ADDR_056
+ADDR_054
+<Id to Class Map>
+ADDR_055
+TypedefDecl
+<Visited Children>
+ADDR_056
+0
+<TypedefTypeData>
+ADDR_056
+TypedefType
+__darwin_mbstate_t
+NONE
+0
+0
+0
+ADDR_054
+None
+
 ADDR_055
 <Id to Class Map>
 ADDR_056
-TypedefDecl
+TypedefType
 <Visited Children>
 ADDR_057
 0
 <TypedefTypeData>
 ADDR_057
 TypedefType
-__darwin_mbstate_t
+mbstate_t
 NONE
 0
 0
 0
-ADDR_055
 ADDR_056
+None
+
+ADDR_058
 <Id to Class Map>
 ADDR_057
 TypedefType
 <Visited Children>
 ADDR_058
 0
-<ElaboratedTypeData>
-ADDR_058
-ElaboratedType
-__darwin_mbstate_t
-NONE
-0
-0
-0
-ADDR_057
-None
-
-ADDR_057
-<Id to Class Map>
-ADDR_058
-ElaboratedType
-<Visited Children>
-ADDR_059
-0
 <TypedefNameDeclData>
-ADDR_059
+ADDR_058
 TypedefDecl
 <SYSTEM_INCLUDE>/sys/_types/_mbstate_t.h
 32
@@ -1595,65 +1601,51 @@ mbstate_t
 0
 None
 Default
-ADDR_060
-ADDR_058
+ADDR_057
+ADDR_056
 <Id to Class Map>
-ADDR_059
+ADDR_058
 TypedefDecl
 <Visited Children>
-ADDR_060
+ADDR_059
 0
 <TypedefTypeData>
-ADDR_060
-TypedefType
-mbstate_t
-NONE
-0
-0
-0
-ADDR_058
 ADDR_059
+TypedefType
+::mbstate_t
+NONE
+0
+0
+0
+ADDR_056
+None
+::
+ADDR_058
 <Id to Class Map>
-ADDR_060
+ADDR_059
 TypedefType
 <Visited Children>
-ADDR_061
-0
-<TypeData>
-ADDR_061
-UsingType
-mbstate_t
-NONE
-0
-0
-0
 ADDR_060
-<Id to Class Map>
-ADDR_061
-UsingType
-<Visited Children>
-ADDR_062
 0
-<ElaboratedTypeData>
-ADDR_062
-ElaboratedType
+<TypeWithKeywordData>
+ADDR_060
+UsingType
 mbstate_t
 NONE
 0
 0
 0
-ADDR_061
+ADDR_059
 None
 
-ADDR_061
 <Id to Class Map>
-ADDR_062
-ElaboratedType
+ADDR_060
+UsingType
 <Visited Children>
-ADDR_063
+ADDR_061
 0
 <TemplateSpecializationTypeData>
-ADDR_063
+ADDR_061
 TemplateSpecializationType
 fpos<mbstate_t>
 NONE
@@ -1661,39 +1653,23 @@ NONE
 0
 0
 ADDR_051
+None
+
 0
 nullptr_type
 fpos
 ADDR_047
 1
 Type
-ADDR_062
+ADDR_060
 <Id to Class Map>
-ADDR_063
+ADDR_061
 TemplateSpecializationType
 <Visited Children>
-ADDR_064
-0
-<ElaboratedTypeData>
-ADDR_064
-ElaboratedType
-fpos<mbstate_t>
-NONE
-0
-0
-0
-ADDR_063
-None
-
-ADDR_063
-<Id to Class Map>
-ADDR_064
-ElaboratedType
-<Visited Children>
-ADDR_065
+ADDR_062
 0
 <TypedefNameDeclData>
-ADDR_065
+ADDR_062
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/iosfwd
 136
@@ -1716,50 +1692,52 @@ streampos
 0
 None
 Default
-ADDR_066
-ADDR_064
+ADDR_063
+ADDR_061
 <Id to Class Map>
-ADDR_065
+ADDR_062
 TypedefDecl
 <Visited Children>
-ADDR_066
+ADDR_063
 0
 <TypedefTypeData>
-ADDR_066
+ADDR_063
 TypedefType
-std::streampos
-NONE
-0
-0
-0
-ADDR_064
-ADDR_065
-<Id to Class Map>
-ADDR_066
-TypedefType
-<Visited Children>
-ADDR_067
-0
-<ElaboratedTypeData>
-ADDR_067
-ElaboratedType
 streampos
 NONE
 0
 0
 0
-ADDR_066
+ADDR_061
 None
 
-ADDR_066
+ADDR_062
 <Id to Class Map>
-ADDR_067
-ElaboratedType
+ADDR_063
+TypedefType
 <Visited Children>
-ADDR_068
+ADDR_064
+0
+<TypedefTypeData>
+ADDR_064
+TypedefType
+pos_type
+NONE
+0
+0
+0
+ADDR_063
+None
+
+ADDR_065
+<Id to Class Map>
+ADDR_064
+TypedefType
+<Visited Children>
+ADDR_065
 0
 <TypedefNameDeclData>
-ADDR_068
+ADDR_065
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__string/char_traits.h
 85
@@ -1782,66 +1760,52 @@ pos_type
 0
 None
 Default
-ADDR_069
-ADDR_067
+ADDR_064
+ADDR_063
 <Id to Class Map>
-ADDR_068
+ADDR_065
 TypeAliasDecl
 <Visited Children>
-ADDR_069
+ADDR_066
 0
 <TypedefTypeData>
-ADDR_069
+ADDR_066
 TypedefType
-std::char_traits<char>::pos_type
-NONE
-0
-0
-0
-ADDR_067
-ADDR_068
-<Id to Class Map>
-ADDR_069
-TypedefType
-<Visited Children>
-ADDR_070
-0
-<ElaboratedTypeData>
-ADDR_070
-ElaboratedType
 typename traits_type::pos_type
 NONE
 0
 0
 0
-ADDR_069
+ADDR_063
 Typename
 traits_type::
-ADDR_069
+ADDR_065
 <Id to Class Map>
-ADDR_070
-ElaboratedType
+ADDR_066
+TypedefType
 <Visited Children>
-ADDR_071
+ADDR_067
 0
 <TypedefTypeData>
-ADDR_071
+ADDR_067
 TypedefType
-std::ostream::pos_type
+pos_type
 NONE
 0
 0
 0
-ADDR_070
-ADDR_072
+ADDR_066
+None
+
+ADDR_068
 <Id to Class Map>
-ADDR_071
+ADDR_067
 TypedefType
 <Visited Children>
-ADDR_072
+ADDR_068
 0
 <TypedefNameDeclData>
-ADDR_072
+ADDR_068
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 52
@@ -1864,16 +1828,16 @@ pos_type
 0
 None
 Default
-ADDR_071
-ADDR_070
+ADDR_067
+ADDR_066
 <Id to Class Map>
-ADDR_072
+ADDR_068
 TypedefDecl
 <Visited Children>
-ADDR_073
+ADDR_069
 0
 <BuiltinTypeData>
-ADDR_073
+ADDR_069
 BuiltinType
 long long
 NONE
@@ -1884,13 +1848,13 @@ nullptr_type
 LongLong
 long long
 <Id to Class Map>
-ADDR_073
+ADDR_069
 BuiltinType
 <Visited Children>
-ADDR_074
+ADDR_070
 0
 <TypedefNameDeclData>
-ADDR_074
+ADDR_070
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 38
@@ -1913,50 +1877,52 @@ streamoff
 0
 None
 Default
-ADDR_075
-ADDR_073
+ADDR_071
+ADDR_069
 <Id to Class Map>
-ADDR_074
+ADDR_070
 TypeAliasDecl
 <Visited Children>
-ADDR_075
+ADDR_071
 0
 <TypedefTypeData>
-ADDR_075
+ADDR_071
 TypedefType
-std::streamoff
-NONE
-0
-0
-0
-ADDR_073
-ADDR_074
-<Id to Class Map>
-ADDR_075
-TypedefType
-<Visited Children>
-ADDR_076
-0
-<ElaboratedTypeData>
-ADDR_076
-ElaboratedType
 streamoff
 NONE
 0
 0
 0
-ADDR_075
+ADDR_069
 None
 
-ADDR_075
+ADDR_070
 <Id to Class Map>
-ADDR_076
-ElaboratedType
+ADDR_071
+TypedefType
 <Visited Children>
-ADDR_077
+ADDR_072
+0
+<TypedefTypeData>
+ADDR_072
+TypedefType
+off_type
+NONE
+0
+0
+0
+ADDR_071
+None
+
+ADDR_073
+<Id to Class Map>
+ADDR_072
+TypedefType
+<Visited Children>
+ADDR_073
 0
 <TypedefNameDeclData>
-ADDR_077
+ADDR_073
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__string/char_traits.h
 84
@@ -1979,66 +1945,52 @@ off_type
 0
 None
 Default
-ADDR_078
-ADDR_076
+ADDR_072
+ADDR_071
 <Id to Class Map>
-ADDR_077
+ADDR_073
 TypeAliasDecl
 <Visited Children>
-ADDR_078
+ADDR_074
 0
 <TypedefTypeData>
-ADDR_078
+ADDR_074
 TypedefType
-std::char_traits<char>::off_type
-NONE
-0
-0
-0
-ADDR_076
-ADDR_077
-<Id to Class Map>
-ADDR_078
-TypedefType
-<Visited Children>
-ADDR_079
-0
-<ElaboratedTypeData>
-ADDR_079
-ElaboratedType
 typename traits_type::off_type
 NONE
 0
 0
 0
-ADDR_078
+ADDR_071
 Typename
 traits_type::
-ADDR_078
+ADDR_073
 <Id to Class Map>
-ADDR_079
-ElaboratedType
+ADDR_074
+TypedefType
 <Visited Children>
-ADDR_080
+ADDR_075
 0
 <TypedefTypeData>
-ADDR_080
+ADDR_075
 TypedefType
-std::ostream::off_type
+off_type
 NONE
 0
 0
 0
-ADDR_079
-ADDR_081
+ADDR_074
+None
+
+ADDR_076
 <Id to Class Map>
-ADDR_080
+ADDR_075
 TypedefType
 <Visited Children>
-ADDR_081
+ADDR_076
 0
 <TypedefNameDeclData>
-ADDR_081
+ADDR_076
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 53
@@ -2061,16 +2013,16 @@ off_type
 0
 None
 Default
-ADDR_080
-ADDR_079
+ADDR_075
+ADDR_074
 <Id to Class Map>
-ADDR_081
+ADDR_076
 TypedefDecl
 <Visited Children>
-ADDR_082
+ADDR_077
 0
 <AttributeData>
-ADDR_082
+ADDR_077
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 56
@@ -2078,7 +2030,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -2088,15 +2040,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_082
+ADDR_077
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_082
+ADDR_077
 <Visited Children>
-ADDR_083
+ADDR_078
 0
 <AttributeData>
-ADDR_083
+ADDR_078
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 56
@@ -2104,10 +2056,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -2116,15 +2068,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_083
+ADDR_078
 AbiTagAttr
 <Top Level Attributes>
-ADDR_083
+ADDR_078
 <Visited Children>
-ADDR_084
+ADDR_079
 0
 <BuiltinTypeData>
-ADDR_084
+ADDR_079
 BuiltinType
 void
 NONE
@@ -2135,13 +2087,13 @@ nullptr_type
 Void
 void
 <Id to Class Map>
-ADDR_084
+ADDR_079
 BuiltinType
 <Visited Children>
-ADDR_085
+ADDR_080
 0
 <AttributeData>
-ADDR_085
+ADDR_080
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 31
@@ -2151,10 +2103,10 @@ PreferredNameAttr
 39
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -2163,26 +2115,26 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_085
+ADDR_080
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_085
+ADDR_080
 <Visited Children>
-ADDR_086
+ADDR_081
 0
 <VisibilityAttrData>
-ADDR_086
+ADDR_081
 VisibilityAttr
 <SYSTEM_INCLUDE>/c++/streambuf
-387
+427
 23
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -2192,15 +2144,15 @@ Visibility
 0
 Default
 <Id to Class Map>
-ADDR_086
+ADDR_081
 VisibilityAttr
 <Top Level Attributes>
-ADDR_086
+ADDR_081
 <Visited Children>
-ADDR_087
+ADDR_082
 0
 <TemplateTypeParmTypeData>
-ADDR_087
+ADDR_082
 TemplateTypeParmType
 _CharT
 DEPENDENT
@@ -2211,15 +2163,15 @@ nullptr_type
 0
 0
 0
-ADDR_088
+ADDR_083
 <Id to Class Map>
-ADDR_087
+ADDR_082
 TemplateTypeParmType
 <Visited Children>
-ADDR_088
+ADDR_083
 0
 <TemplateTypeParmDeclData>
-ADDR_088
+ADDR_083
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 21
@@ -2242,18 +2194,18 @@ _CharT
 0
 None
 Default
-ADDR_087
+ADDR_082
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_088
+ADDR_083
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_089
+ADDR_084
 0
 <TemplateTypeParmTypeData>
-ADDR_089
+ADDR_084
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -2264,15 +2216,15 @@ nullptr_type
 0
 1
 0
-ADDR_090
+ADDR_085
 <Id to Class Map>
-ADDR_089
+ADDR_084
 TemplateTypeParmType
 <Visited Children>
-ADDR_091
+ADDR_086
 0
 <TemplateSpecializationTypeData>
-ADDR_091
+ADDR_086
 TemplateSpecializationType
 char_traits<_CharT>
 DEPENDENT
@@ -2280,39 +2232,23 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 char_traits
 ADDR_032
 1
 Type
-ADDR_087
+ADDR_082
 <Id to Class Map>
-ADDR_091
+ADDR_086
 TemplateSpecializationType
 <Visited Children>
-ADDR_092
-0
-<ElaboratedTypeData>
-ADDR_092
-ElaboratedType
-char_traits<_CharT>
-DEPENDENT
-0
-0
-0
-ADDR_091
-None
-
-ADDR_091
-<Id to Class Map>
-ADDR_092
-ElaboratedType
-<Visited Children>
-ADDR_090
+ADDR_085
 0
 <TemplateTypeParmDeclData>
-ADDR_090
+ADDR_085
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 21
@@ -2335,18 +2271,18 @@ _Traits
 0
 None
 Default
-ADDR_089
+ADDR_084
 CLASS
 0
-ADDR_092
+ADDR_086
 <Id to Class Map>
-ADDR_090
+ADDR_085
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_093
+ADDR_087
 0
 <AttributeData>
-ADDR_093
+ADDR_087
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 31
@@ -2356,10 +2292,10 @@ PreferredNameAttr
 39
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -2368,15 +2304,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_093
+ADDR_087
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_093
+ADDR_087
 <Visited Children>
-ADDR_094
+ADDR_088
 0
 <AttributeData>
-ADDR_094
+ADDR_088
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 31
@@ -2386,10 +2322,10 @@ PreferredNameAttr
 102
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -2398,21 +2334,21 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_094
+ADDR_088
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_094
+ADDR_088
 <Visited Children>
-ADDR_095
+ADDR_089
 0
 <CXXRecordDeclData>
-ADDR_095
+ADDR_089
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/streambuf
-137
+138
 1
 <SYSTEM_INCLUDE>/c++/streambuf
-385
+425
 1
 0
 1
@@ -2422,8 +2358,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_093
-ADDR_094
+ADDR_087
+ADDR_088
 std
 basic_streambuf
 0
@@ -2431,35 +2367,38 @@ basic_streambuf
 0
 External
 Default
-ADDR_096
+ADDR_090
 Class
 1
 0
 0
-ADDR_095
+ADDR_089
 <Id to Class Map>
-ADDR_095
+ADDR_089
 CXXRecordDecl
 <Visited Children>
-ADDR_096
+ADDR_090
 0
-<TypeData>
-ADDR_096
+<TagTypeData>
+ADDR_090
 InjectedClassNameType
-basic_streambuf<_CharT, _Traits>
+std::basic_streambuf<_CharT, _Traits>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_089
 <Id to Class Map>
-ADDR_096
+ADDR_090
 InjectedClassNameType
 <Visited Children>
-ADDR_097
+ADDR_091
 0
 <CXXRecordDeclData>
-ADDR_097
+ADDR_091
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 22
@@ -2482,20 +2421,20 @@ basic_streambuf
 0
 External
 Default
-ADDR_096
+ADDR_090
 Class
 0
 0
 0
-ADDR_095
+ADDR_089
 <Id to Class Map>
-ADDR_097
+ADDR_091
 CXXRecordDecl
 <Visited Children>
-ADDR_098
+ADDR_092
 0
 <TemplateDeclData>
-ADDR_098
+ADDR_092
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__fwd/streambuf.h
 21
@@ -2519,23 +2458,23 @@ basic_streambuf
 External
 Default
 2
-ADDR_088
-ADDR_090
-ADDR_097
+ADDR_083
+ADDR_085
+ADDR_091
 <Id to Class Map>
-ADDR_098
+ADDR_092
 ClassTemplateDecl
 <Visited Children>
-ADDR_099
+ADDR_093
 0
 <ClassTemplateSpecializationDeclData>
-ADDR_099
+ADDR_093
 ClassTemplateSpecializationDecl
 <SYSTEM_INCLUDE>/c++/streambuf
-387
+427
 1
 <SYSTEM_INCLUDE>/c++/streambuf
-387
+427
 76
 0
 1
@@ -2545,8 +2484,8 @@ ClassTemplateSpecializationDecl
 0
 0
 2
-ADDR_085
-ADDR_086
+ADDR_080
+ADDR_081
 std
 basic_streambuf
 0
@@ -2554,13 +2493,13 @@ basic_streambuf
 0
 External
 Default
-ADDR_100
+ADDR_094
 Class
 1
 0
 0
-ADDR_099
-ADDR_098
+ADDR_093
+ADDR_092
 ExplicitInstantiationDeclaration
 2
 Type
@@ -2568,13 +2507,13 @@ ADDR_014
 Type
 ADDR_027
 <Id to Class Map>
-ADDR_099
+ADDR_093
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_100
+ADDR_094
 0
 <TagTypeData>
-ADDR_100
+ADDR_094
 RecordType
 std::streambuf
 NONE
@@ -2582,51 +2521,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_099
+None
+
+ADDR_093
 <Id to Class Map>
-ADDR_100
+ADDR_094
 RecordType
 <Visited Children>
-ADDR_101
-0
-<ElaboratedTypeData>
-ADDR_101
-ElaboratedType
-char_type
-NONE
-0
-0
-0
-ADDR_018
-None
-
-ADDR_018
-<Id to Class Map>
-ADDR_101
-ElaboratedType
-<Visited Children>
-ADDR_102
-0
-<ElaboratedTypeData>
-ADDR_102
-ElaboratedType
-traits_type
-NONE
-0
-0
-0
-ADDR_036
-None
-
-ADDR_036
-<Id to Class Map>
-ADDR_102
-ElaboratedType
-<Visited Children>
-ADDR_103
+ADDR_095
 0
 <TemplateTypeParmTypeData>
-ADDR_103
+ADDR_095
 TemplateTypeParmType
 _CharT
 DEPENDENT
@@ -2637,21 +2542,21 @@ nullptr_type
 0
 0
 0
-ADDR_104
+ADDR_096
 <Id to Class Map>
-ADDR_103
+ADDR_095
 TemplateTypeParmType
 <Visited Children>
-ADDR_104
+ADDR_096
 0
 <TemplateTypeParmDeclData>
-ADDR_104
+ADDR_096
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/streambuf
-136
+137
 11
 <SYSTEM_INCLUDE>/c++/streambuf
-136
+137
 17
 0
 1
@@ -2668,18 +2573,18 @@ _CharT
 0
 None
 Default
-ADDR_103
+ADDR_095
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_104
+ADDR_096
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_105
+ADDR_097
 0
 <TemplateTypeParmTypeData>
-ADDR_105
+ADDR_097
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -2690,21 +2595,21 @@ nullptr_type
 0
 1
 0
-ADDR_106
+ADDR_098
 <Id to Class Map>
-ADDR_105
+ADDR_097
 TemplateTypeParmType
 <Visited Children>
-ADDR_106
+ADDR_098
 0
 <TemplateTypeParmDeclData>
-ADDR_106
+ADDR_098
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/streambuf
-136
+137
 25
 <SYSTEM_INCLUDE>/c++/streambuf
-136
+137
 31
 0
 1
@@ -2721,24 +2626,24 @@ _Traits
 0
 None
 Default
-ADDR_105
+ADDR_097
 CLASS
 0
-ADDR_092
+ADDR_086
 <Id to Class Map>
-ADDR_106
+ADDR_098
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_107
+ADDR_099
 0
 <TemplateDeclData>
-ADDR_107
+ADDR_099
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/streambuf
-136
+137
 1
 <SYSTEM_INCLUDE>/c++/streambuf
-385
+425
 1
 0
 1
@@ -2756,59 +2661,43 @@ basic_streambuf
 External
 Default
 2
-ADDR_104
-ADDR_106
-ADDR_095
+ADDR_096
+ADDR_098
+ADDR_089
 <Id to Class Map>
-ADDR_107
+ADDR_099
 ClassTemplateDecl
 <Visited Children>
-ADDR_108
+ADDR_100
 0
 <TemplateSpecializationTypeData>
-ADDR_108
+ADDR_100
 TemplateSpecializationType
 basic_streambuf<char_type, traits_type>
 NONE
 0
 0
 0
-ADDR_100
+ADDR_094
+None
+
 0
 nullptr_type
 basic_streambuf
-ADDR_107
+ADDR_099
 2
 Type
-ADDR_101
+ADDR_018
 Type
-ADDR_102
+ADDR_035
 <Id to Class Map>
-ADDR_108
+ADDR_100
 TemplateSpecializationType
 <Visited Children>
-ADDR_109
-0
-<ElaboratedTypeData>
-ADDR_109
-ElaboratedType
-basic_streambuf<char_type, traits_type>
-NONE
-0
-0
-0
-ADDR_108
-None
-
-ADDR_108
-<Id to Class Map>
-ADDR_109
-ElaboratedType
-<Visited Children>
-ADDR_110
+ADDR_101
 0
 <PointerTypeData>
-ADDR_110
+ADDR_101
 PointerType
 basic_streambuf<char_type, traits_type> *
 NONE
@@ -2816,15 +2705,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_109
+ADDR_100
 <Id to Class Map>
-ADDR_110
+ADDR_101
 PointerType
 <Visited Children>
-ADDR_111
+ADDR_102
 0
 <FunctionProtoTypeData>
-ADDR_111
+ADDR_102
 FunctionProtoType
 void (basic_streambuf<char_type, traits_type> *)
 NONE
@@ -2840,25 +2729,25 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 1
 1
-ADDR_110
+ADDR_101
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_111
+ADDR_102
 FunctionProtoType
 <Top Level Types>
-ADDR_111
+ADDR_102
 <Visited Children>
-ADDR_112
+ADDR_103
 0
 <PointerTypeData>
-ADDR_112
+ADDR_103
 PointerType
 std::ostream *
 NONE
@@ -2866,15 +2755,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_113
+ADDR_104
 <Id to Class Map>
-ADDR_112
+ADDR_103
 PointerType
 <Visited Children>
-ADDR_114
+ADDR_105
 0
 <CXXConstructorDeclData>
-ADDR_114
+ADDR_105
 CXXConstructorDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 56
@@ -2890,8 +2779,8 @@ CXXConstructorDecl
 0
 0
 2
-ADDR_082
-ADDR_083
+ADDR_077
+ADDR_078
 std::ostream
 basic_ostream
 3
@@ -2899,7 +2788,7 @@ basic_ostream
 1
 External
 Hidden
-ADDR_111
+ADDR_102
 0
 0
 2
@@ -2910,10 +2799,10 @@ None
 0
 0
 nullptr_decl
-ADDR_114
+ADDR_105
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -2922,8 +2811,8 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 0
@@ -2933,13 +2822,13 @@ ResolvedTrue
 nullptr_expr
 1
 <Id to Class Map>
-ADDR_114
+ADDR_105
 CXXConstructorDecl
 <Visited Children>
-ADDR_116
+ADDR_107
 0
 <AttributeData>
-ADDR_116
+ADDR_107
 OverrideAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 59
@@ -2953,15 +2842,15 @@ Override
 0
 0
 <Id to Class Map>
-ADDR_116
+ADDR_107
 OverrideAttr
 <Top Level Attributes>
-ADDR_116
+ADDR_107
 <Visited Children>
-ADDR_117
+ADDR_108
 0
 <FunctionProtoTypeData>
-ADDR_117
+ADDR_108
 FunctionProtoType
 void () noexcept
 NONE
@@ -2977,7 +2866,7 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 0
 0
 0
@@ -2986,15 +2875,15 @@ None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_117
+ADDR_108
 FunctionProtoType
 <Top Level Types>
-ADDR_117
+ADDR_108
 <Visited Children>
-ADDR_118
+ADDR_109
 0
 <AttributeData>
-ADDR_118
+ADDR_109
 OverrideAttr
 <SYSTEM_INCLUDE>/c++/ios
 597
@@ -3008,17 +2897,17 @@ Override
 0
 0
 <Id to Class Map>
-ADDR_118
+ADDR_109
 OverrideAttr
 <Top Level Attributes>
-ADDR_118
+ADDR_109
 <Top Level Types>
-ADDR_117
+ADDR_108
 <Visited Children>
-ADDR_119
+ADDR_110
 0
 <VisibilityAttrData>
-ADDR_119
+ADDR_110
 VisibilityAttr
 <SYSTEM_INCLUDE>/c++/ios
 748
@@ -3026,10 +2915,10 @@ VisibilityAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -3039,15 +2928,15 @@ Visibility
 0
 Default
 <Id to Class Map>
-ADDR_119
+ADDR_110
 VisibilityAttr
 <Top Level Attributes>
-ADDR_119
+ADDR_110
 <Visited Children>
-ADDR_120
+ADDR_111
 0
 <AttributeData>
-ADDR_120
+ADDR_111
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 32
@@ -3057,10 +2946,10 @@ PreferredNameAttr
 33
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -3069,15 +2958,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_120
+ADDR_111
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_120
+ADDR_111
 <Visited Children>
-ADDR_121
+ADDR_112
 0
 <TagTypeData>
-ADDR_121
+ADDR_112
 RecordType
 std::ios
 NONE
@@ -3085,15 +2974,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_122
+None
+
+ADDR_113
 <Id to Class Map>
-ADDR_121
+ADDR_112
 RecordType
 <Visited Children>
-ADDR_123
+ADDR_114
 0
 <VisibilityAttrData>
-ADDR_123
+ADDR_114
 VisibilityAttr
 <SYSTEM_INCLUDE>/c++/ios
 253
@@ -3101,10 +2992,10 @@ VisibilityAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -3114,15 +3005,33 @@ Visibility
 0
 Default
 <Id to Class Map>
-ADDR_123
+ADDR_114
 VisibilityAttr
 <Top Level Attributes>
-ADDR_123
+ADDR_114
 <Visited Children>
-ADDR_124
+ADDR_115
+0
+<TagTypeData>
+ADDR_115
+RecordType
+std::ios_base
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_116
+<Id to Class Map>
+ADDR_115
+RecordType
+<Visited Children>
+ADDR_116
 0
 <CXXRecordDeclData>
-ADDR_124
+ADDR_116
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/ios
 253
@@ -3138,7 +3047,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_123
+ADDR_114
 std
 ios_base
 0
@@ -3146,54 +3055,38 @@ ios_base
 0
 External
 Default
-ADDR_125
+ADDR_115
 Class
 1
 0
 0
-ADDR_124
+ADDR_116
 <Id to Class Map>
-ADDR_124
+ADDR_116
 CXXRecordDecl
 <Visited Children>
-ADDR_125
+ADDR_117
 0
 <TagTypeData>
-ADDR_125
+ADDR_117
 RecordType
-std::ios_base
-NONE
-0
-0
-0
-nullptr_type
-ADDR_124
-<Id to Class Map>
-ADDR_125
-RecordType
-<Visited Children>
-ADDR_126
-0
-<ElaboratedTypeData>
-ADDR_126
-ElaboratedType
 ios_base
 NONE
 0
 0
 0
-ADDR_125
+nullptr_type
 None
 
-ADDR_125
+ADDR_116
 <Id to Class Map>
-ADDR_126
-ElaboratedType
+ADDR_117
+RecordType
 <Visited Children>
-ADDR_127
+ADDR_118
 0
 <TemplateTypeParmTypeData>
-ADDR_127
+ADDR_118
 TemplateTypeParmType
 _CharT
 DEPENDENT
@@ -3204,15 +3097,15 @@ nullptr_type
 0
 0
 0
-ADDR_128
+ADDR_119
 <Id to Class Map>
-ADDR_127
+ADDR_118
 TemplateTypeParmType
 <Visited Children>
-ADDR_128
+ADDR_119
 0
 <TemplateTypeParmDeclData>
-ADDR_128
+ADDR_119
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 23
@@ -3235,18 +3128,18 @@ _CharT
 0
 None
 Default
-ADDR_127
+ADDR_118
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_128
+ADDR_119
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_129
+ADDR_120
 0
 <TemplateTypeParmTypeData>
-ADDR_129
+ADDR_120
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -3257,15 +3150,15 @@ nullptr_type
 0
 1
 0
-ADDR_130
+ADDR_121
 <Id to Class Map>
-ADDR_129
+ADDR_120
 TemplateTypeParmType
 <Visited Children>
-ADDR_131
+ADDR_122
 0
 <TemplateSpecializationTypeData>
-ADDR_131
+ADDR_122
 TemplateSpecializationType
 char_traits<_CharT>
 DEPENDENT
@@ -3273,39 +3166,23 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 char_traits
 ADDR_032
 1
 Type
-ADDR_127
+ADDR_118
 <Id to Class Map>
-ADDR_131
+ADDR_122
 TemplateSpecializationType
 <Visited Children>
-ADDR_132
-0
-<ElaboratedTypeData>
-ADDR_132
-ElaboratedType
-char_traits<_CharT>
-DEPENDENT
-0
-0
-0
-ADDR_131
-None
-
-ADDR_131
-<Id to Class Map>
-ADDR_132
-ElaboratedType
-<Visited Children>
-ADDR_130
+ADDR_121
 0
 <TemplateTypeParmDeclData>
-ADDR_130
+ADDR_121
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 23
@@ -3328,18 +3205,18 @@ _Traits
 0
 None
 Default
-ADDR_129
+ADDR_120
 CLASS
 0
-ADDR_132
+ADDR_122
 <Id to Class Map>
-ADDR_130
+ADDR_121
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_133
+ADDR_123
 0
 <AttributeData>
-ADDR_133
+ADDR_123
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 32
@@ -3349,10 +3226,10 @@ PreferredNameAttr
 33
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -3361,15 +3238,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_133
+ADDR_123
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_133
+ADDR_123
 <Visited Children>
-ADDR_134
+ADDR_124
 0
 <AttributeData>
-ADDR_134
+ADDR_124
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 32
@@ -3379,10 +3256,10 @@ PreferredNameAttr
 90
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -3391,15 +3268,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_134
+ADDR_124
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_134
+ADDR_124
 <Visited Children>
-ADDR_135
+ADDR_125
 0
 <CXXRecordDeclData>
-ADDR_135
+ADDR_125
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/ios
 562
@@ -3415,8 +3292,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_133
-ADDR_134
+ADDR_123
+ADDR_124
 std
 basic_ios
 0
@@ -3424,7 +3301,7 @@ basic_ios
 0
 External
 Default
-ADDR_136
+ADDR_126
 Class
 1
 0
@@ -3433,31 +3310,34 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_126
-ADDR_135
+ADDR_117
+ADDR_125
 <Id to Class Map>
-ADDR_135
+ADDR_125
 CXXRecordDecl
 <Visited Children>
-ADDR_136
+ADDR_126
 0
-<TypeData>
-ADDR_136
+<TagTypeData>
+ADDR_126
 InjectedClassNameType
-basic_ios<_CharT, _Traits>
+std::basic_ios<_CharT, _Traits>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_125
 <Id to Class Map>
-ADDR_136
+ADDR_126
 InjectedClassNameType
 <Visited Children>
-ADDR_137
+ADDR_127
 0
 <CXXRecordDeclData>
-ADDR_137
+ADDR_127
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 24
@@ -3480,7 +3360,7 @@ basic_ios
 0
 External
 Default
-ADDR_136
+ADDR_126
 Class
 0
 0
@@ -3489,16 +3369,16 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_126
-ADDR_135
+ADDR_117
+ADDR_125
 <Id to Class Map>
-ADDR_137
+ADDR_127
 CXXRecordDecl
 <Visited Children>
-ADDR_138
+ADDR_128
 0
 <TemplateDeclData>
-ADDR_138
+ADDR_128
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ios.h
 23
@@ -3522,17 +3402,17 @@ basic_ios
 External
 Default
 2
-ADDR_128
-ADDR_130
-ADDR_137
+ADDR_119
+ADDR_121
+ADDR_127
 <Id to Class Map>
-ADDR_138
+ADDR_128
 ClassTemplateDecl
 <Visited Children>
-ADDR_122
+ADDR_113
 0
 <ClassTemplateSpecializationDeclData>
-ADDR_122
+ADDR_113
 ClassTemplateSpecializationDecl
 <SYSTEM_INCLUDE>/c++/ios
 748
@@ -3548,8 +3428,8 @@ ClassTemplateSpecializationDecl
 0
 0
 2
-ADDR_119
-ADDR_120
+ADDR_110
+ADDR_111
 std
 basic_ios
 0
@@ -3557,7 +3437,7 @@ basic_ios
 0
 External
 Default
-ADDR_121
+ADDR_112
 Class
 1
 0
@@ -3566,9 +3446,9 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_126
-ADDR_122
-ADDR_138
+ADDR_117
+ADDR_113
+ADDR_128
 ExplicitInstantiationDeclaration
 2
 Type
@@ -3576,15 +3456,15 @@ ADDR_014
 Type
 ADDR_027
 <Id to Class Map>
-ADDR_122
+ADDR_113
 ClassTemplateSpecializationDecl
 <Top Level Types>
-ADDR_117
+ADDR_108
 <Visited Children>
-ADDR_139
+ADDR_129
 0
 <PointerTypeData>
-ADDR_139
+ADDR_129
 PointerType
 std::ios_base *
 NONE
@@ -3592,15 +3472,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_125
+ADDR_115
 <Id to Class Map>
-ADDR_139
+ADDR_129
 PointerType
 <Visited Children>
-ADDR_140
+ADDR_130
 0
 <CXXMethodDeclData>
-ADDR_140
+ADDR_130
 CXXDestructorDecl
 <SYSTEM_INCLUDE>/c++/ios
 329
@@ -3623,7 +3503,7 @@ std::ios_base
 1
 External
 Default
-ADDR_117
+ADDR_108
 0
 0
 0
@@ -3634,10 +3514,10 @@ None
 0
 0
 nullptr_decl
-ADDR_140
+ADDR_130
 nullptr_decl
 0
-ADDR_124
+ADDR_116
 0
 0
 1
@@ -3646,18 +3526,18 @@ ADDR_124
 1
 0
 0
-ADDR_139
-ADDR_125
+ADDR_129
+ADDR_115
 0
 0
 <Id to Class Map>
-ADDR_140
+ADDR_130
 CXXDestructorDecl
 <Visited Children>
-ADDR_141
+ADDR_131
 0
 <PointerTypeData>
-ADDR_141
+ADDR_131
 PointerType
 std::ios *
 NONE
@@ -3665,15 +3545,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_121
+ADDR_112
 <Id to Class Map>
-ADDR_141
+ADDR_131
 PointerType
 <Visited Children>
-ADDR_142
+ADDR_132
 0
 <CXXMethodDeclData>
-ADDR_142
+ADDR_132
 CXXDestructorDecl
 <SYSTEM_INCLUDE>/c++/ios
 597
@@ -3689,7 +3569,7 @@ CXXDestructorDecl
 0
 0
 1
-ADDR_118
+ADDR_109
 std::basic_ios<char>
 ~basic_ios
 4
@@ -3697,7 +3577,7 @@ std::basic_ios<char>
 1
 External
 Default
-ADDR_117
+ADDR_108
 0
 0
 2
@@ -3708,31 +3588,31 @@ None
 0
 0
 nullptr_decl
-ADDR_142
+ADDR_132
 nullptr_decl
 0
-ADDR_122
+ADDR_113
 1
-ADDR_140
-0
-1
-0
+ADDR_130
 0
 1
 0
 0
-ADDR_141
-ADDR_121
+1
+0
+0
+ADDR_131
+ADDR_112
 0
 0
 <Id to Class Map>
-ADDR_142
+ADDR_132
 CXXDestructorDecl
 <Visited Children>
-ADDR_143
+ADDR_133
 0
 <CXXMethodDeclData>
-ADDR_143
+ADDR_133
 CXXDestructorDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 59
@@ -3748,7 +3628,7 @@ CXXDestructorDecl
 0
 0
 1
-ADDR_116
+ADDR_107
 std::ostream
 ~basic_ostream
 4
@@ -3756,7 +3636,7 @@ std::ostream
 1
 External
 Default
-ADDR_117
+ADDR_108
 0
 0
 2
@@ -3767,49 +3647,49 @@ None
 0
 0
 nullptr_decl
-ADDR_143
+ADDR_133
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 1
-ADDR_142
-0
-1
-0
+ADDR_132
 0
 1
 0
 0
-ADDR_112
-ADDR_113
+1
+0
+0
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_143
+ADDR_133
 CXXDestructorDecl
 <Visited Children>
-ADDR_144
+ADDR_134
 0
-<ElaboratedTypeData>
-ADDR_144
-ElaboratedType
-ostream
+<TagTypeData>
+ADDR_134
+RecordType
+std::ostream
 NONE
 0
 0
 0
-ADDR_113
+nullptr_type
 None
 
-ADDR_113
+ADDR_106
 <Id to Class Map>
-ADDR_144
-ElaboratedType
+ADDR_134
+RecordType
 <Visited Children>
-ADDR_145
+ADDR_135
 0
 <QualTypeData>
-ADDR_145
+ADDR_135
 QualType
 const std::ostream
 NONE
@@ -3821,53 +3701,33 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_113
+ADDR_134
 <Id to Class Map>
-ADDR_145
+ADDR_135
 QualType
 <Visited Children>
-ADDR_146
-0
-<QualTypeData>
-ADDR_146
-QualType
-const ostream
-NONE
-0
-0
-0
-ADDR_113
-1
-CONST
-NONE
-0
-ADDR_144
-<Id to Class Map>
-ADDR_146
-QualType
-<Visited Children>
-ADDR_147
+ADDR_136
 0
 <ReferenceTypeData>
-ADDR_147
+ADDR_136
 LValueReferenceType
-const ostream &
+const std::ostream &
 NONE
 0
 0
 0
 nullptr_type
-ADDR_146
+ADDR_135
 <Id to Class Map>
-ADDR_147
+ADDR_136
 LValueReferenceType
 <Visited Children>
-ADDR_148
+ADDR_137
 0
 <FunctionProtoTypeData>
-ADDR_148
+ADDR_137
 FunctionProtoType
-void (const ostream &)
+void (const std::ostream &)
 NONE
 0
 0
@@ -3881,25 +3741,25 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 1
 1
-ADDR_147
+ADDR_136
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_148
+ADDR_137
 FunctionProtoType
 <Top Level Types>
-ADDR_148
+ADDR_137
 <Visited Children>
-ADDR_149
+ADDR_138
 0
 <CXXConstructorDeclData>
-ADDR_149
+ADDR_138
 CXXConstructorDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 61
@@ -3922,7 +3782,7 @@ basic_ostream
 1
 External
 Default
-ADDR_148
+ADDR_137
 0
 0
 2
@@ -3933,10 +3793,10 @@ None
 1
 0
 nullptr_decl
-ADDR_149
+ADDR_138
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -3945,8 +3805,8 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 0
@@ -3956,31 +3816,31 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_149
+ADDR_138
 CXXConstructorDecl
 <Visited Children>
-ADDR_150
+ADDR_139
 0
 <ReferenceTypeData>
-ADDR_150
+ADDR_139
 LValueReferenceType
-ostream &
+std::ostream &
 NONE
 0
 0
 0
 nullptr_type
-ADDR_144
+ADDR_134
 <Id to Class Map>
-ADDR_150
+ADDR_139
 LValueReferenceType
 <Visited Children>
-ADDR_151
+ADDR_140
 0
 <FunctionProtoTypeData>
-ADDR_151
+ADDR_140
 FunctionProtoType
-ostream &(const ostream &)
+std::ostream &(const std::ostream &)
 NONE
 0
 0
@@ -3994,25 +3854,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_147
+ADDR_136
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_151
+ADDR_140
 FunctionProtoType
 <Top Level Types>
-ADDR_151
+ADDR_140
 <Visited Children>
-ADDR_152
+ADDR_141
 0
 <CXXMethodDeclData>
-ADDR_152
+ADDR_141
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 62
@@ -4035,7 +3895,7 @@ operator=
 1
 External
 Default
-ADDR_151
+ADDR_140
 0
 0
 2
@@ -4046,10 +3906,10 @@ None
 1
 0
 nullptr_decl
-ADDR_152
+ADDR_141
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -4058,18 +3918,18 @@ ADDR_115
 0
 1
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_152
+ADDR_141
 CXXMethodDecl
 <Visited Children>
-ADDR_153
+ADDR_142
 0
 <AccessSpecDeclData>
-ADDR_153
+ADDR_142
 AccessSpecDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 64
@@ -4087,13 +3947,13 @@ AccessSpecDecl
 0
 PROTECTED
 <Id to Class Map>
-ADDR_153
+ADDR_142
 AccessSpecDecl
 <Visited Children>
-ADDR_154
+ADDR_143
 0
 <AttributeData>
-ADDR_154
+ADDR_143
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 65
@@ -4101,7 +3961,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -4111,33 +3971,33 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_154
+ADDR_143
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_154
+ADDR_143
 <Visited Children>
-ADDR_155
+ADDR_144
 0
 <ReferenceTypeData>
-ADDR_155
+ADDR_144
 RValueReferenceType
-ostream &&
+std::ostream &&
 NONE
 0
 0
 0
 nullptr_type
-ADDR_144
+ADDR_134
 <Id to Class Map>
-ADDR_155
+ADDR_144
 RValueReferenceType
 <Visited Children>
-ADDR_156
+ADDR_145
 0
 <FunctionProtoTypeData>
-ADDR_156
+ADDR_145
 FunctionProtoType
-void (ostream &&)
+void (std::ostream &&)
 NONE
 0
 0
@@ -4151,25 +4011,25 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 1
 1
-ADDR_155
+ADDR_144
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_156
+ADDR_145
 FunctionProtoType
 <Top Level Types>
-ADDR_156
+ADDR_145
 <Visited Children>
-ADDR_157
+ADDR_146
 0
 <CXXConstructorDeclData>
-ADDR_157
+ADDR_146
 CXXConstructorDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 65
@@ -4185,7 +4045,7 @@ CXXConstructorDecl
 0
 0
 1
-ADDR_154
+ADDR_143
 std::ostream
 basic_ostream
 3
@@ -4193,7 +4053,7 @@ basic_ostream
 1
 External
 Hidden
-ADDR_156
+ADDR_145
 0
 0
 2
@@ -4204,10 +4064,10 @@ None
 0
 0
 nullptr_decl
-ADDR_157
+ADDR_146
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -4216,8 +4076,8 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 0
@@ -4227,13 +4087,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_157
+ADDR_146
 CXXConstructorDecl
 <Visited Children>
-ADDR_158
+ADDR_147
 0
 <AttributeData>
-ADDR_158
+ADDR_147
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 68
@@ -4241,7 +4101,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -4251,17 +4111,17 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_158
+ADDR_147
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_158
+ADDR_147
 <Visited Children>
-ADDR_159
+ADDR_148
 0
 <FunctionProtoTypeData>
-ADDR_159
+ADDR_148
 FunctionProtoType
-ostream &(ostream &&)
+std::ostream &(std::ostream &&)
 NONE
 0
 0
@@ -4275,25 +4135,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_155
+ADDR_144
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_159
+ADDR_148
 FunctionProtoType
 <Top Level Types>
-ADDR_159
+ADDR_148
 <Visited Children>
-ADDR_160
+ADDR_149
 0
 <CXXMethodDeclData>
-ADDR_160
+ADDR_149
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 68
@@ -4309,7 +4169,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_158
+ADDR_147
 std::ostream
 operator=
 6
@@ -4317,7 +4177,7 @@ operator=
 1
 External
 Hidden
-ADDR_159
+ADDR_148
 0
 0
 2
@@ -4328,10 +4188,10 @@ None
 0
 0
 nullptr_decl
-ADDR_160
+ADDR_149
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -4340,18 +4200,18 @@ ADDR_115
 0
 0
 1
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_160
+ADDR_149
 CXXMethodDecl
 <Visited Children>
-ADDR_161
+ADDR_150
 0
 <AttributeData>
-ADDR_161
+ADDR_150
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 70
@@ -4359,7 +4219,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -4369,15 +4229,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_161
+ADDR_150
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_161
+ADDR_150
 <Visited Children>
-ADDR_162
+ADDR_151
 0
 <AttributeData>
-ADDR_162
+ADDR_151
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 70
@@ -4385,10 +4245,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -4397,17 +4257,17 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_162
+ADDR_151
 AbiTagAttr
 <Top Level Attributes>
-ADDR_162
+ADDR_151
 <Visited Children>
-ADDR_163
+ADDR_152
 0
 <FunctionProtoTypeData>
-ADDR_163
+ADDR_152
 FunctionProtoType
-void (ostream &)
+void (std::ostream &)
 NONE
 0
 0
@@ -4421,25 +4281,25 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 1
 1
-ADDR_150
+ADDR_139
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_163
+ADDR_152
 FunctionProtoType
 <Top Level Types>
-ADDR_163
+ADDR_152
 <Visited Children>
-ADDR_164
+ADDR_153
 0
 <CXXMethodDeclData>
-ADDR_164
+ADDR_153
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 70
@@ -4455,8 +4315,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_161
-ADDR_162
+ADDR_150
+ADDR_151
 std::ostream
 swap
 0
@@ -4464,7 +4324,7 @@ swap
 1
 External
 Hidden
-ADDR_163
+ADDR_152
 0
 0
 2
@@ -4475,10 +4335,10 @@ None
 0
 0
 nullptr_decl
-ADDR_164
+ADDR_153
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -4487,18 +4347,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 <Id to Class Map>
-ADDR_164
+ADDR_153
 CXXMethodDecl
 <Visited Children>
-ADDR_165
+ADDR_154
 0
 <AccessSpecDeclData>
-ADDR_165
+ADDR_154
 AccessSpecDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 74
@@ -4516,13 +4376,13 @@ AccessSpecDecl
 0
 PUBLIC
 <Id to Class Map>
-ADDR_165
+ADDR_154
 AccessSpecDecl
 <Visited Children>
-ADDR_166
+ADDR_155
 0
 <TagTypeData>
-ADDR_166
+ADDR_155
 RecordType
 std::ostream::sentry
 NONE
@@ -4530,15 +4390,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_167
+None
+
+ADDR_156
 <Id to Class Map>
-ADDR_166
+ADDR_155
 RecordType
 <Visited Children>
-ADDR_167
+ADDR_156
 0
 <CXXRecordDeclData>
-ADDR_167
+ADDR_156
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 76
@@ -4561,20 +4423,20 @@ sentry
 0
 External
 Default
-ADDR_166
+ADDR_155
 Class
 1
 0
 0
-ADDR_167
+ADDR_156
 <Id to Class Map>
-ADDR_167
+ADDR_156
 CXXRecordDecl
 <Visited Children>
-ADDR_168
+ADDR_157
 0
 <AttributeData>
-ADDR_168
+ADDR_157
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 79
@@ -4582,7 +4444,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -4592,15 +4454,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_168
+ADDR_157
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_168
+ADDR_157
 <Visited Children>
-ADDR_169
+ADDR_158
 0
 <AttributeData>
-ADDR_169
+ADDR_158
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 79
@@ -4608,10 +4470,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -4620,17 +4482,17 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_169
+ADDR_158
 AbiTagAttr
 <Top Level Attributes>
-ADDR_169
+ADDR_158
 <Visited Children>
-ADDR_170
+ADDR_159
 0
 <FunctionProtoTypeData>
-ADDR_170
+ADDR_159
 FunctionProtoType
-ostream &(ostream &)
+std::ostream &(std::ostream &)
 NONE
 0
 0
@@ -4644,56 +4506,56 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_150
+ADDR_139
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_170
+ADDR_159
 FunctionProtoType
 <Visited Children>
-ADDR_171
+ADDR_160
 0
 <TypeData>
-ADDR_171
+ADDR_160
 ParenType
-ostream &(ostream &)
+std::ostream &(std::ostream &)
 NONE
 0
 0
 0
-ADDR_170
+ADDR_159
 <Id to Class Map>
-ADDR_171
+ADDR_160
 ParenType
 <Visited Children>
-ADDR_172
+ADDR_161
 0
 <PointerTypeData>
-ADDR_172
+ADDR_161
 PointerType
-ostream &(*)(ostream &)
+std::ostream &(*)(std::ostream &)
 NONE
 0
 0
 0
 nullptr_type
-ADDR_171
+ADDR_160
 <Id to Class Map>
-ADDR_172
+ADDR_161
 PointerType
 <Visited Children>
-ADDR_173
+ADDR_162
 0
 <FunctionProtoTypeData>
-ADDR_173
+ADDR_162
 FunctionProtoType
-ostream &(ostream &(*)(ostream &))
+std::ostream &(std::ostream &(*)(std::ostream &))
 NONE
 0
 0
@@ -4707,25 +4569,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_172
+ADDR_161
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_173
+ADDR_162
 FunctionProtoType
 <Top Level Types>
-ADDR_173
+ADDR_162
 <Visited Children>
-ADDR_174
+ADDR_163
 0
 <CXXMethodDeclData>
-ADDR_174
+ADDR_163
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 79
@@ -4741,8 +4603,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_168
-ADDR_169
+ADDR_157
+ADDR_158
 std::ostream
 operator<<
 6
@@ -4750,7 +4612,7 @@ operator<<
 1
 External
 Hidden
-ADDR_173
+ADDR_162
 0
 0
 2
@@ -4761,10 +4623,10 @@ None
 0
 0
 nullptr_decl
-ADDR_174
+ADDR_163
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -4773,18 +4635,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 <Id to Class Map>
-ADDR_174
+ADDR_163
 CXXMethodDecl
 <Visited Children>
-ADDR_175
+ADDR_164
 0
 <AttributeData>
-ADDR_175
+ADDR_164
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 83
@@ -4792,7 +4654,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -4802,15 +4664,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_175
+ADDR_164
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_175
+ADDR_164
 <Visited Children>
-ADDR_176
+ADDR_165
 0
 <AttributeData>
-ADDR_176
+ADDR_165
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 83
@@ -4818,10 +4680,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -4830,15 +4692,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_176
+ADDR_165
 AbiTagAttr
 <Top Level Attributes>
-ADDR_176
+ADDR_165
 <Visited Children>
-ADDR_177
+ADDR_166
 0
 <TemplateTypeParmTypeData>
-ADDR_177
+ADDR_166
 TemplateTypeParmType
 _CharT
 DEPENDENT
@@ -4849,15 +4711,15 @@ nullptr_type
 0
 0
 0
-ADDR_178
+ADDR_167
 <Id to Class Map>
-ADDR_177
+ADDR_166
 TemplateTypeParmType
 <Visited Children>
-ADDR_178
+ADDR_167
 0
 <TemplateTypeParmDeclData>
-ADDR_178
+ADDR_167
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/ios
 561
@@ -4880,18 +4742,18 @@ _CharT
 0
 None
 Default
-ADDR_177
+ADDR_166
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_178
+ADDR_167
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_179
+ADDR_168
 0
 <TemplateTypeParmTypeData>
-ADDR_179
+ADDR_168
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -4902,15 +4764,15 @@ nullptr_type
 0
 1
 0
-ADDR_180
+ADDR_169
 <Id to Class Map>
-ADDR_179
+ADDR_168
 TemplateTypeParmType
 <Visited Children>
-ADDR_180
+ADDR_169
 0
 <TemplateTypeParmDeclData>
-ADDR_180
+ADDR_169
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/ios
 561
@@ -4933,18 +4795,18 @@ _Traits
 0
 None
 Default
-ADDR_179
+ADDR_168
 CLASS
 0
-ADDR_132
+ADDR_122
 <Id to Class Map>
-ADDR_180
+ADDR_169
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_181
+ADDR_170
 0
 <TemplateDeclData>
-ADDR_181
+ADDR_170
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/ios
 561
@@ -4968,59 +4830,43 @@ basic_ios
 External
 Default
 2
-ADDR_178
-ADDR_180
-ADDR_135
+ADDR_167
+ADDR_169
+ADDR_125
 <Id to Class Map>
-ADDR_181
+ADDR_170
 ClassTemplateDecl
 <Visited Children>
-ADDR_182
+ADDR_171
 0
 <TemplateSpecializationTypeData>
-ADDR_182
+ADDR_171
 TemplateSpecializationType
 basic_ios<char_type, traits_type>
 NONE
 0
 0
 0
-ADDR_121
+ADDR_112
+None
+
 0
 nullptr_type
 basic_ios
-ADDR_181
+ADDR_170
 2
 Type
-ADDR_101
+ADDR_018
 Type
-ADDR_102
+ADDR_035
 <Id to Class Map>
-ADDR_182
+ADDR_171
 TemplateSpecializationType
 <Visited Children>
-ADDR_183
-0
-<ElaboratedTypeData>
-ADDR_183
-ElaboratedType
-basic_ios<char_type, traits_type>
-NONE
-0
-0
-0
-ADDR_182
-None
-
-ADDR_182
-<Id to Class Map>
-ADDR_183
-ElaboratedType
-<Visited Children>
-ADDR_184
+ADDR_172
 0
 <ReferenceTypeData>
-ADDR_184
+ADDR_172
 LValueReferenceType
 basic_ios<char_type, traits_type> &
 NONE
@@ -5028,57 +4874,41 @@ NONE
 0
 0
 nullptr_type
-ADDR_183
+ADDR_171
 <Id to Class Map>
-ADDR_184
+ADDR_172
 LValueReferenceType
 <Visited Children>
-ADDR_185
+ADDR_173
 0
 <TemplateSpecializationTypeData>
-ADDR_185
+ADDR_173
 TemplateSpecializationType
 basic_ios<char_type, traits_type>
 NONE
 0
 0
 0
-ADDR_121
+ADDR_112
+None
+
 0
 nullptr_type
 basic_ios
-ADDR_181
+ADDR_170
 2
 Type
-ADDR_101
+ADDR_018
 Type
-ADDR_102
+ADDR_035
 <Id to Class Map>
-ADDR_185
+ADDR_173
 TemplateSpecializationType
 <Visited Children>
-ADDR_186
-0
-<ElaboratedTypeData>
-ADDR_186
-ElaboratedType
-basic_ios<char_type, traits_type>
-NONE
-0
-0
-0
-ADDR_185
-None
-
-ADDR_185
-<Id to Class Map>
-ADDR_186
-ElaboratedType
-<Visited Children>
-ADDR_187
+ADDR_174
 0
 <ReferenceTypeData>
-ADDR_187
+ADDR_174
 LValueReferenceType
 basic_ios<char_type, traits_type> &
 NONE
@@ -5086,15 +4916,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_186
+ADDR_173
 <Id to Class Map>
-ADDR_187
+ADDR_174
 LValueReferenceType
 <Visited Children>
-ADDR_188
+ADDR_175
 0
 <FunctionProtoTypeData>
-ADDR_188
+ADDR_175
 FunctionProtoType
 basic_ios<char_type, traits_type> &(basic_ios<char_type, traits_type> &)
 NONE
@@ -5110,38 +4940,38 @@ nullptr_type
 0
 0
 C
-ADDR_184
+ADDR_172
 1
 1
-ADDR_187
+ADDR_174
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_188
+ADDR_175
 FunctionProtoType
 <Visited Children>
-ADDR_189
+ADDR_176
 0
 <TypeData>
-ADDR_189
+ADDR_176
 ParenType
 basic_ios<char_type, traits_type> &(basic_ios<char_type, traits_type> &)
 NONE
 0
 0
 0
-ADDR_188
+ADDR_175
 <Id to Class Map>
-ADDR_189
+ADDR_176
 ParenType
 <Visited Children>
-ADDR_190
+ADDR_177
 0
 <PointerTypeData>
-ADDR_190
+ADDR_177
 PointerType
 basic_ios<char_type, traits_type> &(*)(basic_ios<char_type, traits_type> &)
 NONE
@@ -5149,17 +4979,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_189
+ADDR_176
 <Id to Class Map>
-ADDR_190
+ADDR_177
 PointerType
 <Visited Children>
-ADDR_191
+ADDR_178
 0
 <FunctionProtoTypeData>
-ADDR_191
+ADDR_178
 FunctionProtoType
-ostream &(basic_ios<char_type, traits_type> &(*)(basic_ios<char_type, traits_type> &))
+std::ostream &(basic_ios<char_type, traits_type> &(*)(basic_ios<char_type, traits_type> &))
 NONE
 0
 0
@@ -5173,25 +5003,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_190
+ADDR_177
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_191
+ADDR_178
 FunctionProtoType
 <Top Level Types>
-ADDR_191
+ADDR_178
 <Visited Children>
-ADDR_192
+ADDR_179
 0
 <CXXMethodDeclData>
-ADDR_192
+ADDR_179
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 83
@@ -5207,8 +5037,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_175
-ADDR_176
+ADDR_164
+ADDR_165
 std::ostream
 operator<<
 6
@@ -5216,7 +5046,7 @@ operator<<
 1
 External
 Hidden
-ADDR_191
+ADDR_178
 0
 0
 2
@@ -5227,10 +5057,10 @@ None
 0
 0
 nullptr_decl
-ADDR_192
+ADDR_179
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -5239,18 +5069,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 <Id to Class Map>
-ADDR_192
+ADDR_179
 CXXMethodDecl
 <Visited Children>
-ADDR_193
+ADDR_180
 0
 <AttributeData>
-ADDR_193
+ADDR_180
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 89
@@ -5258,7 +5088,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -5268,15 +5098,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_193
+ADDR_180
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_193
+ADDR_180
 <Visited Children>
-ADDR_194
+ADDR_181
 0
 <AttributeData>
-ADDR_194
+ADDR_181
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 89
@@ -5284,10 +5114,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -5296,15 +5126,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_194
+ADDR_181
 AbiTagAttr
 <Top Level Attributes>
-ADDR_194
+ADDR_181
 <Visited Children>
-ADDR_195
+ADDR_182
 0
 <ReferenceTypeData>
-ADDR_195
+ADDR_182
 LValueReferenceType
 ios_base &
 NONE
@@ -5312,15 +5142,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_126
+ADDR_117
 <Id to Class Map>
-ADDR_195
+ADDR_182
 LValueReferenceType
 <Visited Children>
-ADDR_196
+ADDR_183
 0
 <FunctionProtoTypeData>
-ADDR_196
+ADDR_183
 FunctionProtoType
 ios_base &(ios_base &)
 NONE
@@ -5336,38 +5166,38 @@ nullptr_type
 0
 0
 C
-ADDR_195
+ADDR_182
 1
 1
-ADDR_195
+ADDR_182
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_196
+ADDR_183
 FunctionProtoType
 <Visited Children>
-ADDR_197
+ADDR_184
 0
 <TypeData>
-ADDR_197
+ADDR_184
 ParenType
 ios_base &(ios_base &)
 NONE
 0
 0
 0
-ADDR_196
+ADDR_183
 <Id to Class Map>
-ADDR_197
+ADDR_184
 ParenType
 <Visited Children>
-ADDR_198
+ADDR_185
 0
 <PointerTypeData>
-ADDR_198
+ADDR_185
 PointerType
 ios_base &(*)(ios_base &)
 NONE
@@ -5375,17 +5205,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_197
+ADDR_184
 <Id to Class Map>
-ADDR_198
+ADDR_185
 PointerType
 <Visited Children>
-ADDR_199
+ADDR_186
 0
 <FunctionProtoTypeData>
-ADDR_199
+ADDR_186
 FunctionProtoType
-ostream &(ios_base &(*)(ios_base &))
+std::ostream &(ios_base &(*)(ios_base &))
 NONE
 0
 0
@@ -5399,25 +5229,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_198
+ADDR_185
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_199
+ADDR_186
 FunctionProtoType
 <Top Level Types>
-ADDR_199
+ADDR_186
 <Visited Children>
-ADDR_200
+ADDR_187
 0
 <CXXMethodDeclData>
-ADDR_200
+ADDR_187
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 89
@@ -5433,8 +5263,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_193
-ADDR_194
+ADDR_180
+ADDR_181
 std::ostream
 operator<<
 6
@@ -5442,12 +5272,457 @@ operator<<
 1
 External
 Hidden
+ADDR_186
+0
+0
+2
+None
+1
+0
+0
+0
+0
+nullptr_decl
+ADDR_187
+nullptr_decl
+0
+ADDR_106
+0
+0
+1
+0
+0
+0
+0
+0
+ADDR_103
+ADDR_104
+1
+0
+<Id to Class Map>
+ADDR_187
+CXXMethodDecl
+<Visited Children>
+ADDR_188
+0
+<TemplateTypeParmTypeData>
+ADDR_188
+TemplateTypeParmType
+_Tp
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_189
+<Id to Class Map>
+ADDR_188
+TemplateTypeParmType
+<Visited Children>
+ADDR_189
+0
+<TemplateTypeParmDeclData>
+ADDR_189
+TemplateTypeParmDecl
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+94
+13
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+94
+19
+0
+1
+0
+0
+0
+0
+0
+0
+
+_Tp
+0
+0
+0
+None
+Default
+ADDR_188
+CLASS
+0
+nullptr_type
+<Id to Class Map>
+ADDR_189
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_190
+0
+<AttributeData>
+ADDR_190
+ExcludeFromExplicitInstantiationAttr
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+95
+3
+<end>
+1
+<SYSTEM_INCLUDE>/c++/__config
+253
+72
+<end>
+1
+ExcludeFromExplicitInstantiation
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_190
+ExcludeFromExplicitInstantiationAttr
+<Top Level Attributes>
+ADDR_190
+<Visited Children>
+ADDR_191
+0
+<AttributeData>
+ADDR_191
+AbiTagAttr
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+95
+3
+<end>
+1
+<SYSTEM_INCLUDE>/c++/__config
+369
+22
+<SYSTEM_INCLUDE>/c++/__config
+369
+73
+1
+AbiTag
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_191
+AbiTagAttr
+<Top Level Attributes>
+ADDR_191
+<Visited Children>
+ADDR_192
+0
+<FunctionProtoTypeData>
+ADDR_192
+FunctionProtoType
+std::ostream &(_Tp)
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+0
+0
+0
+0
+C
+ADDR_139
+1
+1
+ADDR_188
+0
+0
+None
+None
+0
+<Id to Class Map>
+ADDR_192
+FunctionProtoType
+<Top Level Types>
+ADDR_192
+<Visited Children>
+ADDR_193
+0
+<CXXMethodDeclData>
+ADDR_193
+CXXMethodDecl
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+95
+3
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+112
+3
+1
+<SYSTEM_INCLUDE>/c++/__config
+226
+39
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+112
+3
+1
+0
+0
+0
+0
+0
+2
+ADDR_190
+ADDR_191
+std::ostream
+__put_num
+0
+1
+1
+External
+Default
+ADDR_192
+0
+0
+1
+None
+0
+0
+0
+0
+0
+nullptr_decl
+ADDR_193
+nullptr_decl
+0
+ADDR_106
+0
+0
+1
+0
+0
+0
+0
+0
+ADDR_103
+ADDR_104
+0
+0
+<Id to Class Map>
+ADDR_193
+CXXMethodDecl
+<Visited Children>
+ADDR_194
+0
+<TemplateDeclData>
+ADDR_194
+FunctionTemplateDecl
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+94
+3
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+112
+3
+0
+1
+0
+0
+0
+0
+0
+0
+std::ostream
+__put_num
+0
+1
+1
+External
+Default
+1
+ADDR_189
+ADDR_193
+<Id to Class Map>
+ADDR_194
+FunctionTemplateDecl
+<Visited Children>
+ADDR_195
+0
+<TemplateTypeParmTypeData>
+ADDR_195
+TemplateTypeParmType
+_Tp
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_196
+<Id to Class Map>
+ADDR_195
+TemplateTypeParmType
+<Visited Children>
+ADDR_196
+0
+<TemplateTypeParmDeclData>
+ADDR_196
+TemplateTypeParmDecl
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+114
+13
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+114
+19
+0
+1
+0
+0
+0
+0
+0
+0
+
+_Tp
+0
+0
+0
+None
+Default
+ADDR_195
+CLASS
+0
+nullptr_type
+<Id to Class Map>
+ADDR_196
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_197
+0
+<AttributeData>
+ADDR_197
+ExcludeFromExplicitInstantiationAttr
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+115
+3
+<end>
+1
+<SYSTEM_INCLUDE>/c++/__config
+253
+72
+<end>
+1
+ExcludeFromExplicitInstantiation
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_197
+ExcludeFromExplicitInstantiationAttr
+<Top Level Attributes>
+ADDR_197
+<Visited Children>
+ADDR_198
+0
+<AttributeData>
+ADDR_198
+AbiTagAttr
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+115
+3
+<end>
+1
+<SYSTEM_INCLUDE>/c++/__config
+369
+22
+<SYSTEM_INCLUDE>/c++/__config
+369
+73
+1
+AbiTag
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_198
+AbiTagAttr
+<Top Level Attributes>
+ADDR_198
+<Visited Children>
+ADDR_199
+0
+<FunctionProtoTypeData>
+ADDR_199
+FunctionProtoType
+std::ostream &(_Tp)
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+0
+0
+0
+0
+C
+ADDR_139
+1
+1
+ADDR_195
+0
+0
+None
+None
+0
+<Id to Class Map>
+ADDR_199
+FunctionProtoType
+<Top Level Types>
+ADDR_199
+<Visited Children>
+ADDR_200
+0
+<CXXMethodDeclData>
+ADDR_200
+CXXMethodDecl
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+115
+3
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+141
+3
+1
+<SYSTEM_INCLUDE>/c++/__config
+226
+39
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+141
+3
+1
+0
+0
+0
+0
+0
+2
+ADDR_197
+ADDR_198
+std::ostream
+__put_num_integer_promote
+0
+1
+1
+External
+Default
 ADDR_199
 0
 0
-2
-None
 1
+None
+0
 0
 0
 0
@@ -5456,7 +5731,7 @@ nullptr_decl
 ADDR_200
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -5465,9 +5740,9 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
-1
+ADDR_103
+ADDR_104
+0
 0
 <Id to Class Map>
 ADDR_200
@@ -5475,453 +5750,8 @@ CXXMethodDecl
 <Visited Children>
 ADDR_201
 0
-<TemplateTypeParmTypeData>
-ADDR_201
-TemplateTypeParmType
-_Tp
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-ADDR_202
-<Id to Class Map>
-ADDR_201
-TemplateTypeParmType
-<Visited Children>
-ADDR_202
-0
-<TemplateTypeParmDeclData>
-ADDR_202
-TemplateTypeParmDecl
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-94
-13
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-94
-19
-0
-1
-0
-0
-0
-0
-0
-0
-
-_Tp
-0
-0
-0
-None
-Default
-ADDR_201
-CLASS
-0
-nullptr_type
-<Id to Class Map>
-ADDR_202
-TemplateTypeParmDecl
-<Visited Children>
-ADDR_203
-0
-<AttributeData>
-ADDR_203
-ExcludeFromExplicitInstantiationAttr
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-95
-3
-<end>
-1
-<SYSTEM_INCLUDE>/c++/__config
-449
-72
-<end>
-1
-ExcludeFromExplicitInstantiation
-0
-0
-0
-0
-<Id to Class Map>
-ADDR_203
-ExcludeFromExplicitInstantiationAttr
-<Top Level Attributes>
-ADDR_203
-<Visited Children>
-ADDR_204
-0
-<AttributeData>
-ADDR_204
-AbiTagAttr
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-95
-3
-<end>
-1
-<SYSTEM_INCLUDE>/c++/__config
-547
-22
-<SYSTEM_INCLUDE>/c++/__config
-547
-73
-1
-AbiTag
-0
-0
-0
-0
-<Id to Class Map>
-ADDR_204
-AbiTagAttr
-<Top Level Attributes>
-ADDR_204
-<Visited Children>
-ADDR_205
-0
-<FunctionProtoTypeData>
-ADDR_205
-FunctionProtoType
-ostream &(_Tp)
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-0
-0
-0
-0
-C
-ADDR_150
-1
-1
-ADDR_201
-0
-0
-None
-None
-0
-<Id to Class Map>
-ADDR_205
-FunctionProtoType
-<Top Level Types>
-ADDR_205
-<Visited Children>
-ADDR_206
-0
-<CXXMethodDeclData>
-ADDR_206
-CXXMethodDecl
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-95
-3
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-112
-3
-1
-<SYSTEM_INCLUDE>/c++/__config
-422
-39
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-112
-3
-1
-0
-0
-0
-0
-0
-2
-ADDR_203
-ADDR_204
-std::ostream
-__put_num
-0
-1
-1
-External
-Default
-ADDR_205
-0
-0
-1
-None
-0
-0
-0
-0
-0
-nullptr_decl
-ADDR_206
-nullptr_decl
-0
-ADDR_115
-0
-0
-1
-0
-0
-0
-0
-0
-ADDR_112
-ADDR_113
-0
-0
-<Id to Class Map>
-ADDR_206
-CXXMethodDecl
-<Visited Children>
-ADDR_207
-0
 <TemplateDeclData>
-ADDR_207
-FunctionTemplateDecl
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-94
-3
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-112
-3
-0
-1
-0
-0
-0
-0
-0
-0
-std::ostream
-__put_num
-0
-1
-1
-External
-Default
-1
-ADDR_202
-ADDR_206
-<Id to Class Map>
-ADDR_207
-FunctionTemplateDecl
-<Visited Children>
-ADDR_208
-0
-<TemplateTypeParmTypeData>
-ADDR_208
-TemplateTypeParmType
-_Tp
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-ADDR_209
-<Id to Class Map>
-ADDR_208
-TemplateTypeParmType
-<Visited Children>
-ADDR_209
-0
-<TemplateTypeParmDeclData>
-ADDR_209
-TemplateTypeParmDecl
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-114
-13
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-114
-19
-0
-1
-0
-0
-0
-0
-0
-0
-
-_Tp
-0
-0
-0
-None
-Default
-ADDR_208
-CLASS
-0
-nullptr_type
-<Id to Class Map>
-ADDR_209
-TemplateTypeParmDecl
-<Visited Children>
-ADDR_210
-0
-<AttributeData>
-ADDR_210
-ExcludeFromExplicitInstantiationAttr
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-115
-3
-<end>
-1
-<SYSTEM_INCLUDE>/c++/__config
-449
-72
-<end>
-1
-ExcludeFromExplicitInstantiation
-0
-0
-0
-0
-<Id to Class Map>
-ADDR_210
-ExcludeFromExplicitInstantiationAttr
-<Top Level Attributes>
-ADDR_210
-<Visited Children>
-ADDR_211
-0
-<AttributeData>
-ADDR_211
-AbiTagAttr
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-115
-3
-<end>
-1
-<SYSTEM_INCLUDE>/c++/__config
-547
-22
-<SYSTEM_INCLUDE>/c++/__config
-547
-73
-1
-AbiTag
-0
-0
-0
-0
-<Id to Class Map>
-ADDR_211
-AbiTagAttr
-<Top Level Attributes>
-ADDR_211
-<Visited Children>
-ADDR_212
-0
-<FunctionProtoTypeData>
-ADDR_212
-FunctionProtoType
-ostream &(_Tp)
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-0
-0
-0
-0
-C
-ADDR_150
-1
-1
-ADDR_208
-0
-0
-None
-None
-0
-<Id to Class Map>
-ADDR_212
-FunctionProtoType
-<Top Level Types>
-ADDR_212
-<Visited Children>
-ADDR_213
-0
-<CXXMethodDeclData>
-ADDR_213
-CXXMethodDecl
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-115
-3
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-141
-3
-1
-<SYSTEM_INCLUDE>/c++/__config
-422
-39
-<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
-141
-3
-1
-0
-0
-0
-0
-0
-2
-ADDR_210
-ADDR_211
-std::ostream
-__put_num_integer_promote
-0
-1
-1
-External
-Default
-ADDR_212
-0
-0
-1
-None
-0
-0
-0
-0
-0
-nullptr_decl
-ADDR_213
-nullptr_decl
-0
-ADDR_115
-0
-0
-1
-0
-0
-0
-0
-0
-ADDR_112
-ADDR_113
-0
-0
-<Id to Class Map>
-ADDR_213
-CXXMethodDecl
-<Visited Children>
-ADDR_214
-0
-<TemplateDeclData>
-ADDR_214
+ADDR_201
 FunctionTemplateDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 114
@@ -5945,16 +5775,16 @@ __put_num_integer_promote
 External
 Default
 1
-ADDR_209
-ADDR_213
+ADDR_196
+ADDR_200
 <Id to Class Map>
-ADDR_214
+ADDR_201
 FunctionTemplateDecl
 <Visited Children>
-ADDR_215
+ADDR_202
 0
 <BuiltinTypeData>
-ADDR_215
+ADDR_202
 BuiltinType
 bool
 NONE
@@ -5965,15 +5795,15 @@ nullptr_type
 Bool
 bool
 <Id to Class Map>
-ADDR_215
+ADDR_202
 BuiltinType
 <Visited Children>
-ADDR_216
+ADDR_203
 0
 <FunctionProtoTypeData>
-ADDR_216
+ADDR_203
 FunctionProtoType
-ostream &(bool)
+std::ostream &(bool)
 NONE
 0
 0
@@ -5987,25 +5817,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_215
+ADDR_202
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_216
+ADDR_203
 FunctionProtoType
 <Top Level Types>
-ADDR_216
+ADDR_203
 <Visited Children>
-ADDR_217
+ADDR_204
 0
 <CXXMethodDeclData>
-ADDR_217
+ADDR_204
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 143
@@ -6028,7 +5858,7 @@ operator<<
 1
 External
 Default
-ADDR_216
+ADDR_203
 0
 0
 2
@@ -6039,10 +5869,10 @@ None
 0
 0
 nullptr_decl
-ADDR_217
+ADDR_204
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6051,18 +5881,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_217
+ADDR_204
 CXXMethodDecl
 <Visited Children>
-ADDR_218
+ADDR_205
 0
 <BuiltinTypeData>
-ADDR_218
+ADDR_205
 BuiltinType
 short
 NONE
@@ -6073,15 +5903,15 @@ nullptr_type
 Short
 short
 <Id to Class Map>
-ADDR_218
+ADDR_205
 BuiltinType
 <Visited Children>
-ADDR_219
+ADDR_206
 0
 <FunctionProtoTypeData>
-ADDR_219
+ADDR_206
 FunctionProtoType
-ostream &(short)
+std::ostream &(short)
 NONE
 0
 0
@@ -6095,25 +5925,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_218
+ADDR_205
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_219
+ADDR_206
 FunctionProtoType
 <Top Level Types>
-ADDR_219
+ADDR_206
 <Visited Children>
-ADDR_220
+ADDR_207
 0
 <CXXMethodDeclData>
-ADDR_220
+ADDR_207
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 144
@@ -6136,7 +5966,7 @@ operator<<
 1
 External
 Default
-ADDR_219
+ADDR_206
 0
 0
 2
@@ -6147,10 +5977,10 @@ None
 0
 0
 nullptr_decl
-ADDR_220
+ADDR_207
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6159,18 +5989,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_220
+ADDR_207
 CXXMethodDecl
 <Visited Children>
-ADDR_221
+ADDR_208
 0
 <BuiltinTypeData>
-ADDR_221
+ADDR_208
 BuiltinType
 unsigned short
 NONE
@@ -6181,15 +6011,15 @@ nullptr_type
 UShort
 unsigned short
 <Id to Class Map>
-ADDR_221
+ADDR_208
 BuiltinType
 <Visited Children>
-ADDR_222
+ADDR_209
 0
 <FunctionProtoTypeData>
-ADDR_222
+ADDR_209
 FunctionProtoType
-ostream &(unsigned short)
+std::ostream &(unsigned short)
 NONE
 0
 0
@@ -6203,25 +6033,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_221
+ADDR_208
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_222
+ADDR_209
 FunctionProtoType
 <Top Level Types>
-ADDR_222
+ADDR_209
 <Visited Children>
-ADDR_223
+ADDR_210
 0
 <CXXMethodDeclData>
-ADDR_223
+ADDR_210
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 145
@@ -6244,7 +6074,7 @@ operator<<
 1
 External
 Default
-ADDR_222
+ADDR_209
 0
 0
 2
@@ -6255,10 +6085,10 @@ None
 0
 0
 nullptr_decl
-ADDR_223
+ADDR_210
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6267,20 +6097,20 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_223
+ADDR_210
 CXXMethodDecl
 <Visited Children>
-ADDR_224
+ADDR_211
 0
 <FunctionProtoTypeData>
-ADDR_224
+ADDR_211
 FunctionProtoType
-ostream &(int)
+std::ostream &(int)
 NONE
 0
 0
@@ -6294,7 +6124,7 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
 ADDR_002
@@ -6304,15 +6134,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_224
+ADDR_211
 FunctionProtoType
 <Top Level Types>
-ADDR_224
+ADDR_211
 <Visited Children>
-ADDR_225
+ADDR_212
 0
 <CXXMethodDeclData>
-ADDR_225
+ADDR_212
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 146
@@ -6335,7 +6165,7 @@ operator<<
 1
 External
 Default
-ADDR_224
+ADDR_211
 0
 0
 2
@@ -6346,10 +6176,10 @@ None
 0
 0
 nullptr_decl
-ADDR_225
+ADDR_212
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6358,18 +6188,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_225
+ADDR_212
 CXXMethodDecl
 <Visited Children>
-ADDR_226
+ADDR_213
 0
 <BuiltinTypeData>
-ADDR_226
+ADDR_213
 BuiltinType
 unsigned int
 NONE
@@ -6380,15 +6210,15 @@ nullptr_type
 UInt
 unsigned int
 <Id to Class Map>
-ADDR_226
+ADDR_213
 BuiltinType
 <Visited Children>
-ADDR_227
+ADDR_214
 0
 <FunctionProtoTypeData>
-ADDR_227
+ADDR_214
 FunctionProtoType
-ostream &(unsigned int)
+std::ostream &(unsigned int)
 NONE
 0
 0
@@ -6402,25 +6232,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_226
+ADDR_213
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_227
+ADDR_214
 FunctionProtoType
 <Top Level Types>
-ADDR_227
+ADDR_214
 <Visited Children>
-ADDR_228
+ADDR_215
 0
 <CXXMethodDeclData>
-ADDR_228
+ADDR_215
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 147
@@ -6443,7 +6273,7 @@ operator<<
 1
 External
 Default
-ADDR_227
+ADDR_214
 0
 0
 2
@@ -6454,10 +6284,10 @@ None
 0
 0
 nullptr_decl
-ADDR_228
+ADDR_215
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6466,18 +6296,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_228
+ADDR_215
 CXXMethodDecl
 <Visited Children>
-ADDR_229
+ADDR_216
 0
 <BuiltinTypeData>
-ADDR_229
+ADDR_216
 BuiltinType
 long
 NONE
@@ -6488,15 +6318,15 @@ nullptr_type
 Long
 long
 <Id to Class Map>
-ADDR_229
+ADDR_216
 BuiltinType
 <Visited Children>
-ADDR_230
+ADDR_217
 0
 <FunctionProtoTypeData>
-ADDR_230
+ADDR_217
 FunctionProtoType
-ostream &(long)
+std::ostream &(long)
 NONE
 0
 0
@@ -6510,25 +6340,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_229
+ADDR_216
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_230
+ADDR_217
 FunctionProtoType
 <Top Level Types>
-ADDR_230
+ADDR_217
 <Visited Children>
-ADDR_231
+ADDR_218
 0
 <CXXMethodDeclData>
-ADDR_231
+ADDR_218
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 148
@@ -6551,7 +6381,7 @@ operator<<
 1
 External
 Default
-ADDR_230
+ADDR_217
 0
 0
 2
@@ -6562,10 +6392,10 @@ None
 0
 0
 nullptr_decl
-ADDR_231
+ADDR_218
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6574,18 +6404,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_231
+ADDR_218
 CXXMethodDecl
 <Visited Children>
-ADDR_232
+ADDR_219
 0
 <BuiltinTypeData>
-ADDR_232
+ADDR_219
 BuiltinType
 unsigned long
 NONE
@@ -6596,15 +6426,15 @@ nullptr_type
 ULong
 unsigned long
 <Id to Class Map>
-ADDR_232
+ADDR_219
 BuiltinType
 <Visited Children>
-ADDR_233
+ADDR_220
 0
 <FunctionProtoTypeData>
-ADDR_233
+ADDR_220
 FunctionProtoType
-ostream &(unsigned long)
+std::ostream &(unsigned long)
 NONE
 0
 0
@@ -6618,25 +6448,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_232
+ADDR_219
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_233
+ADDR_220
 FunctionProtoType
 <Top Level Types>
-ADDR_233
+ADDR_220
 <Visited Children>
-ADDR_234
+ADDR_221
 0
 <CXXMethodDeclData>
-ADDR_234
+ADDR_221
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 149
@@ -6659,7 +6489,7 @@ operator<<
 1
 External
 Default
-ADDR_233
+ADDR_220
 0
 0
 2
@@ -6670,10 +6500,10 @@ None
 0
 0
 nullptr_decl
-ADDR_234
+ADDR_221
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6682,20 +6512,20 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_234
+ADDR_221
 CXXMethodDecl
 <Visited Children>
-ADDR_235
+ADDR_222
 0
 <FunctionProtoTypeData>
-ADDR_235
+ADDR_222
 FunctionProtoType
-ostream &(long long)
+std::ostream &(long long)
 NONE
 0
 0
@@ -6709,25 +6539,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_073
+ADDR_069
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_235
+ADDR_222
 FunctionProtoType
 <Top Level Types>
-ADDR_235
+ADDR_222
 <Visited Children>
-ADDR_236
+ADDR_223
 0
 <CXXMethodDeclData>
-ADDR_236
+ADDR_223
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 150
@@ -6750,7 +6580,7 @@ operator<<
 1
 External
 Default
-ADDR_235
+ADDR_222
 0
 0
 2
@@ -6761,10 +6591,10 @@ None
 0
 0
 nullptr_decl
-ADDR_236
+ADDR_223
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6773,18 +6603,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_236
+ADDR_223
 CXXMethodDecl
 <Visited Children>
-ADDR_237
+ADDR_224
 0
 <BuiltinTypeData>
-ADDR_237
+ADDR_224
 BuiltinType
 unsigned long long
 NONE
@@ -6795,15 +6625,15 @@ nullptr_type
 ULongLong
 unsigned long long
 <Id to Class Map>
-ADDR_237
+ADDR_224
 BuiltinType
 <Visited Children>
-ADDR_238
+ADDR_225
 0
 <FunctionProtoTypeData>
-ADDR_238
+ADDR_225
 FunctionProtoType
-ostream &(unsigned long long)
+std::ostream &(unsigned long long)
 NONE
 0
 0
@@ -6817,25 +6647,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_237
+ADDR_224
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_238
+ADDR_225
 FunctionProtoType
 <Top Level Types>
-ADDR_238
+ADDR_225
 <Visited Children>
-ADDR_239
+ADDR_226
 0
 <CXXMethodDeclData>
-ADDR_239
+ADDR_226
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 151
@@ -6858,7 +6688,7 @@ operator<<
 1
 External
 Default
-ADDR_238
+ADDR_225
 0
 0
 2
@@ -6869,10 +6699,10 @@ None
 0
 0
 nullptr_decl
-ADDR_239
+ADDR_226
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6881,18 +6711,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_239
+ADDR_226
 CXXMethodDecl
 <Visited Children>
-ADDR_240
+ADDR_227
 0
 <BuiltinTypeData>
-ADDR_240
+ADDR_227
 BuiltinType
 float
 NONE
@@ -6903,15 +6733,15 @@ nullptr_type
 Float
 float
 <Id to Class Map>
-ADDR_240
+ADDR_227
 BuiltinType
 <Visited Children>
-ADDR_241
+ADDR_228
 0
 <FunctionProtoTypeData>
-ADDR_241
+ADDR_228
 FunctionProtoType
-ostream &(float)
+std::ostream &(float)
 NONE
 0
 0
@@ -6925,25 +6755,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_240
+ADDR_227
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_241
+ADDR_228
 FunctionProtoType
 <Top Level Types>
-ADDR_241
+ADDR_228
 <Visited Children>
-ADDR_242
+ADDR_229
 0
 <CXXMethodDeclData>
-ADDR_242
+ADDR_229
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 152
@@ -6966,7 +6796,7 @@ operator<<
 1
 External
 Default
-ADDR_241
+ADDR_228
 0
 0
 2
@@ -6977,10 +6807,10 @@ None
 0
 0
 nullptr_decl
-ADDR_242
+ADDR_229
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -6989,18 +6819,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_242
+ADDR_229
 CXXMethodDecl
 <Visited Children>
-ADDR_243
+ADDR_230
 0
 <BuiltinTypeData>
-ADDR_243
+ADDR_230
 BuiltinType
 double
 NONE
@@ -7011,15 +6841,15 @@ nullptr_type
 Double
 double
 <Id to Class Map>
-ADDR_243
+ADDR_230
 BuiltinType
 <Visited Children>
-ADDR_244
+ADDR_231
 0
 <FunctionProtoTypeData>
-ADDR_244
+ADDR_231
 FunctionProtoType
-ostream &(double)
+std::ostream &(double)
 NONE
 0
 0
@@ -7033,25 +6863,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_243
+ADDR_230
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_244
+ADDR_231
 FunctionProtoType
 <Top Level Types>
-ADDR_244
+ADDR_231
 <Visited Children>
-ADDR_245
+ADDR_232
 0
 <CXXMethodDeclData>
-ADDR_245
+ADDR_232
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 153
@@ -7074,7 +6904,7 @@ operator<<
 1
 External
 Default
-ADDR_244
+ADDR_231
 0
 0
 2
@@ -7085,10 +6915,10 @@ None
 0
 0
 nullptr_decl
-ADDR_245
+ADDR_232
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7097,18 +6927,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_245
+ADDR_232
 CXXMethodDecl
 <Visited Children>
-ADDR_246
+ADDR_233
 0
 <BuiltinTypeData>
-ADDR_246
+ADDR_233
 BuiltinType
 long double
 NONE
@@ -7119,15 +6949,15 @@ nullptr_type
 LongDouble
 long double
 <Id to Class Map>
-ADDR_246
+ADDR_233
 BuiltinType
 <Visited Children>
-ADDR_247
+ADDR_234
 0
 <FunctionProtoTypeData>
-ADDR_247
+ADDR_234
 FunctionProtoType
-ostream &(long double)
+std::ostream &(long double)
 NONE
 0
 0
@@ -7141,25 +6971,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_246
+ADDR_233
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_247
+ADDR_234
 FunctionProtoType
 <Top Level Types>
-ADDR_247
+ADDR_234
 <Visited Children>
-ADDR_248
+ADDR_235
 0
 <CXXMethodDeclData>
-ADDR_248
+ADDR_235
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 154
@@ -7182,7 +7012,7 @@ operator<<
 1
 External
 Default
-ADDR_247
+ADDR_234
 0
 0
 2
@@ -7193,10 +7023,10 @@ None
 0
 0
 nullptr_decl
-ADDR_248
+ADDR_235
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7205,18 +7035,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_248
+ADDR_235
 CXXMethodDecl
 <Visited Children>
-ADDR_249
+ADDR_236
 0
 <QualTypeData>
-ADDR_249
+ADDR_236
 QualType
 const void
 NONE
@@ -7228,15 +7058,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_084
+ADDR_079
 <Id to Class Map>
-ADDR_249
+ADDR_236
 QualType
 <Visited Children>
-ADDR_250
+ADDR_237
 0
 <PointerTypeData>
-ADDR_250
+ADDR_237
 PointerType
 const void *
 NONE
@@ -7244,17 +7074,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_249
+ADDR_236
 <Id to Class Map>
-ADDR_250
+ADDR_237
 PointerType
 <Visited Children>
-ADDR_251
+ADDR_238
 0
 <FunctionProtoTypeData>
-ADDR_251
+ADDR_238
 FunctionProtoType
-ostream &(const void *)
+std::ostream &(const void *)
 NONE
 0
 0
@@ -7268,25 +7098,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_250
+ADDR_237
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_251
+ADDR_238
 FunctionProtoType
 <Top Level Types>
-ADDR_251
+ADDR_238
 <Visited Children>
-ADDR_252
+ADDR_239
 0
 <CXXMethodDeclData>
-ADDR_252
+ADDR_239
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 155
@@ -7309,7 +7139,7 @@ operator<<
 1
 External
 Default
-ADDR_251
+ADDR_238
 0
 0
 2
@@ -7320,10 +7150,10 @@ None
 0
 0
 nullptr_decl
-ADDR_252
+ADDR_239
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7332,60 +7162,44 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_252
+ADDR_239
 CXXMethodDecl
 <Visited Children>
-ADDR_253
+ADDR_240
 0
 <TemplateSpecializationTypeData>
-ADDR_253
+ADDR_240
 TemplateSpecializationType
 basic_streambuf<char_type, traits_type>
 NONE
 0
 0
 0
-ADDR_100
+ADDR_094
+None
+
 0
 nullptr_type
 basic_streambuf
-ADDR_107
+ADDR_099
 2
 Type
-ADDR_101
+ADDR_018
 Type
-ADDR_102
+ADDR_035
 <Id to Class Map>
-ADDR_253
+ADDR_240
 TemplateSpecializationType
 <Visited Children>
-ADDR_254
-0
-<ElaboratedTypeData>
-ADDR_254
-ElaboratedType
-basic_streambuf<char_type, traits_type>
-NONE
-0
-0
-0
-ADDR_253
-None
-
-ADDR_253
-<Id to Class Map>
-ADDR_254
-ElaboratedType
-<Visited Children>
-ADDR_255
+ADDR_241
 0
 <PointerTypeData>
-ADDR_255
+ADDR_241
 PointerType
 basic_streambuf<char_type, traits_type> *
 NONE
@@ -7393,17 +7207,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_254
+ADDR_240
 <Id to Class Map>
-ADDR_255
+ADDR_241
 PointerType
 <Visited Children>
-ADDR_256
+ADDR_242
 0
 <FunctionProtoTypeData>
-ADDR_256
+ADDR_242
 FunctionProtoType
-ostream &(basic_streambuf<char_type, traits_type> *)
+std::ostream &(basic_streambuf<char_type, traits_type> *)
 NONE
 0
 0
@@ -7417,25 +7231,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_255
+ADDR_241
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_256
+ADDR_242
 FunctionProtoType
 <Top Level Types>
-ADDR_256
+ADDR_242
 <Visited Children>
-ADDR_257
+ADDR_243
 0
 <CXXMethodDeclData>
-ADDR_257
+ADDR_243
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 163
@@ -7458,7 +7272,7 @@ operator<<
 1
 External
 Default
-ADDR_256
+ADDR_242
 0
 0
 2
@@ -7469,10 +7283,10 @@ None
 0
 0
 nullptr_decl
-ADDR_257
+ADDR_243
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7481,18 +7295,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_257
+ADDR_243
 CXXMethodDecl
 <Visited Children>
-ADDR_258
+ADDR_244
 0
 <AttributeData>
-ADDR_258
+ADDR_244
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 168
@@ -7500,7 +7314,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -7510,15 +7324,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_258
+ADDR_244
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_258
+ADDR_244
 <Visited Children>
-ADDR_259
+ADDR_245
 0
 <AttributeData>
-ADDR_259
+ADDR_245
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 168
@@ -7526,10 +7340,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -7538,15 +7352,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_259
+ADDR_245
 AbiTagAttr
 <Top Level Attributes>
-ADDR_259
+ADDR_245
 <Visited Children>
-ADDR_260
+ADDR_246
 0
 <BuiltinTypeData>
-ADDR_260
+ADDR_246
 BuiltinType
 std::nullptr_t
 NONE
@@ -7557,15 +7371,15 @@ nullptr_type
 NullPtr
 std::nullptr_t
 <Id to Class Map>
-ADDR_260
+ADDR_246
 BuiltinType
 <Top Level Types>
-ADDR_260
+ADDR_246
 <Visited Children>
-ADDR_261
+ADDR_247
 0
 <ExprData>
-ADDR_261
+ADDR_247
 CXXNullPtrLiteralExpr
 <SYSTEM_INCLUDE>/c++/__cstddef/nullptr_t.h
 20
@@ -7573,35 +7387,35 @@ CXXNullPtrLiteralExpr
 <end>
 0
 1
-ADDR_260
+ADDR_246
 0
 0
 0
 <Id to Class Map>
-ADDR_261
+ADDR_247
 CXXNullPtrLiteralExpr
 <Visited Children>
-ADDR_262
+ADDR_248
 0
 <DecltypeTypeData>
-ADDR_262
+ADDR_248
 DecltypeType
 decltype(nullptr)
 NONE
 0
 0
 0
-ADDR_260
+ADDR_246
 1
-ADDR_261
+ADDR_247
 <Id to Class Map>
-ADDR_262
+ADDR_248
 DecltypeType
 <Visited Children>
-ADDR_263
+ADDR_249
 0
 <TypedefNameDeclData>
-ADDR_263
+ADDR_249
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__cstddef/nullptr_t.h
 20
@@ -7624,52 +7438,36 @@ nullptr_t
 0
 None
 Default
-ADDR_264
-ADDR_262
+ADDR_250
+ADDR_248
 <Id to Class Map>
-ADDR_263
+ADDR_249
 TypeAliasDecl
 <Visited Children>
-ADDR_264
+ADDR_250
 0
 <TypedefTypeData>
-ADDR_264
+ADDR_250
 TypedefType
-std::nullptr_t
-NONE
-0
-0
-0
-ADDR_262
-ADDR_263
-<Id to Class Map>
-ADDR_264
-TypedefType
-<Visited Children>
-ADDR_265
-0
-<ElaboratedTypeData>
-ADDR_265
-ElaboratedType
 nullptr_t
 NONE
 0
 0
 0
-ADDR_264
+ADDR_248
 None
 
-ADDR_264
+ADDR_249
 <Id to Class Map>
-ADDR_265
-ElaboratedType
+ADDR_250
+TypedefType
 <Visited Children>
-ADDR_266
+ADDR_251
 0
 <FunctionProtoTypeData>
-ADDR_266
+ADDR_251
 FunctionProtoType
-ostream &(nullptr_t)
+std::ostream &(nullptr_t)
 NONE
 0
 0
@@ -7683,25 +7481,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_265
+ADDR_250
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_266
+ADDR_251
 FunctionProtoType
 <Top Level Types>
-ADDR_266
+ADDR_251
 <Visited Children>
-ADDR_267
+ADDR_252
 0
 <CXXMethodDeclData>
-ADDR_267
+ADDR_252
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 168
@@ -7711,7 +7509,7 @@ CXXMethodDecl
 91
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 39
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 168
@@ -7723,8 +7521,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_258
-ADDR_259
+ADDR_244
+ADDR_245
 std::ostream
 operator<<
 6
@@ -7732,7 +7530,7 @@ operator<<
 1
 External
 Hidden
-ADDR_266
+ADDR_251
 0
 0
 2
@@ -7743,10 +7541,10 @@ None
 0
 0
 nullptr_decl
-ADDR_267
+ADDR_252
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7755,20 +7553,20 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 <Id to Class Map>
-ADDR_267
+ADDR_252
 CXXMethodDecl
 <Visited Children>
-ADDR_268
+ADDR_253
 0
 <FunctionProtoTypeData>
-ADDR_268
+ADDR_253
 FunctionProtoType
-ostream &(char_type)
+std::ostream &(char_type)
 NONE
 0
 0
@@ -7782,25 +7580,25 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_101
+ADDR_018
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_268
+ADDR_253
 FunctionProtoType
 <Top Level Types>
-ADDR_268
+ADDR_253
 <Visited Children>
-ADDR_269
+ADDR_254
 0
 <CXXMethodDeclData>
-ADDR_269
+ADDR_254
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 172
@@ -7823,7 +7621,7 @@ put
 1
 External
 Default
-ADDR_268
+ADDR_253
 0
 0
 2
@@ -7834,10 +7632,10 @@ None
 0
 0
 nullptr_decl
-ADDR_269
+ADDR_254
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -7846,18 +7644,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_269
+ADDR_254
 CXXMethodDecl
 <Visited Children>
-ADDR_270
+ADDR_255
 0
 <QualTypeData>
-ADDR_270
+ADDR_255
 QualType
 const char
 NONE
@@ -7871,13 +7669,13 @@ NONE
 0
 ADDR_014
 <Id to Class Map>
-ADDR_270
+ADDR_255
 QualType
 <Visited Children>
-ADDR_271
+ADDR_256
 0
 <QualTypeData>
-ADDR_271
+ADDR_256
 QualType
 const char
 NONE
@@ -7891,15 +7689,15 @@ NONE
 0
 ADDR_017
 <Id to Class Map>
-ADDR_271
+ADDR_256
 QualType
 <Visited Children>
-ADDR_272
+ADDR_257
 0
 <QualTypeData>
-ADDR_272
+ADDR_257
 QualType
-const std::ostream::char_type
+const char_type
 NONE
 0
 0
@@ -7911,33 +7709,13 @@ NONE
 0
 ADDR_018
 <Id to Class Map>
-ADDR_272
+ADDR_257
 QualType
 <Visited Children>
-ADDR_273
-0
-<QualTypeData>
-ADDR_273
-QualType
-const char_type
-NONE
-0
-0
-0
-ADDR_018
-1
-CONST
-NONE
-0
-ADDR_101
-<Id to Class Map>
-ADDR_273
-QualType
-<Visited Children>
-ADDR_274
+ADDR_258
 0
 <PointerTypeData>
-ADDR_274
+ADDR_258
 PointerType
 const char_type *
 NONE
@@ -7945,17 +7723,32 @@ NONE
 0
 0
 nullptr_type
-ADDR_273
+ADDR_257
 <Id to Class Map>
-ADDR_274
+ADDR_258
 PointerType
-<Top Level Types>
-ADDR_229
 <Visited Children>
-ADDR_275
+ADDR_259
+0
+<TypeData>
+ADDR_259
+PredefinedSugarType
+__ptrdiff_t
+NONE
+0
+0
+0
+ADDR_216
+<Id to Class Map>
+ADDR_259
+PredefinedSugarType
+<Top Level Types>
+ADDR_259
+<Visited Children>
+ADDR_260
 0
 <BinaryOperatorData>
-ADDR_275
+ADDR_260
 BinaryOperator
 <SYSTEM_INCLUDE>/c++/__cstddef/ptrdiff_t.h
 20
@@ -7965,36 +7758,36 @@ BinaryOperator
 82
 0
 1
-ADDR_229
+ADDR_259
 0
 0
 0
 Sub
 <Id to Class Map>
-ADDR_275
+ADDR_260
 BinaryOperator
 <Visited Children>
-ADDR_276
+ADDR_261
 0
 <DecltypeTypeData>
-ADDR_276
+ADDR_261
 DecltypeType
 decltype(static_cast<int *>(nullptr) - static_cast<int *>(nullptr))
 NONE
 0
 0
 0
-ADDR_229
+ADDR_259
 1
-ADDR_275
+ADDR_260
 <Id to Class Map>
-ADDR_276
+ADDR_261
 DecltypeType
 <Visited Children>
-ADDR_277
+ADDR_262
 0
 <TypedefNameDeclData>
-ADDR_277
+ADDR_262
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__cstddef/ptrdiff_t.h
 20
@@ -8017,50 +7810,34 @@ ptrdiff_t
 0
 None
 Default
-ADDR_278
-ADDR_276
+ADDR_263
+ADDR_261
 <Id to Class Map>
-ADDR_277
+ADDR_262
 TypeAliasDecl
 <Visited Children>
-ADDR_278
+ADDR_263
 0
 <TypedefTypeData>
-ADDR_278
+ADDR_263
 TypedefType
-std::ptrdiff_t
-NONE
-0
-0
-0
-ADDR_276
-ADDR_277
-<Id to Class Map>
-ADDR_278
-TypedefType
-<Visited Children>
-ADDR_279
-0
-<ElaboratedTypeData>
-ADDR_279
-ElaboratedType
 ptrdiff_t
 NONE
 0
 0
 0
-ADDR_278
+ADDR_261
 None
 
-ADDR_278
+ADDR_262
 <Id to Class Map>
-ADDR_279
-ElaboratedType
+ADDR_263
+TypedefType
 <Visited Children>
-ADDR_280
+ADDR_264
 0
 <TypedefNameDeclData>
-ADDR_280
+ADDR_264
 TypedefDecl
 <SYSTEM_INCLUDE>/c++/ios
 251
@@ -8083,52 +7860,36 @@ streamsize
 0
 None
 Default
-ADDR_281
-ADDR_279
+ADDR_265
+ADDR_263
 <Id to Class Map>
-ADDR_280
+ADDR_264
 TypedefDecl
 <Visited Children>
-ADDR_281
+ADDR_265
 0
 <TypedefTypeData>
-ADDR_281
+ADDR_265
 TypedefType
-std::streamsize
-NONE
-0
-0
-0
-ADDR_279
-ADDR_280
-<Id to Class Map>
-ADDR_281
-TypedefType
-<Visited Children>
-ADDR_282
-0
-<ElaboratedTypeData>
-ADDR_282
-ElaboratedType
 streamsize
 NONE
 0
 0
 0
-ADDR_281
+ADDR_263
 None
 
-ADDR_281
+ADDR_264
 <Id to Class Map>
-ADDR_282
-ElaboratedType
+ADDR_265
+TypedefType
 <Visited Children>
-ADDR_283
+ADDR_266
 0
 <FunctionProtoTypeData>
-ADDR_283
+ADDR_266
 FunctionProtoType
-ostream &(const char_type *, streamsize)
+std::ostream &(const char_type *, streamsize)
 NONE
 0
 0
@@ -8142,26 +7903,26 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 2
 2
-ADDR_274
-ADDR_282
+ADDR_258
+ADDR_265
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_283
+ADDR_266
 FunctionProtoType
 <Top Level Types>
-ADDR_283
+ADDR_266
 <Visited Children>
-ADDR_284
+ADDR_267
 0
 <CXXMethodDeclData>
-ADDR_284
+ADDR_267
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 173
@@ -8184,7 +7945,7 @@ write
 1
 External
 Default
-ADDR_283
+ADDR_266
 0
 0
 2
@@ -8195,10 +7956,10 @@ None
 0
 0
 nullptr_decl
-ADDR_284
+ADDR_267
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8207,20 +7968,20 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_284
+ADDR_267
 CXXMethodDecl
 <Visited Children>
-ADDR_285
+ADDR_268
 0
 <FunctionProtoTypeData>
-ADDR_285
+ADDR_268
 FunctionProtoType
-ostream &()
+std::ostream &()
 NONE
 0
 0
@@ -8234,7 +7995,7 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 0
 0
 0
@@ -8243,15 +8004,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_285
+ADDR_268
 FunctionProtoType
 <Top Level Types>
-ADDR_285
+ADDR_268
 <Visited Children>
-ADDR_286
+ADDR_269
 0
 <CXXMethodDeclData>
-ADDR_286
+ADDR_269
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 174
@@ -8274,7 +8035,7 @@ flush
 1
 External
 Default
-ADDR_285
+ADDR_268
 0
 0
 2
@@ -8285,10 +8046,10 @@ None
 0
 0
 nullptr_decl
-ADDR_286
+ADDR_269
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8297,26 +8058,48 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_286
+ADDR_269
 CXXMethodDecl
 <Visited Children>
-ADDR_287
+ADDR_270
 0
 <AttributeData>
-ADDR_287
+ADDR_270
+WarnUnusedResultAttr
+<SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
+177
+5
+<end>
+0
+1
+WarnUnusedResult
+0
+1
+0
+0
+<Id to Class Map>
+ADDR_270
+WarnUnusedResultAttr
+<Top Level Attributes>
+ADDR_270
+<Visited Children>
+ADDR_271
+0
+<AttributeData>
+ADDR_271
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 177
-10
+28
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -8326,33 +8109,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_287
+ADDR_271
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_287
+ADDR_271
 <Visited Children>
-ADDR_288
-0
-<ElaboratedTypeData>
-ADDR_288
-ElaboratedType
-pos_type
-NONE
-0
-0
-0
-ADDR_071
-None
-
-ADDR_071
-<Id to Class Map>
-ADDR_288
-ElaboratedType
-<Visited Children>
-ADDR_289
+ADDR_272
 0
 <FunctionProtoTypeData>
-ADDR_289
+ADDR_272
 FunctionProtoType
 pos_type ()
 NONE
@@ -8368,7 +8133,7 @@ nullptr_type
 0
 0
 C
-ADDR_288
+ADDR_067
 0
 0
 0
@@ -8377,22 +8142,22 @@ None
 None
 0
 <Id to Class Map>
-ADDR_289
+ADDR_272
 FunctionProtoType
 <Top Level Types>
-ADDR_289
+ADDR_272
 <Visited Children>
-ADDR_290
+ADDR_273
 0
 <CXXMethodDeclData>
-ADDR_290
+ADDR_273
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 177
 3
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 177
-56
+77
 0
 1
 0
@@ -8400,8 +8165,9 @@ CXXMethodDecl
 0
 0
 0
-1
-ADDR_287
+2
+ADDR_270
+ADDR_271
 std::ostream
 tellp
 0
@@ -8409,7 +8175,7 @@ tellp
 1
 External
 Hidden
-ADDR_289
+ADDR_272
 0
 0
 2
@@ -8420,10 +8186,10 @@ None
 0
 0
 nullptr_decl
-ADDR_290
+ADDR_273
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8432,18 +8198,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_290
+ADDR_273
 CXXMethodDecl
 <Visited Children>
-ADDR_291
+ADDR_274
 0
 <AttributeData>
-ADDR_291
+ADDR_274
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 178
@@ -8451,7 +8217,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -8461,17 +8227,17 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_291
+ADDR_274
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_291
+ADDR_274
 <Visited Children>
-ADDR_292
+ADDR_275
 0
 <FunctionProtoTypeData>
-ADDR_292
+ADDR_275
 FunctionProtoType
-ostream &(pos_type)
+std::ostream &(pos_type)
 NONE
 0
 0
@@ -8485,32 +8251,32 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 1
 1
-ADDR_288
+ADDR_067
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_292
+ADDR_275
 FunctionProtoType
 <Top Level Types>
-ADDR_292
+ADDR_275
 <Visited Children>
-ADDR_293
+ADDR_276
 0
 <CXXMethodDeclData>
-ADDR_293
+ADDR_276
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 178
 3
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 178
-76
+79
 0
 1
 0
@@ -8519,7 +8285,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_291
+ADDR_274
 std::ostream
 seekp
 0
@@ -8527,7 +8293,7 @@ seekp
 1
 External
 Hidden
-ADDR_292
+ADDR_275
 0
 0
 2
@@ -8538,10 +8304,10 @@ None
 0
 0
 nullptr_decl
-ADDR_293
+ADDR_276
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8550,18 +8316,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_293
+ADDR_276
 CXXMethodDecl
 <Visited Children>
-ADDR_294
+ADDR_277
 0
 <AttributeData>
-ADDR_294
+ADDR_277
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 179
@@ -8569,7 +8335,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -8579,33 +8345,33 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_294
+ADDR_277
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_294
+ADDR_277
 <Visited Children>
-ADDR_295
+ADDR_278
 0
-<ElaboratedTypeData>
-ADDR_295
-ElaboratedType
-off_type
+<TagTypeData>
+ADDR_278
+EnumType
+std::ios_base::seekdir
 NONE
 0
 0
 0
-ADDR_080
+nullptr_type
 None
 
-ADDR_080
+ADDR_279
 <Id to Class Map>
-ADDR_295
-ElaboratedType
+ADDR_278
+EnumType
 <Visited Children>
-ADDR_296
+ADDR_279
 0
 <EnumDeclData>
-ADDR_296
+ADDR_279
 EnumDecl
 <SYSTEM_INCLUDE>/c++/ios
 294
@@ -8628,55 +8394,39 @@ seekdir
 0
 External
 Default
-ADDR_297
+ADDR_278
 Enum
 1
 NO_SCOPE
-ADDR_226
+ADDR_213
 <Id to Class Map>
-ADDR_296
+ADDR_279
 EnumDecl
 <Visited Children>
-ADDR_297
+ADDR_280
 0
 <TagTypeData>
-ADDR_297
+ADDR_280
 EnumType
-std::ios_base::seekdir
-NONE
-0
-0
-0
-nullptr_type
-ADDR_296
-<Id to Class Map>
-ADDR_297
-EnumType
-<Visited Children>
-ADDR_298
-0
-<ElaboratedTypeData>
-ADDR_298
-ElaboratedType
 ios_base::seekdir
 NONE
 0
 0
 0
-ADDR_297
+nullptr_type
 None
 ios_base::
-ADDR_297
+ADDR_279
 <Id to Class Map>
-ADDR_298
-ElaboratedType
+ADDR_280
+EnumType
 <Visited Children>
-ADDR_299
+ADDR_281
 0
 <FunctionProtoTypeData>
-ADDR_299
+ADDR_281
 FunctionProtoType
-ostream &(off_type, ios_base::seekdir)
+std::ostream &(off_type, ios_base::seekdir)
 NONE
 0
 0
@@ -8690,33 +8440,33 @@ nullptr_type
 0
 0
 C
-ADDR_150
+ADDR_139
 2
 2
-ADDR_295
-ADDR_298
+ADDR_075
+ADDR_280
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_299
+ADDR_281
 FunctionProtoType
 <Top Level Types>
-ADDR_299
+ADDR_281
 <Visited Children>
-ADDR_300
+ADDR_282
 0
 <CXXMethodDeclData>
-ADDR_300
+ADDR_282
 CXXMethodDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 179
 3
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 179
-101
+104
 0
 1
 0
@@ -8725,7 +8475,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_294
+ADDR_277
 std::ostream
 seekp
 0
@@ -8733,7 +8483,7 @@ seekp
 1
 External
 Hidden
-ADDR_299
+ADDR_281
 0
 0
 2
@@ -8744,10 +8494,10 @@ None
 0
 0
 nullptr_decl
-ADDR_300
+ADDR_282
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8756,18 +8506,18 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 0
 0
 <Id to Class Map>
-ADDR_300
+ADDR_282
 CXXMethodDecl
 <Visited Children>
-ADDR_301
+ADDR_283
 0
 <AccessSpecDeclData>
-ADDR_301
+ADDR_283
 AccessSpecDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 181
@@ -8785,13 +8535,13 @@ AccessSpecDecl
 0
 PROTECTED
 <Id to Class Map>
-ADDR_301
+ADDR_283
 AccessSpecDecl
 <Visited Children>
-ADDR_302
+ADDR_284
 0
 <AttributeData>
-ADDR_302
+ADDR_284
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 182
@@ -8799,7 +8549,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -8809,15 +8559,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_302
+ADDR_284
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_302
+ADDR_284
 <Visited Children>
-ADDR_303
+ADDR_285
 0
 <AttributeData>
-ADDR_303
+ADDR_285
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 182
@@ -8825,10 +8575,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -8837,15 +8587,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_303
+ADDR_285
 AbiTagAttr
 <Top Level Attributes>
-ADDR_303
+ADDR_285
 <Visited Children>
-ADDR_304
+ADDR_286
 0
 <FunctionProtoTypeData>
-ADDR_304
+ADDR_286
 FunctionProtoType
 void ()
 NONE
@@ -8861,7 +8611,7 @@ nullptr_type
 0
 0
 C
-ADDR_084
+ADDR_079
 0
 0
 0
@@ -8870,15 +8620,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_304
+ADDR_286
 FunctionProtoType
 <Top Level Types>
-ADDR_304
+ADDR_286
 <Visited Children>
-ADDR_305
+ADDR_287
 0
 <CXXConstructorDeclData>
-ADDR_305
+ADDR_287
 CXXConstructorDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 182
@@ -8888,7 +8638,7 @@ CXXConstructorDecl
 42
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 39
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 182
@@ -8900,8 +8650,8 @@ CXXConstructorDecl
 0
 0
 2
-ADDR_302
-ADDR_303
+ADDR_284
+ADDR_285
 std::ostream
 basic_ostream
 3
@@ -8909,7 +8659,7 @@ basic_ostream
 1
 External
 Hidden
-ADDR_304
+ADDR_286
 0
 0
 2
@@ -8920,10 +8670,10 @@ None
 0
 0
 nullptr_decl
-ADDR_305
+ADDR_287
 nullptr_decl
 0
-ADDR_115
+ADDR_106
 0
 0
 1
@@ -8932,8 +8682,8 @@ ADDR_115
 0
 0
 0
-ADDR_112
-ADDR_113
+ADDR_103
+ADDR_104
 1
 0
 0
@@ -8943,55 +8693,39 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_305
+ADDR_287
 CXXConstructorDecl
 <Visited Children>
-ADDR_306
+ADDR_288
 0
 <TemplateSpecializationTypeData>
-ADDR_306
+ADDR_288
 TemplateSpecializationType
 basic_ios<char, std::char_traits<char>>
 NONE
 0
 0
 0
-ADDR_121
+ADDR_112
+None
+
 0
 nullptr_type
 basic_ios
-ADDR_181
+ADDR_170
 2
 Type
 ADDR_017
 Type
-ADDR_035
+ADDR_034
 <Id to Class Map>
-ADDR_306
+ADDR_288
 TemplateSpecializationType
 <Visited Children>
-ADDR_307
-0
-<ElaboratedTypeData>
-ADDR_307
-ElaboratedType
-basic_ios<char, std::char_traits<char>>
-NONE
-0
-0
-0
-ADDR_306
-None
-
-ADDR_306
-<Id to Class Map>
-ADDR_307
-ElaboratedType
-<Visited Children>
-ADDR_308
+ADDR_289
 0
 <AttributeData>
-ADDR_308
+ADDR_289
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/ostream.h
 31
@@ -9001,10 +8735,10 @@ PreferredNameAttr
 37
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -9013,15 +8747,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_308
+ADDR_289
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_308
+ADDR_289
 <Visited Children>
-ADDR_309
+ADDR_290
 0
 <AttributeData>
-ADDR_309
+ADDR_290
 PreferredNameAttr
 <SYSTEM_INCLUDE>/c++/__fwd/ostream.h
 31
@@ -9031,10 +8765,10 @@ PreferredNameAttr
 98
 1
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 49
 <SYSTEM_INCLUDE>/c++/__config
-1179
+970
 69
 1
 PreferredName
@@ -9043,15 +8777,15 @@ PreferredName
 0
 0
 <Id to Class Map>
-ADDR_309
+ADDR_290
 PreferredNameAttr
 <Top Level Attributes>
-ADDR_309
+ADDR_290
 <Visited Children>
-ADDR_310
+ADDR_291
 0
 <TemplateTypeParmDeclData>
-ADDR_310
+ADDR_291
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 45
@@ -9074,18 +8808,18 @@ _CharT
 0
 None
 Default
-ADDR_311
+ADDR_292
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_310
+ADDR_291
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_311
+ADDR_292
 0
 <TemplateTypeParmTypeData>
-ADDR_311
+ADDR_292
 TemplateTypeParmType
 _CharT
 DEPENDENT
@@ -9096,15 +8830,15 @@ nullptr_type
 0
 0
 0
-ADDR_310
+ADDR_291
 <Id to Class Map>
-ADDR_311
+ADDR_292
 TemplateTypeParmType
 <Visited Children>
-ADDR_312
+ADDR_293
 0
 <TemplateTypeParmDeclData>
-ADDR_312
+ADDR_293
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 45
@@ -9127,18 +8861,18 @@ _Traits
 0
 None
 Default
-ADDR_313
+ADDR_294
 CLASS
 0
-ADDR_034
+ADDR_033
 <Id to Class Map>
-ADDR_312
+ADDR_293
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_313
+ADDR_294
 0
 <TemplateTypeParmTypeData>
-ADDR_313
+ADDR_294
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -9149,15 +8883,15 @@ nullptr_type
 0
 1
 0
-ADDR_312
+ADDR_293
 <Id to Class Map>
-ADDR_313
+ADDR_294
 TemplateTypeParmType
 <Visited Children>
-ADDR_314
+ADDR_295
 0
 <TemplateSpecializationTypeData>
-ADDR_314
+ADDR_295
 TemplateSpecializationType
 basic_ios<_CharT, _Traits>
 DEPENDENT
@@ -9165,41 +8899,25 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 basic_ios
-ADDR_181
+ADDR_170
 2
 Type
-ADDR_311
+ADDR_292
 Type
-ADDR_313
+ADDR_294
 <Id to Class Map>
-ADDR_314
+ADDR_295
 TemplateSpecializationType
 <Visited Children>
-ADDR_315
-0
-<ElaboratedTypeData>
-ADDR_315
-ElaboratedType
-basic_ios<_CharT, _Traits>
-DEPENDENT
-0
-0
-0
-ADDR_314
-None
-
-ADDR_314
-<Id to Class Map>
-ADDR_315
-ElaboratedType
-<Visited Children>
-ADDR_316
+ADDR_296
 0
 <CXXRecordDeclData>
-ADDR_316
+ADDR_296
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 46
@@ -9215,8 +8933,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_308
-ADDR_309
+ADDR_289
+ADDR_290
 std
 basic_ostream
 0
@@ -9224,7 +8942,7 @@ basic_ostream
 0
 External
 Default
-ADDR_317
+ADDR_297
 Class
 1
 0
@@ -9233,31 +8951,34 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_315
-ADDR_316
+ADDR_295
+ADDR_296
 <Id to Class Map>
-ADDR_316
+ADDR_296
 CXXRecordDecl
 <Visited Children>
-ADDR_317
+ADDR_297
 0
-<TypeData>
-ADDR_317
+<TagTypeData>
+ADDR_297
 InjectedClassNameType
-basic_ostream<_CharT, _Traits>
+std::basic_ostream<_CharT, _Traits>
 DEPENDENT
 0
 0
 0
 nullptr_type
+None
+
+ADDR_296
 <Id to Class Map>
-ADDR_317
+ADDR_297
 InjectedClassNameType
 <Visited Children>
-ADDR_318
+ADDR_298
 0
 <CXXRecordDeclData>
-ADDR_318
+ADDR_298
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ostream.h
 22
@@ -9280,7 +9001,7 @@ basic_ostream
 0
 External
 Default
-ADDR_317
+ADDR_297
 Class
 0
 0
@@ -9289,16 +9010,16 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_315
-ADDR_316
+ADDR_295
+ADDR_296
 <Id to Class Map>
-ADDR_318
+ADDR_298
 CXXRecordDecl
 <Visited Children>
-ADDR_319
+ADDR_299
 0
 <TemplateDeclData>
-ADDR_319
+ADDR_299
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ostream.h
 21
@@ -9324,59 +9045,59 @@ Default
 2
 ADDR_016
 ADDR_029
-ADDR_318
+ADDR_298
 <Id to Class Map>
-ADDR_319
+ADDR_299
 ClassTemplateDecl
 <Visited Children>
-ADDR_115
+ADDR_106
 44
 ADDR_013
 ADDR_019
-ADDR_037
+ADDR_036
 ADDR_041
-ADDR_072
-ADDR_081
-ADDR_114
-ADDR_143
+ADDR_068
+ADDR_076
+ADDR_105
+ADDR_133
+ADDR_138
+ADDR_141
+ADDR_142
+ADDR_146
 ADDR_149
-ADDR_152
 ADDR_153
-ADDR_157
-ADDR_160
-ADDR_164
-ADDR_165
-ADDR_167
-ADDR_174
-ADDR_192
-ADDR_200
+ADDR_154
+ADDR_156
+ADDR_163
+ADDR_179
+ADDR_187
+ADDR_194
+ADDR_201
+ADDR_204
 ADDR_207
-ADDR_214
-ADDR_217
-ADDR_220
+ADDR_210
+ADDR_212
+ADDR_215
+ADDR_218
+ADDR_221
 ADDR_223
-ADDR_225
-ADDR_228
-ADDR_231
-ADDR_234
-ADDR_236
+ADDR_226
+ADDR_229
+ADDR_232
+ADDR_235
 ADDR_239
-ADDR_242
-ADDR_245
-ADDR_248
+ADDR_243
 ADDR_252
-ADDR_257
+ADDR_254
 ADDR_267
 ADDR_269
-ADDR_284
-ADDR_286
-ADDR_290
-ADDR_293
-ADDR_300
-ADDR_301
-ADDR_305
+ADDR_273
+ADDR_276
+ADDR_282
+ADDR_283
+ADDR_287
 <ClassTemplateSpecializationDeclData>
-ADDR_115
+ADDR_106
 ClassTemplateSpecializationDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 670
@@ -9401,7 +9122,7 @@ basic_ostream
 0
 External
 Default
-ADDR_113
+ADDR_104
 Class
 1
 0
@@ -9410,9 +9131,9 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_307
-ADDR_115
-ADDR_319
+ADDR_288
+ADDR_106
+ADDR_299
 ExplicitInstantiationDeclaration
 2
 Type
@@ -9420,13 +9141,13 @@ ADDR_014
 Type
 ADDR_027
 <Id to Class Map>
-ADDR_115
+ADDR_106
 ClassTemplateSpecializationDecl
 <Visited Children>
-ADDR_113
+ADDR_104
 0
 <TagTypeData>
-ADDR_113
+ADDR_104
 RecordType
 std::ostream
 NONE
@@ -9434,15 +9155,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_115
+None
+
+ADDR_106
 <Id to Class Map>
-ADDR_113
+ADDR_104
 RecordType
 <Visited Children>
-ADDR_320
+ADDR_300
 0
 <TemplateTypeParmTypeData>
-ADDR_320
+ADDR_300
 TemplateTypeParmType
 _Traits
 DEPENDENT
@@ -9453,15 +9176,15 @@ nullptr_type
 0
 0
 0
-ADDR_321
+ADDR_301
 <Id to Class Map>
-ADDR_320
+ADDR_300
 TemplateTypeParmType
 <Visited Children>
-ADDR_321
+ADDR_301
 0
 <TemplateTypeParmDeclData>
-ADDR_321
+ADDR_301
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 375
@@ -9484,18 +9207,18 @@ _Traits
 0
 None
 Default
-ADDR_320
+ADDR_300
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_321
+ADDR_301
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_322
+ADDR_302
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_322
+ADDR_302
 SubstTemplateTypeParmType
 std::char_traits<char>
 NONE
@@ -9503,19 +9226,19 @@ NONE
 0
 0
 ADDR_027
-ADDR_321
+ADDR_301
 ADDR_027
 <Id to Class Map>
-ADDR_322
+ADDR_302
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_323
+ADDR_303
 3
-ADDR_310
-ADDR_312
-ADDR_316
+ADDR_291
+ADDR_293
+ADDR_296
 <TemplateDeclData>
-ADDR_323
+ADDR_303
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 45
@@ -9539,59 +9262,43 @@ basic_ostream
 External
 Default
 2
-ADDR_310
-ADDR_312
-ADDR_316
+ADDR_291
+ADDR_293
+ADDR_296
 <Id to Class Map>
-ADDR_323
+ADDR_303
 ClassTemplateDecl
 <Visited Children>
-ADDR_324
+ADDR_304
 0
 <TemplateSpecializationTypeData>
-ADDR_324
+ADDR_304
 TemplateSpecializationType
 basic_ostream<char, std::char_traits<char>>
 NONE
 0
 0
 0
-ADDR_113
+ADDR_104
+None
+
 0
 nullptr_type
 basic_ostream
-ADDR_323
+ADDR_303
 2
 Type
 ADDR_014
 Type
-ADDR_322
+ADDR_302
 <Id to Class Map>
-ADDR_324
+ADDR_304
 TemplateSpecializationType
 <Visited Children>
-ADDR_325
-0
-<ElaboratedTypeData>
-ADDR_325
-ElaboratedType
-basic_ostream<char, std::char_traits<char>>
-NONE
-0
-0
-0
-ADDR_324
-None
-
-ADDR_324
-<Id to Class Map>
-ADDR_325
-ElaboratedType
-<Visited Children>
-ADDR_326
+ADDR_305
 0
 <ReferenceTypeData>
-ADDR_326
+ADDR_305
 LValueReferenceType
 basic_ostream<char, std::char_traits<char>> &
 NONE
@@ -9599,57 +9306,41 @@ NONE
 0
 0
 nullptr_type
-ADDR_325
+ADDR_304
 <Id to Class Map>
-ADDR_326
+ADDR_305
 LValueReferenceType
 <Visited Children>
-ADDR_327
+ADDR_306
 0
 <TemplateSpecializationTypeData>
-ADDR_327
+ADDR_306
 TemplateSpecializationType
 basic_ostream<char, std::char_traits<char>>
 NONE
 0
 0
 0
-ADDR_113
+ADDR_104
+None
+
 0
 nullptr_type
 basic_ostream
-ADDR_323
+ADDR_303
 2
 Type
 ADDR_014
 Type
-ADDR_322
+ADDR_302
 <Id to Class Map>
-ADDR_327
+ADDR_306
 TemplateSpecializationType
 <Visited Children>
-ADDR_328
-0
-<ElaboratedTypeData>
-ADDR_328
-ElaboratedType
-basic_ostream<char, std::char_traits<char>>
-NONE
-0
-0
-0
-ADDR_327
-None
-
-ADDR_327
-<Id to Class Map>
-ADDR_328
-ElaboratedType
-<Visited Children>
-ADDR_329
+ADDR_307
 0
 <ReferenceTypeData>
-ADDR_329
+ADDR_307
 LValueReferenceType
 basic_ostream<char, std::char_traits<char>> &
 NONE
@@ -9657,15 +9348,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_328
+ADDR_306
 <Id to Class Map>
-ADDR_329
+ADDR_307
 LValueReferenceType
 <Visited Children>
-ADDR_330
+ADDR_308
 0
 <FunctionProtoTypeData>
-ADDR_330
+ADDR_308
 FunctionProtoType
 basic_ostream<char, std::char_traits<char>> &(basic_ostream<char, std::char_traits<char>> &, char)
 NONE
@@ -9681,10 +9372,10 @@ nullptr_type
 0
 0
 C
-ADDR_326
+ADDR_305
 2
 2
-ADDR_329
+ADDR_307
 ADDR_014
 0
 0
@@ -9692,15 +9383,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_330
+ADDR_308
 FunctionProtoType
 <Top Level Types>
-ADDR_330
+ADDR_308
 <Visited Children>
-ADDR_331
+ADDR_309
 0
 <AttributeData>
-ADDR_331
+ADDR_309
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -9708,7 +9399,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -9718,15 +9409,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_331
+ADDR_309
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_331
+ADDR_309
 <Visited Children>
-ADDR_332
+ADDR_310
 0
 <AttributeData>
-ADDR_332
+ADDR_310
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -9734,10 +9425,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -9746,17 +9437,17 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_332
+ADDR_310
 AbiTagAttr
 <Top Level Attributes>
-ADDR_332
+ADDR_310
 <Top Level Types>
-ADDR_330
+ADDR_308
 <Visited Children>
-ADDR_333
+ADDR_311
 0
 <VisibilityAttrData>
-ADDR_333
+ADDR_311
 VisibilityAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -9764,10 +9455,10 @@ VisibilityAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -9777,15 +9468,15 @@ Visibility
 0
 Hidden
 <Id to Class Map>
-ADDR_333
+ADDR_311
 VisibilityAttr
 <Top Level Attributes>
-ADDR_333
+ADDR_311
 <Visited Children>
-ADDR_334
+ADDR_312
 0
 <AttributeData>
-ADDR_334
+ADDR_312
 ExcludeFromExplicitInstantiationAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -9793,7 +9484,7 @@ ExcludeFromExplicitInstantiationAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-449
+253
 72
 <end>
 1
@@ -9803,15 +9494,15 @@ ExcludeFromExplicitInstantiation
 0
 0
 <Id to Class Map>
-ADDR_334
+ADDR_312
 ExcludeFromExplicitInstantiationAttr
 <Top Level Attributes>
-ADDR_334
+ADDR_312
 <Visited Children>
-ADDR_335
+ADDR_313
 0
 <AttributeData>
-ADDR_335
+ADDR_313
 AbiTagAttr
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -9819,10 +9510,10 @@ AbiTagAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 22
 <SYSTEM_INCLUDE>/c++/__config
-547
+369
 73
 1
 AbiTag
@@ -9831,15 +9522,15 @@ AbiTag
 0
 0
 <Id to Class Map>
-ADDR_335
+ADDR_313
 AbiTagAttr
 <Top Level Attributes>
-ADDR_335
+ADDR_313
 <Visited Children>
-ADDR_336
+ADDR_314
 0
 <TemplateSpecializationTypeData>
-ADDR_336
+ADDR_314
 TemplateSpecializationType
 basic_ostream<char, _Traits>
 DEPENDENT
@@ -9847,41 +9538,25 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 basic_ostream
-ADDR_323
+ADDR_303
 2
 Type
 ADDR_014
 Type
-ADDR_320
+ADDR_300
 <Id to Class Map>
-ADDR_336
+ADDR_314
 TemplateSpecializationType
 <Visited Children>
-ADDR_337
-0
-<ElaboratedTypeData>
-ADDR_337
-ElaboratedType
-basic_ostream<char, _Traits>
-DEPENDENT
-0
-0
-0
-ADDR_336
-None
-
-ADDR_336
-<Id to Class Map>
-ADDR_337
-ElaboratedType
-<Visited Children>
-ADDR_338
+ADDR_315
 0
 <ReferenceTypeData>
-ADDR_338
+ADDR_315
 LValueReferenceType
 basic_ostream<char, _Traits> &
 DEPENDENT
@@ -9889,15 +9564,15 @@ DEPENDENT
 0
 0
 nullptr_type
-ADDR_337
+ADDR_314
 <Id to Class Map>
-ADDR_338
+ADDR_315
 LValueReferenceType
 <Visited Children>
-ADDR_339
+ADDR_316
 0
 <TemplateSpecializationTypeData>
-ADDR_339
+ADDR_316
 TemplateSpecializationType
 basic_ostream<char, _Traits>
 DEPENDENT
@@ -9905,41 +9580,25 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 basic_ostream
-ADDR_323
+ADDR_303
 2
 Type
 ADDR_014
 Type
-ADDR_320
+ADDR_300
 <Id to Class Map>
-ADDR_339
+ADDR_316
 TemplateSpecializationType
 <Visited Children>
-ADDR_340
-0
-<ElaboratedTypeData>
-ADDR_340
-ElaboratedType
-basic_ostream<char, _Traits>
-DEPENDENT
-0
-0
-0
-ADDR_339
-None
-
-ADDR_339
-<Id to Class Map>
-ADDR_340
-ElaboratedType
-<Visited Children>
-ADDR_341
+ADDR_317
 0
 <ReferenceTypeData>
-ADDR_341
+ADDR_317
 LValueReferenceType
 basic_ostream<char, _Traits> &
 DEPENDENT
@@ -9947,15 +9606,15 @@ DEPENDENT
 0
 0
 nullptr_type
-ADDR_340
+ADDR_316
 <Id to Class Map>
-ADDR_341
+ADDR_317
 LValueReferenceType
 <Visited Children>
-ADDR_342
+ADDR_318
 0
 <FunctionProtoTypeData>
-ADDR_342
+ADDR_318
 FunctionProtoType
 basic_ostream<char, _Traits> &(basic_ostream<char, _Traits> &, char)
 DEPENDENT
@@ -9971,10 +9630,10 @@ nullptr_type
 0
 0
 C
-ADDR_338
+ADDR_315
 2
 2
-ADDR_341
+ADDR_317
 ADDR_014
 0
 0
@@ -9982,15 +9641,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_342
+ADDR_318
 FunctionProtoType
 <Top Level Types>
-ADDR_342
+ADDR_318
 <Visited Children>
-ADDR_343
+ADDR_319
 0
 <FunctionDeclData>
-ADDR_343
+ADDR_319
 FunctionDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -10000,7 +9659,7 @@ FunctionDecl
 1
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 39
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 378
@@ -10012,9 +9671,9 @@ FunctionDecl
 0
 0
 3
-ADDR_333
-ADDR_334
-ADDR_335
+ADDR_311
+ADDR_312
+ADDR_313
 std::__1
 operator<<
 6
@@ -10022,7 +9681,7 @@ operator<<
 0
 External
 Hidden
-ADDR_342
+ADDR_318
 0
 0
 1
@@ -10033,19 +9692,19 @@ None
 0
 0
 nullptr_decl
-ADDR_343
+ADDR_319
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_343
+ADDR_319
 FunctionDecl
 <Top Level Types>
-ADDR_329
+ADDR_307
 <Visited Children>
-ADDR_344
+ADDR_320
 0
 <ParmVarDeclData>
-ADDR_344
+ADDR_320
 ParmVarDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -10068,7 +9727,7 @@ __os
 0
 None
 Default
-ADDR_329
+ADDR_307
 0
 None
 NONE
@@ -10080,15 +9739,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_344
+ADDR_320
 ParmVarDecl
 <Top Level Types>
 ADDR_014
 <Visited Children>
-ADDR_345
+ADDR_321
 0
 <ParmVarDeclData>
-ADDR_345
+ADDR_321
 ParmVarDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -10123,15 +9782,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_345
+ADDR_321
 ParmVarDecl
 <Visited Children>
-ADDR_346
+ADDR_322
 2
-ADDR_344
-ADDR_345
+ADDR_320
+ADDR_321
 <FunctionDeclData>
-ADDR_346
+ADDR_322
 FunctionDecl
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 376
@@ -10141,7 +9800,7 @@ FunctionDecl
 1
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 39
 <SYSTEM_INCLUDE>/c++/__ostream/basic_ostream.h
 378
@@ -10153,8 +9812,8 @@ FunctionDecl
 0
 0
 2
-ADDR_331
-ADDR_332
+ADDR_309
+ADDR_310
 std::__1
 operator<<
 6
@@ -10162,7 +9821,7 @@ operator<<
 0
 External
 Hidden
-ADDR_330
+ADDR_308
 0
 0
 3
@@ -10173,19 +9832,19 @@ None
 0
 0
 nullptr_decl
-ADDR_346
-ADDR_343
+ADDR_322
+ADDR_319
 1
 Type
 ADDR_027
 <Id to Class Map>
-ADDR_346
+ADDR_322
 FunctionDecl
 <Visited Children>
-ADDR_347
+ADDR_323
 0
 <DeclRefExprData>
-ADDR_347
+ADDR_323
 DeclRefExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10193,21 +9852,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_330
+ADDR_308
 1
 0
 0
 
 0
-ADDR_346
+ADDR_322
 <Id to Class Map>
-ADDR_347
+ADDR_323
 DeclRefExpr
 <Visited Children>
-ADDR_348
+ADDR_324
 0
 <PointerTypeData>
-ADDR_348
+ADDR_324
 PointerType
 basic_ostream<char, std::char_traits<char>> &(*)(basic_ostream<char, std::char_traits<char>> &, char)
 NONE
@@ -10215,18 +9874,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_330
+ADDR_308
 <Id to Class Map>
-ADDR_348
+ADDR_324
 PointerType
 <Top Level Types>
-ADDR_348
+ADDR_324
 <Visited Children>
-ADDR_349
+ADDR_325
 1
-ADDR_347
+ADDR_323
 <ExprData>
-ADDR_349
+ADDR_325
 ImplicitCastExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10234,20 +9893,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_348
+ADDR_324
 0
 0
 0
 <Id to Class Map>
-ADDR_349
+ADDR_325
 ImplicitCastExpr
 <Top Level Types>
-ADDR_224
+ADDR_211
 <Visited Children>
-ADDR_350
+ADDR_326
 0
 <DeclRefExprData>
-ADDR_350
+ADDR_326
 DeclRefExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10255,40 +9914,40 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_224
+ADDR_211
 1
 0
 0
 
 0
-ADDR_225
+ADDR_212
 <Id to Class Map>
-ADDR_350
+ADDR_326
 DeclRefExpr
 <Visited Children>
-ADDR_351
+ADDR_327
 0
 <PointerTypeData>
-ADDR_351
+ADDR_327
 PointerType
-ostream &(*)(int)
+std::ostream &(*)(int)
 NONE
 0
 0
 0
 nullptr_type
-ADDR_224
+ADDR_211
 <Id to Class Map>
-ADDR_351
+ADDR_327
 PointerType
 <Top Level Types>
-ADDR_351
+ADDR_327
 <Visited Children>
-ADDR_352
+ADDR_328
 1
-ADDR_350
+ADDR_326
 <ExprData>
-ADDR_352
+ADDR_328
 ImplicitCastExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10296,58 +9955,42 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_351
+ADDR_327
 0
 0
 0
 <Id to Class Map>
-ADDR_352
+ADDR_328
 ImplicitCastExpr
 <Visited Children>
-ADDR_353
+ADDR_329
 0
 <TemplateSpecializationTypeData>
-ADDR_353
+ADDR_329
 TemplateSpecializationType
 ostream
 NONE
 0
 0
 0
-ADDR_113
+ADDR_104
+None
+
 0
 nullptr_type
 basic_ostream
-ADDR_319
+ADDR_299
 1
 Type
 ADDR_014
 <Id to Class Map>
-ADDR_353
+ADDR_329
 TemplateSpecializationType
 <Visited Children>
-ADDR_354
-0
-<ElaboratedTypeData>
-ADDR_354
-ElaboratedType
-ostream
-NONE
-0
-0
-0
-ADDR_353
-None
-
-ADDR_353
-<Id to Class Map>
-ADDR_354
-ElaboratedType
-<Visited Children>
-ADDR_355
+ADDR_330
 0
 <TypedefNameDeclData>
-ADDR_355
+ADDR_330
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__fwd/ostream.h
 24
@@ -10370,52 +10013,36 @@ ostream
 0
 None
 Default
-ADDR_356
-ADDR_354
+ADDR_331
+ADDR_329
 <Id to Class Map>
-ADDR_355
+ADDR_330
 TypeAliasDecl
 <Visited Children>
-ADDR_356
+ADDR_331
 0
 <TypedefTypeData>
-ADDR_356
+ADDR_331
 TypedefType
-std::ostream
-NONE
-0
-0
-0
-ADDR_354
-ADDR_355
-<Id to Class Map>
-ADDR_356
-TypedefType
-<Visited Children>
-ADDR_357
-0
-<ElaboratedTypeData>
-ADDR_357
-ElaboratedType
 ostream
 NONE
 0
 0
 0
-ADDR_356
+ADDR_329
 None
 
-ADDR_356
+ADDR_330
 <Id to Class Map>
-ADDR_357
-ElaboratedType
+ADDR_331
+TypedefType
 <Top Level Types>
-ADDR_357
+ADDR_331
 <Visited Children>
-ADDR_358
+ADDR_332
 0
 <VisibilityAttrData>
-ADDR_358
+ADDR_332
 VisibilityAttr
 <SYSTEM_INCLUDE>/c++/iostream
 57
@@ -10423,10 +10050,10 @@ VisibilityAttr
 <end>
 1
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 54
 <SYSTEM_INCLUDE>/c++/__config
-422
+226
 72
 1
 Visibility
@@ -10436,17 +10063,17 @@ Visibility
 0
 Default
 <Id to Class Map>
-ADDR_358
+ADDR_332
 VisibilityAttr
 <Top Level Attributes>
-ADDR_358
+ADDR_332
 <Top Level Types>
-ADDR_357
+ADDR_331
 <Visited Children>
-ADDR_359
+ADDR_333
 0
 <VarDeclData>
-ADDR_359
+ADDR_333
 VarDecl
 <SYSTEM_INCLUDE>/c++/iostream
 57
@@ -10462,7 +10089,7 @@ VarDecl
 0
 0
 1
-ADDR_358
+ADDR_332
 std
 cout
 0
@@ -10470,7 +10097,7 @@ cout
 0
 External
 Default
-ADDR_357
+ADDR_331
 0
 Extern
 NONE
@@ -10481,13 +10108,13 @@ CINIT
 0
 1
 <Id to Class Map>
-ADDR_359
+ADDR_333
 VarDecl
 <Visited Children>
-ADDR_360
+ADDR_334
 0
 <DeclRefExprData>
-ADDR_360
+ADDR_334
 DeclRefExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10497,23 +10124,23 @@ DeclRefExpr
 10
 0
 0
-ADDR_357
+ADDR_331
 1
 0
 0
 std::
 0
-ADDR_359
+ADDR_333
 <Id to Class Map>
-ADDR_360
+ADDR_334
 DeclRefExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_361
+ADDR_335
 0
 <DeclRefExprData>
-ADDR_361
+ADDR_335
 DeclRefExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10531,16 +10158,16 @@ fbz::
 0
 ADDR_004
 <Id to Class Map>
-ADDR_361
+ADDR_335
 DeclRefExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_362
+ADDR_336
 1
-ADDR_361
+ADDR_335
 <ExprData>
-ADDR_362
+ADDR_336
 ImplicitCastExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10555,18 +10182,18 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_362
+ADDR_336
 ImplicitCastExpr
 <Top Level Types>
-ADDR_144
+ADDR_134
 <Visited Children>
-ADDR_363
+ADDR_337
 3
-ADDR_352
-ADDR_360
-ADDR_362
+ADDR_328
+ADDR_334
+ADDR_336
 <CallExprData>
-ADDR_363
+ADDR_337
 CXXOperatorCallExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10576,21 +10203,21 @@ CXXOperatorCallExpr
 23
 0
 0
-ADDR_144
+ADDR_134
 1
 0
 0
-ADDR_225
+ADDR_212
 <Id to Class Map>
-ADDR_363
+ADDR_337
 CXXOperatorCallExpr
 <Top Level Types>
 ADDR_014
 <Visited Children>
-ADDR_364
+ADDR_338
 0
 <CharacterLiteralData>
-ADDR_364
+ADDR_338
 CharacterLiteral
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10608,18 +10235,18 @@ ADDR_014
 10
 ASCII
 <Id to Class Map>
-ADDR_364
+ADDR_338
 CharacterLiteral
 <Top Level Types>
-ADDR_325
+ADDR_304
 <Visited Children>
-ADDR_365
+ADDR_339
 3
-ADDR_349
-ADDR_363
-ADDR_364
+ADDR_325
+ADDR_337
+ADDR_338
 <CallExprData>
-ADDR_365
+ADDR_339
 CXXOperatorCallExpr
 <TEST_DIR>/namespacealias.cpp
 18
@@ -10629,20 +10256,20 @@ CXXOperatorCallExpr
 30
 0
 0
-ADDR_325
+ADDR_304
 1
 0
 0
-ADDR_346
+ADDR_322
 <Id to Class Map>
-ADDR_365
+ADDR_339
 CXXOperatorCallExpr
 <Visited Children>
-ADDR_366
+ADDR_340
 1
-ADDR_365
+ADDR_339
 <StmtData>
-ADDR_366
+ADDR_340
 CompoundStmt
 <TEST_DIR>/namespacealias.cpp
 17
@@ -10653,12 +10280,12 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_366
+ADDR_340
 CompoundStmt
 <Visited Children>
 ADDR_009
 1
-ADDR_366
+ADDR_340
 <FunctionDeclData>
 ADDR_009
 FunctionDecl

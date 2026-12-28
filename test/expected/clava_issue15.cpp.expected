@@ -517,13 +517,28 @@ unsigned long
 <Id to Class Map>
 ADDR_019
 BuiltinType
-<Top Level Types>
-ADDR_019
 <Visited Children>
 ADDR_020
 0
-<UnaryExprOrTypeTraitExprData>
+<TypeData>
 ADDR_020
+PredefinedSugarType
+__size_t
+NONE
+0
+0
+0
+ADDR_019
+<Id to Class Map>
+ADDR_020
+PredefinedSugarType
+<Top Level Types>
+ADDR_020
+<Visited Children>
+ADDR_021
+0
+<UnaryExprOrTypeTraitExprData>
+ADDR_021
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -533,7 +548,7 @@ UnaryExprOrTypeTraitExpr
 40
 0
 0
-ADDR_019
+ADDR_020
 0
 0
 0
@@ -544,15 +559,15 @@ ADDR_002
 sizeof(long long)
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_020
+ADDR_021
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
-ADDR_019
+ADDR_020
 <Visited Children>
-ADDR_021
+ADDR_022
 0
 <UnaryExprOrTypeTraitExprData>
-ADDR_021
+ADDR_022
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -562,7 +577,7 @@ UnaryExprOrTypeTraitExpr
 54
 0
 0
-ADDR_019
+ADDR_020
 0
 0
 0
@@ -573,17 +588,17 @@ ADDR_012
 sizeof(int)
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_021
+ADDR_022
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
-ADDR_019
-<Visited Children>
-ADDR_022
-2
 ADDR_020
+<Visited Children>
+ADDR_023
+2
 ADDR_021
-<BinaryOperatorData>
 ADDR_022
+<BinaryOperatorData>
+ADDR_023
 BinaryOperator
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -593,21 +608,21 @@ BinaryOperator
 54
 0
 0
-ADDR_019
+ADDR_020
 0
 0
 0
 Div
 <Id to Class Map>
-ADDR_022
+ADDR_023
 BinaryOperator
 <Top Level Types>
 ADDR_012
 <Visited Children>
-ADDR_023
+ADDR_024
 0
 <IntegerLiteralData>
-ADDR_023
+ADDR_024
 IntegerLiteral
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -624,18 +639,18 @@ ADDR_012
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_023
+ADDR_024
 IntegerLiteral
 <Visited Children>
-ADDR_024
+ADDR_025
 5
 ADDR_016
 ADDR_017
 ADDR_018
-ADDR_022
 ADDR_023
-<GCCAsmStmtData>
 ADDR_024
+<GCCAsmStmtData>
+ADDR_025
 GCCAsmStmt
 <TEST_DIR>/clava_issue15.cpp
 12
@@ -659,21 +674,21 @@ ADDR_017
 3
 ADDR_018
 a
-ADDR_022
-0
 ADDR_023
+0
+ADDR_024
 1
 cld; rep; stosq
 <Id to Class Map>
-ADDR_024
+ADDR_025
 GCCAsmStmt
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_025
+ADDR_026
 0
 <DeclRefExprData>
-ADDR_025
+ADDR_026
 DeclRefExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -689,16 +704,16 @@ ADDR_004
 0
 ADDR_005
 <Id to Class Map>
-ADDR_025
+ADDR_026
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_026
+ADDR_027
 1
-ADDR_025
-<ExprData>
 ADDR_026
+<ExprData>
+ADDR_027
 ImplicitCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -711,16 +726,16 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_026
+ADDR_027
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_027
+ADDR_028
 1
-ADDR_026
-<ExprData>
 ADDR_027
+<ExprData>
+ADDR_028
 ImplicitCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -733,16 +748,16 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_027
+ADDR_028
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_028
+ADDR_029
 1
-ADDR_027
-<ExplicitCastExprData>
 ADDR_028
+<ExplicitCastExprData>
+ADDR_029
 CStyleCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -759,16 +774,16 @@ ADDR_002
 NoOp
 ADDR_002
 <Id to Class Map>
-ADDR_028
+ADDR_029
 CStyleCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_029
+ADDR_030
 1
-ADDR_028
-<ExprData>
 ADDR_029
+<ExprData>
+ADDR_030
 ParenExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -783,15 +798,15 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_029
+ADDR_030
 ParenExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_030
+ADDR_031
 0
 <DeclRefExprData>
-ADDR_030
+ADDR_031
 DeclRefExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -807,16 +822,16 @@ ADDR_004
 0
 ADDR_006
 <Id to Class Map>
-ADDR_030
+ADDR_031
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_031
+ADDR_032
 1
-ADDR_030
-<ExprData>
 ADDR_031
+<ExprData>
+ADDR_032
 ImplicitCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -829,16 +844,16 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_031
+ADDR_032
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_032
+ADDR_033
 1
-ADDR_031
-<ExprData>
 ADDR_032
+<ExprData>
+ADDR_033
 ImplicitCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -851,16 +866,16 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_032
+ADDR_033
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_033
+ADDR_034
 1
-ADDR_032
-<ExplicitCastExprData>
 ADDR_033
+<ExplicitCastExprData>
+ADDR_034
 CStyleCastExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -877,16 +892,16 @@ ADDR_002
 NoOp
 ADDR_002
 <Id to Class Map>
-ADDR_033
+ADDR_034
 CStyleCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_034
+ADDR_035
 1
-ADDR_033
-<ExprData>
 ADDR_034
+<ExprData>
+ADDR_035
 ParenExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -901,15 +916,15 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_034
+ADDR_035
 ParenExpr
 <Top Level Types>
 ADDR_012
 <Visited Children>
-ADDR_035
+ADDR_036
 0
 <IntegerLiteralData>
-ADDR_035
+ADDR_036
 IntegerLiteral
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -926,17 +941,17 @@ ADDR_012
 %CLAVA_SOURCE_END%
 32
 <Id to Class Map>
-ADDR_035
+ADDR_036
 IntegerLiteral
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_036
+ADDR_037
 2
-ADDR_034
 ADDR_035
-<BinaryOperatorData>
 ADDR_036
+<BinaryOperatorData>
+ADDR_037
 BinaryOperator
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -952,16 +967,16 @@ ADDR_002
 0
 Shl
 <Id to Class Map>
-ADDR_036
+ADDR_037
 BinaryOperator
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_037
+ADDR_038
 1
-ADDR_036
-<ExprData>
 ADDR_037
+<ExprData>
+ADDR_038
 ParenExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -976,17 +991,17 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_037
+ADDR_038
 ParenExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_038
+ADDR_039
 2
-ADDR_029
-ADDR_037
-<BinaryOperatorData>
+ADDR_030
 ADDR_038
+<BinaryOperatorData>
+ADDR_039
 BinaryOperator
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -1002,16 +1017,16 @@ ADDR_002
 0
 Or
 <Id to Class Map>
-ADDR_038
+ADDR_039
 BinaryOperator
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_039
+ADDR_040
 1
-ADDR_038
-<ExprData>
 ADDR_039
+<ExprData>
+ADDR_040
 ParenExpr
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -1026,14 +1041,14 @@ ADDR_002
 0
 0
 <Id to Class Map>
-ADDR_039
+ADDR_040
 ParenExpr
 <Visited Children>
-ADDR_040
+ADDR_041
 1
-ADDR_039
-<StmtData>
 ADDR_040
+<StmtData>
+ADDR_041
 ReturnStmt
 <TEST_DIR>/clava_issue15.cpp
 17
@@ -1044,19 +1059,19 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_040
+ADDR_041
 ReturnStmt
 <Visited Children>
-ADDR_041
+ADDR_042
 6
 ADDR_007
 ADDR_010
 ADDR_011
 ADDR_015
-ADDR_024
-ADDR_040
-<StmtData>
+ADDR_025
 ADDR_041
+<StmtData>
+ADDR_042
 CompoundStmt
 <TEST_DIR>/clava_issue15.cpp
 3
@@ -1067,12 +1082,12 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_041
+ADDR_042
 CompoundStmt
 <Visited Children>
 ADDR_001
 1
-ADDR_041
+ADDR_042
 <FunctionDeclData>
 ADDR_001
 FunctionDecl
@@ -1115,10 +1130,10 @@ nullptr_decl
 ADDR_001
 FunctionDecl
 <Visited Children>
-ADDR_042
+ADDR_043
 0
 <BuiltinTypeData>
-ADDR_042
+ADDR_043
 BuiltinType
 char
 NONE
@@ -1129,13 +1144,13 @@ nullptr_type
 Char_S
 char
 <Id to Class Map>
-ADDR_042
+ADDR_043
 BuiltinType
 <Visited Children>
-ADDR_043
+ADDR_044
 0
 <QualTypeData>
-ADDR_043
+ADDR_044
 QualType
 const char
 NONE
@@ -1147,15 +1162,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_042
-<Id to Class Map>
 ADDR_043
+<Id to Class Map>
+ADDR_044
 QualType
 <Visited Children>
-ADDR_044
+ADDR_045
 0
 <ConstantArrayTypeData>
-ADDR_044
+ADDR_045
 ConstantArrayType
 const char[6]
 NONE
@@ -1165,18 +1180,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 6
 <Id to Class Map>
-ADDR_044
+ADDR_045
 ConstantArrayType
 <Top Level Types>
-ADDR_044
-<Visited Children>
 ADDR_045
+<Visited Children>
+ADDR_046
 0
 <StringLiteralData>
-ADDR_045
+ADDR_046
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 5
@@ -1184,7 +1199,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_044
+ADDR_045
 1
 0
 0
@@ -1201,13 +1216,13 @@ ORDINARY
 115
 99
 <Id to Class Map>
-ADDR_045
+ADDR_046
 StringLiteral
 <Visited Children>
-ADDR_046
+ADDR_047
 0
 <ConstantArrayTypeData>
-ADDR_046
+ADDR_047
 ConstantArrayType
 const char[3]
 NONE
@@ -1217,18 +1232,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 3
 <Id to Class Map>
-ADDR_046
+ADDR_047
 ConstantArrayType
 <Top Level Types>
-ADDR_046
-<Visited Children>
 ADDR_047
+<Visited Children>
+ADDR_048
 0
 <StringLiteralData>
-ADDR_047
+ADDR_048
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 5
@@ -1236,7 +1251,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_046
+ADDR_047
 1
 0
 0
@@ -1250,15 +1265,15 @@ ORDINARY
 61
 97
 <Id to Class Map>
-ADDR_047
+ADDR_048
 StringLiteral
 <Top Level Types>
-ADDR_046
+ADDR_047
 <Visited Children>
-ADDR_048
+ADDR_049
 0
 <StringLiteralData>
-ADDR_048
+ADDR_049
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 5
@@ -1266,7 +1281,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_046
+ADDR_047
 1
 0
 0
@@ -1280,13 +1295,13 @@ ORDINARY
 61
 100
 <Id to Class Map>
-ADDR_048
+ADDR_049
 StringLiteral
 <Visited Children>
-ADDR_049
+ADDR_050
 0
 <ConstantArrayTypeData>
-ADDR_049
+ADDR_050
 ConstantArrayType
 const char[47]
 NONE
@@ -1296,18 +1311,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 47
 <Id to Class Map>
-ADDR_049
+ADDR_050
 ConstantArrayType
 <Top Level Types>
-ADDR_049
-<Visited Children>
 ADDR_050
+<Visited Children>
+ADDR_051
 0
 <StringLiteralData>
-ADDR_050
+ADDR_051
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 7
@@ -1317,7 +1332,7 @@ StringLiteral
 17
 0
 0
-ADDR_049
+ADDR_050
 1
 0
 0
@@ -1377,13 +1392,13 @@ ORDINARY
 120
 59
 <Id to Class Map>
-ADDR_050
+ADDR_051
 StringLiteral
 <Visited Children>
-ADDR_051
+ADDR_052
 0
 <ConstantArrayTypeData>
-ADDR_051
+ADDR_052
 ConstantArrayType
 const char[16]
 NONE
@@ -1393,18 +1408,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 16
 <Id to Class Map>
-ADDR_051
+ADDR_052
 ConstantArrayType
 <Top Level Types>
-ADDR_051
-<Visited Children>
 ADDR_052
+<Visited Children>
+ADDR_053
 0
 <StringLiteralData>
-ADDR_052
+ADDR_053
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 12
@@ -1412,7 +1427,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_051
+ADDR_052
 1
 0
 0
@@ -1439,13 +1454,13 @@ ORDINARY
 115
 113
 <Id to Class Map>
-ADDR_052
+ADDR_053
 StringLiteral
 <Visited Children>
-ADDR_053
+ADDR_054
 0
 <ConstantArrayTypeData>
-ADDR_053
+ADDR_054
 ConstantArrayType
 const char[2]
 NONE
@@ -1455,18 +1470,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 2
 <Id to Class Map>
-ADDR_053
+ADDR_054
 ConstantArrayType
 <Top Level Types>
-ADDR_053
-<Visited Children>
 ADDR_054
+<Visited Children>
+ADDR_055
 0
 <StringLiteralData>
-ADDR_054
+ADDR_055
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -1474,7 +1489,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_053
+ADDR_054
 1
 0
 0
@@ -1487,15 +1502,15 @@ ORDINARY
 1
 97
 <Id to Class Map>
-ADDR_054
+ADDR_055
 StringLiteral
 <Top Level Types>
-ADDR_053
+ADDR_054
 <Visited Children>
-ADDR_055
+ADDR_056
 0
 <StringLiteralData>
-ADDR_055
+ADDR_056
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -1503,7 +1518,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_053
+ADDR_054
 1
 0
 0
@@ -1516,15 +1531,15 @@ ORDINARY
 1
 48
 <Id to Class Map>
-ADDR_055
+ADDR_056
 StringLiteral
 <Top Level Types>
-ADDR_053
+ADDR_054
 <Visited Children>
-ADDR_056
+ADDR_057
 0
 <StringLiteralData>
-ADDR_056
+ADDR_057
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 14
@@ -1532,7 +1547,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_053
+ADDR_054
 1
 0
 0
@@ -1545,15 +1560,15 @@ ORDINARY
 1
 49
 <Id to Class Map>
-ADDR_056
+ADDR_057
 StringLiteral
 <Top Level Types>
-ADDR_046
+ADDR_047
 <Visited Children>
-ADDR_057
+ADDR_058
 0
 <StringLiteralData>
-ADDR_057
+ADDR_058
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 13
@@ -1561,7 +1576,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_046
+ADDR_047
 1
 0
 0
@@ -1575,15 +1590,15 @@ ORDINARY
 61
 99
 <Id to Class Map>
-ADDR_057
+ADDR_058
 StringLiteral
 <Top Level Types>
-ADDR_046
+ADDR_047
 <Visited Children>
-ADDR_058
+ADDR_059
 0
 <StringLiteralData>
-ADDR_058
+ADDR_059
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 13
@@ -1591,7 +1606,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_046
+ADDR_047
 1
 0
 0
@@ -1605,13 +1620,13 @@ ORDINARY
 61
 68
 <Id to Class Map>
-ADDR_058
+ADDR_059
 StringLiteral
 <Visited Children>
-ADDR_059
+ADDR_060
 0
 <ConstantArrayTypeData>
-ADDR_059
+ADDR_060
 ConstantArrayType
 const char[7]
 NONE
@@ -1621,18 +1636,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_043
+ADDR_044
 7
 <Id to Class Map>
-ADDR_059
+ADDR_060
 ConstantArrayType
 <Top Level Types>
-ADDR_059
-<Visited Children>
 ADDR_060
+<Visited Children>
+ADDR_061
 0
 <StringLiteralData>
-ADDR_060
+ADDR_061
 StringLiteral
 <TEST_DIR>/clava_issue15.cpp
 15
@@ -1640,7 +1655,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_059
+ADDR_060
 1
 0
 0
@@ -1658,5 +1673,5 @@ ORDINARY
 114
 121
 <Id to Class Map>
-ADDR_060
+ADDR_061
 StringLiteral

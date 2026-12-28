@@ -1,7 +1,7 @@
 #include "ResourceDir.h"
 
 #include <clang/Basic/Version.h>
-#include <clang/Driver/Driver.h>
+#include <clang/Options/OptionUtils.h>
 #include <llvm/ADT/STLExtras.h>
 #include <llvm/ADT/SmallString.h>
 #include <llvm/Support/FileSystem.h>
@@ -37,7 +37,7 @@ constexpr const char *CLANG_PATHS[] = {
 // headers. Uses Clang's own rule, which puts this dumper's major version in
 // the path, so a Clang of another major version never matches.
 std::optional<std::string> resourceDirOf(llvm::StringRef clangPath) {
-  auto dir = clang::driver::Driver::GetResourcesPath(clangPath);
+  auto dir = clang::GetResourcesPath(clangPath);
   llvm::SmallString<256> header(dir);
   llvm::sys::path::append(header, "include", "stddef.h");
   if (!llvm::sys::fs::exists(header)) {
@@ -47,7 +47,7 @@ std::optional<std::string> resourceDirOf(llvm::StringRef clangPath) {
 }
 
 // Clang derives its resource directory from the real path of its binary, not
-// from a symlink such as /usr/bin/clang-21
+// from a symlink such as /usr/bin/clang-22
 std::optional<std::string> resourceDirOfProgram(llvm::StringRef name) {
   auto found = llvm::sys::findProgramByName(name);
   llvm::SmallString<256> real;
@@ -77,7 +77,7 @@ std::optional<std::string> findFallbackResourceDir() {
   }
 
   llvm::errs() << "clang-dumper: warning: Clang resource directory '"
-               << clang::driver::Driver::GetResourcesPath(self)
+               << clang::GetResourcesPath(self)
                << "' does not exist and no Clang " CLANG_VERSION_MAJOR_STRING
                   " installation was found; install one or pass"
                   " '-resource-dir=<dir>'\n";

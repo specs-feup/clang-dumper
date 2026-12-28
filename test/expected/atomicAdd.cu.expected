@@ -37,7 +37,7 @@ warning: argument unused during compilation: '--no-cuda-version-check' [-Wunused
 <Includes>
 
 __clang_cuda_runtime_wrapper.h
-919
+925
 0
 <Includes>
 <TEST_DIR>/atomicAdd.cu
@@ -204,8 +204,26 @@ ADDR_004
 <Visited Children>
 ADDR_008
 0
-<MSPropertyDeclData>
+<TagTypeData>
 ADDR_008
+RecordType
+__cuda_builtin_blockDim_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_009
+<Id to Class Map>
+ADDR_008
+RecordType
+<Visited Children>
+ADDR_010
+0
+<MSPropertyDeclData>
+ADDR_010
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 79
@@ -234,18 +252,18 @@ x
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_x
 <NO_VALUE>
 <Id to Class Map>
-ADDR_008
+ADDR_010
 MSPropertyDecl
 <Visited Children>
-ADDR_010
+ADDR_012
 0
 <AttributeData>
-ADDR_010
+ADDR_012
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 79
@@ -265,15 +283,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_010
+ADDR_012
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_010
+ADDR_012
 <Visited Children>
-ADDR_011
+ADDR_013
 0
 <AttributeData>
-ADDR_011
+ADDR_013
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 79
@@ -293,15 +311,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_011
+ADDR_013
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_011
+ADDR_013
 <Visited Children>
-ADDR_009
+ADDR_011
 0
 <BuiltinTypeData>
-ADDR_009
+ADDR_011
 BuiltinType
 unsigned int
 NONE
@@ -312,13 +330,13 @@ nullptr_type
 UInt
 unsigned int
 <Id to Class Map>
-ADDR_009
+ADDR_011
 BuiltinType
 <Visited Children>
-ADDR_012
+ADDR_014
 0
 <FunctionProtoTypeData>
-ADDR_012
+ADDR_014
 FunctionProtoType
 unsigned int ()
 NONE
@@ -334,7 +352,7 @@ nullptr_type
 0
 0
 C
-ADDR_009
+ADDR_011
 0
 0
 0
@@ -343,15 +361,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_012
+ADDR_014
 FunctionProtoType
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_013
+ADDR_015
 0
 <CXXMethodDeclData>
-ADDR_013
+ADDR_015
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 79
@@ -373,8 +391,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_010
-ADDR_011
+ADDR_012
+ADDR_013
 __cuda_builtin_blockDim_t
 __fetch_builtin_x
 0
@@ -382,7 +400,7 @@ __fetch_builtin_x
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -393,10 +411,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_013
+ADDR_015
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 1
 0
@@ -410,13 +428,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_013
+ADDR_015
 CXXMethodDecl
 <Visited Children>
-ADDR_015
+ADDR_016
 0
 <MSPropertyDeclData>
-ADDR_015
+ADDR_016
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 80
@@ -445,18 +463,18 @@ y
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_y
 <NO_VALUE>
 <Id to Class Map>
-ADDR_015
+ADDR_016
 MSPropertyDecl
 <Visited Children>
-ADDR_016
+ADDR_017
 0
 <AttributeData>
-ADDR_016
+ADDR_017
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 80
@@ -476,15 +494,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_016
+ADDR_017
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_016
-<Visited Children>
 ADDR_017
+<Visited Children>
+ADDR_018
 0
 <AttributeData>
-ADDR_017
+ADDR_018
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 80
@@ -504,17 +522,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_017
+ADDR_018
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_017
-<Top Level Types>
-ADDR_012
-<Visited Children>
 ADDR_018
+<Top Level Types>
+ADDR_014
+<Visited Children>
+ADDR_019
 0
 <CXXMethodDeclData>
-ADDR_018
+ADDR_019
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 80
@@ -536,8 +554,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_016
 ADDR_017
+ADDR_018
 __cuda_builtin_blockDim_t
 __fetch_builtin_y
 0
@@ -545,7 +563,7 @@ __fetch_builtin_y
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -556,10 +574,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_018
+ADDR_019
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 1
 0
@@ -573,13 +591,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_018
+ADDR_019
 CXXMethodDecl
 <Visited Children>
-ADDR_019
+ADDR_020
 0
 <MSPropertyDeclData>
-ADDR_019
+ADDR_020
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 81
@@ -608,18 +626,18 @@ z
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_z
 <NO_VALUE>
 <Id to Class Map>
-ADDR_019
+ADDR_020
 MSPropertyDecl
 <Visited Children>
-ADDR_020
+ADDR_021
 0
 <AttributeData>
-ADDR_020
+ADDR_021
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 81
@@ -639,15 +657,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_020
+ADDR_021
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_020
-<Visited Children>
 ADDR_021
+<Visited Children>
+ADDR_022
 0
 <AttributeData>
-ADDR_021
+ADDR_022
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 81
@@ -667,17 +685,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_021
+ADDR_022
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_021
-<Top Level Types>
-ADDR_012
-<Visited Children>
 ADDR_022
+<Top Level Types>
+ADDR_014
+<Visited Children>
+ADDR_023
 0
 <CXXMethodDeclData>
-ADDR_022
+ADDR_023
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 81
@@ -699,8 +717,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_020
 ADDR_021
+ADDR_022
 __cuda_builtin_blockDim_t
 __fetch_builtin_z
 0
@@ -708,7 +726,7 @@ __fetch_builtin_z
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -719,10 +737,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_022
+ADDR_023
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 1
 0
@@ -736,13 +754,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_022
+ADDR_023
 CXXMethodDecl
 <Visited Children>
-ADDR_023
+ADDR_024
 0
 <AttributeData>
-ADDR_023
+ADDR_024
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 84
@@ -756,15 +774,33 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_024
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_023
-<Visited Children>
 ADDR_024
+<Visited Children>
+ADDR_025
+0
+<TagTypeData>
+ADDR_025
+RecordType
+dim3
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_026
+<Id to Class Map>
+ADDR_025
+RecordType
+<Visited Children>
+ADDR_026
 0
 <CXXRecordDeclData>
-ADDR_024
+ADDR_026
 CXXRecordDecl
 <SYSTEM_INCLUDE>/vector_types.h
 418
@@ -792,15 +828,15 @@ Struct
 1
 0
 0
-ADDR_024
+ADDR_026
 <Id to Class Map>
-ADDR_024
+ADDR_026
 CXXRecordDecl
 <Visited Children>
-ADDR_025
+ADDR_027
 0
 <TagTypeData>
-ADDR_025
+ADDR_027
 RecordType
 dim3
 NONE
@@ -808,33 +844,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_024
-<Id to Class Map>
-ADDR_025
-RecordType
-<Visited Children>
-ADDR_026
-0
-<ElaboratedTypeData>
-ADDR_026
-ElaboratedType
-dim3
-NONE
-0
-0
-0
-ADDR_025
 None
 
-ADDR_025
-<Id to Class Map>
 ADDR_026
-ElaboratedType
-<Visited Children>
+<Id to Class Map>
 ADDR_027
+RecordType
+<Visited Children>
+ADDR_028
 0
 <FunctionProtoTypeData>
-ADDR_027
+ADDR_028
 FunctionProtoType
 dim3 () const
 NONE
@@ -850,7 +870,7 @@ nullptr_type
 0
 0
 C
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -859,15 +879,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_027
+ADDR_028
 FunctionProtoType
 <Top Level Types>
-ADDR_027
-<Visited Children>
 ADDR_028
+<Visited Children>
+ADDR_029
 0
 <QualTypeData>
-ADDR_028
+ADDR_029
 QualType
 const __cuda_builtin_blockDim_t
 NONE
@@ -879,9 +899,9 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_029
+ADDR_008
 <Id to Class Map>
-ADDR_028
+ADDR_029
 QualType
 <Visited Children>
 ADDR_030
@@ -895,7 +915,7 @@ NONE
 0
 0
 nullptr_type
-ADDR_028
+ADDR_029
 <Id to Class Map>
 ADDR_030
 PointerType
@@ -919,7 +939,7 @@ CXXConversionDecl
 0
 0
 1
-ADDR_023
+ADDR_024
 __cuda_builtin_blockDim_t
 operator dim3
 5
@@ -927,7 +947,7 @@ operator dim3
 1
 External
 Default
-ADDR_027
+ADDR_028
 0
 0
 0
@@ -941,7 +961,7 @@ nullptr_decl
 ADDR_031
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -951,12 +971,12 @@ ADDR_014
 0
 0
 ADDR_030
-ADDR_028
+ADDR_029
 0
 0
 0
 0
-ADDR_026
+ADDR_027
 <Id to Class Map>
 ADDR_031
 CXXConversionDecl
@@ -985,8 +1005,26 @@ ADDR_032
 <Visited Children>
 ADDR_033
 0
-<CXXRecordDeclData>
+<TagTypeData>
 ADDR_033
+RecordType
+uint3
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_034
+<Id to Class Map>
+ADDR_033
+RecordType
+<Visited Children>
+ADDR_034
+0
+<CXXRecordDeclData>
+ADDR_034
 CXXRecordDecl
 <SYSTEM_INCLUDE>/vector_types.h
 192
@@ -1009,20 +1047,20 @@ uint3
 0
 External
 Default
-ADDR_034
+ADDR_033
 Struct
 1
 0
 0
-ADDR_033
+ADDR_034
 <Id to Class Map>
-ADDR_033
+ADDR_034
 CXXRecordDecl
 <Visited Children>
-ADDR_034
+ADDR_035
 0
 <TagTypeData>
-ADDR_034
+ADDR_035
 RecordType
 uint3
 NONE
@@ -1030,28 +1068,12 @@ NONE
 0
 0
 nullptr_type
-ADDR_033
-<Id to Class Map>
-ADDR_034
-RecordType
-<Visited Children>
-ADDR_035
-0
-<ElaboratedTypeData>
-ADDR_035
-ElaboratedType
-uint3
-NONE
-0
-0
-0
-ADDR_034
 None
 
 ADDR_034
 <Id to Class Map>
 ADDR_035
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_036
 0
@@ -1127,7 +1149,7 @@ nullptr_decl
 ADDR_037
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -1137,7 +1159,7 @@ ADDR_014
 0
 0
 ADDR_030
-ADDR_028
+ADDR_029
 0
 0
 0
@@ -1243,7 +1265,7 @@ NONE
 0
 0
 nullptr_type
-ADDR_029
+ADDR_008
 <Id to Class Map>
 ADDR_041
 PointerType
@@ -1295,7 +1317,7 @@ nullptr_decl
 ADDR_042
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -1305,7 +1327,7 @@ ADDR_014
 0
 0
 ADDR_041
-ADDR_029
+ADDR_008
 0
 0
 0
@@ -1348,8 +1370,46 @@ ADDR_043
 <Visited Children>
 ADDR_044
 0
-<ReferenceTypeData>
+<TagTypeData>
 ADDR_044
+RecordType
+__cuda_builtin_blockDim_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_009
+<Id to Class Map>
+ADDR_044
+RecordType
+<Visited Children>
+ADDR_045
+0
+<QualTypeData>
+ADDR_045
+QualType
+const __cuda_builtin_blockDim_t
+NONE
+0
+0
+0
+nullptr_type
+1
+CONST
+NONE
+0
+ADDR_044
+<Id to Class Map>
+ADDR_045
+QualType
+<Visited Children>
+ADDR_046
+0
+<ReferenceTypeData>
+ADDR_046
 LValueReferenceType
 const __cuda_builtin_blockDim_t &
 NONE
@@ -1359,13 +1419,13 @@ NONE
 nullptr_type
 ADDR_045
 <Id to Class Map>
-ADDR_044
+ADDR_046
 LValueReferenceType
 <Visited Children>
-ADDR_046
+ADDR_047
 0
 <FunctionProtoTypeData>
-ADDR_046
+ADDR_047
 FunctionProtoType
 void (const __cuda_builtin_blockDim_t &)
 NONE
@@ -1384,22 +1444,22 @@ C
 ADDR_003
 1
 1
-ADDR_044
+ADDR_046
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_046
+ADDR_047
 FunctionProtoType
 <Top Level Types>
-ADDR_046
-<Visited Children>
 ADDR_047
+<Visited Children>
+ADDR_048
 0
 <CXXConstructorDeclData>
-ADDR_047
+ADDR_048
 CXXConstructorDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 88
@@ -1429,7 +1489,7 @@ __cuda_builtin_blockDim_t
 1
 External
 Default
-ADDR_046
+ADDR_047
 0
 0
 0
@@ -1440,10 +1500,10 @@ None
 1
 0
 nullptr_decl
-ADDR_047
+ADDR_048
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -1453,7 +1513,7 @@ ADDR_014
 0
 0
 ADDR_041
-ADDR_029
+ADDR_008
 0
 0
 0
@@ -1463,13 +1523,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_047
+ADDR_048
 CXXConstructorDecl
 <Visited Children>
-ADDR_048
+ADDR_049
 0
 <AttributeData>
-ADDR_048
+ADDR_049
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 88
@@ -1489,15 +1549,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_048
+ADDR_049
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_048
-<Visited Children>
 ADDR_049
+<Visited Children>
+ADDR_050
 0
 <FunctionProtoTypeData>
-ADDR_049
+ADDR_050
 FunctionProtoType
 void (const __cuda_builtin_blockDim_t &) const
 NONE
@@ -1516,22 +1576,22 @@ C
 ADDR_003
 1
 1
-ADDR_044
+ADDR_046
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_049
+ADDR_050
 FunctionProtoType
 <Top Level Types>
-ADDR_049
-<Visited Children>
 ADDR_050
+<Visited Children>
+ADDR_051
 0
 <CXXMethodDeclData>
-ADDR_050
+ADDR_051
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 88
@@ -1553,7 +1613,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_048
+ADDR_049
 __cuda_builtin_blockDim_t
 operator=
 6
@@ -1561,7 +1621,7 @@ operator=
 1
 External
 Default
-ADDR_049
+ADDR_050
 0
 0
 0
@@ -1572,10 +1632,10 @@ None
 1
 0
 nullptr_decl
-ADDR_050
+ADDR_051
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -1585,17 +1645,17 @@ ADDR_014
 1
 0
 ADDR_030
-ADDR_028
+ADDR_029
 0
 0
 <Id to Class Map>
-ADDR_050
+ADDR_051
 CXXMethodDecl
 <Visited Children>
-ADDR_051
+ADDR_052
 0
 <AttributeData>
-ADDR_051
+ADDR_052
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 88
@@ -1615,15 +1675,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_051
+ADDR_052
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_051
-<Visited Children>
 ADDR_052
+<Visited Children>
+ADDR_053
 0
 <PointerTypeData>
-ADDR_052
+ADDR_053
 PointerType
 __cuda_builtin_blockDim_t *
 NONE
@@ -1631,9 +1691,9 @@ NONE
 0
 0
 nullptr_type
-ADDR_053
+ADDR_044
 <Id to Class Map>
-ADDR_052
+ADDR_053
 PointerType
 <Visited Children>
 ADDR_054
@@ -1655,7 +1715,7 @@ nullptr_type
 0
 0
 C
-ADDR_052
+ADDR_053
 0
 0
 0
@@ -1694,7 +1754,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_051
+ADDR_052
 __cuda_builtin_blockDim_t
 operator&
 6
@@ -1716,7 +1776,7 @@ nullptr_decl
 ADDR_055
 nullptr_decl
 0
-ADDR_014
+ADDR_009
 0
 0
 1
@@ -1726,30 +1786,30 @@ ADDR_014
 0
 0
 ADDR_030
-ADDR_028
+ADDR_029
 0
 0
 <Id to Class Map>
 ADDR_055
 CXXMethodDecl
 <Visited Children>
-ADDR_014
+ADDR_009
 13
-ADDR_008
-ADDR_013
+ADDR_010
 ADDR_015
-ADDR_018
+ADDR_016
 ADDR_019
-ADDR_022
+ADDR_020
+ADDR_023
 ADDR_031
 ADDR_037
 ADDR_038
 ADDR_042
-ADDR_047
-ADDR_050
+ADDR_048
+ADDR_051
 ADDR_055
 <CXXRecordDeclData>
-ADDR_014
+ADDR_009
 CXXRecordDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 78
@@ -1772,20 +1832,20 @@ __cuda_builtin_blockDim_t
 0
 External
 Default
-ADDR_029
+ADDR_008
 Struct
 1
 0
 0
-ADDR_014
+ADDR_009
 <Id to Class Map>
-ADDR_014
+ADDR_009
 CXXRecordDecl
 <Visited Children>
-ADDR_029
+ADDR_056
 0
 <TagTypeData>
-ADDR_029
+ADDR_056
 RecordType
 __cuda_builtin_blockDim_t
 NONE
@@ -1793,57 +1853,41 @@ NONE
 0
 0
 nullptr_type
-ADDR_014
-<Id to Class Map>
-ADDR_029
-RecordType
-<Visited Children>
-ADDR_053
-0
-<ElaboratedTypeData>
-ADDR_053
-ElaboratedType
-__cuda_builtin_blockDim_t
-NONE
-0
-0
-0
-ADDR_029
 None
 
-ADDR_029
+ADDR_009
 <Id to Class Map>
-ADDR_053
-ElaboratedType
+ADDR_056
+RecordType
 <Visited Children>
-ADDR_045
+ADDR_057
 0
 <QualTypeData>
-ADDR_045
+ADDR_057
 QualType
 const __cuda_builtin_blockDim_t
 NONE
 0
 0
 0
-ADDR_029
+nullptr_type
 1
 CONST
 NONE
 0
-ADDR_053
+ADDR_056
 <Id to Class Map>
-ADDR_045
+ADDR_057
 QualType
 <Top Level Types>
-ADDR_045
+ADDR_057
 <Top Level Types>
-ADDR_045
+ADDR_057
 <Visited Children>
-ADDR_056
+ADDR_058
 0
 <AttributeData>
-ADDR_056
+ADDR_058
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 108
@@ -1861,15 +1905,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_056
+ADDR_058
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_056
+ADDR_058
 <Visited Children>
-ADDR_057
+ADDR_059
 0
 <AttributeData>
-ADDR_057
+ADDR_059
 WeakAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 108
@@ -1887,17 +1931,17 @@ Weak
 0
 0
 <Id to Class Map>
-ADDR_057
+ADDR_059
 WeakAttr
 <Top Level Attributes>
-ADDR_057
+ADDR_059
 <Top Level Types>
-ADDR_045
+ADDR_057
 <Visited Children>
-ADDR_058
+ADDR_060
 0
 <VarDeclData>
-ADDR_058
+ADDR_060
 VarDecl
 <SYSTEM_INCLUDE>/curand_mtgp32_kernel.h
 123
@@ -1913,8 +1957,8 @@ VarDecl
 0
 0
 2
-ADDR_056
-ADDR_057
+ADDR_058
+ADDR_059
 
 blockDim
 0
@@ -1922,7 +1966,7 @@ blockDim
 0
 External
 Default
-ADDR_045
+ADDR_057
 1
 Extern
 NONE
@@ -1933,13 +1977,13 @@ CINIT
 0
 1
 <Id to Class Map>
-ADDR_058
+ADDR_060
 VarDecl
 <Visited Children>
-ADDR_059
+ADDR_061
 0
 <DeclRefExprData>
-ADDR_059
+ADDR_061
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -1947,22 +1991,22 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_045
+ADDR_057
 1
 0
 0
 
 0
-ADDR_058
+ADDR_060
 <Id to Class Map>
-ADDR_059
+ADDR_061
 DeclRefExpr
 <Visited Children>
-ADDR_060
+ADDR_062
 1
-ADDR_059
+ADDR_061
 <ExprData>
-ADDR_060
+ADDR_062
 OpaqueValueExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -1970,18 +2014,18 @@ OpaqueValueExpr
 <end>
 0
 0
-ADDR_045
+ADDR_057
 1
 0
 0
 <Id to Class Map>
-ADDR_060
+ADDR_062
 OpaqueValueExpr
 <Visited Children>
-ADDR_061
+ADDR_063
 0
 <BuiltinTypeData>
-ADDR_061
+ADDR_063
 BuiltinType
 <pseudo-object type>
 NONE
@@ -1992,16 +2036,16 @@ nullptr_type
 PseudoObject
 <pseudo-object type>
 <Id to Class Map>
-ADDR_061
+ADDR_063
 BuiltinType
 <Top Level Types>
-ADDR_061
+ADDR_063
 <Visited Children>
-ADDR_062
+ADDR_064
 1
-ADDR_060
-<MSPropertyRefExprData>
 ADDR_062
+<MSPropertyRefExprData>
+ADDR_064
 MSPropertyRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -2011,25 +2055,25 @@ MSPropertyRefExpr
 23
 0
 0
-ADDR_061
+ADDR_063
 1
 0
 0
-ADDR_060
-ADDR_008
+ADDR_062
+ADDR_010
 0
 0
 <Id to Class Map>
-ADDR_062
+ADDR_064
 MSPropertyRefExpr
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_063
+ADDR_065
 1
-ADDR_060
+ADDR_062
 <MemberExprData>
-ADDR_063
+ADDR_065
 MemberExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -2039,23 +2083,23 @@ MemberExpr
 23
 0
 0
-ADDR_012
+ADDR_014
 1
 0
 0
 0
 __fetch_builtin_x
-ADDR_013
-ADDR_013
+ADDR_015
+ADDR_015
 PUBLIC
 <Id to Class Map>
-ADDR_063
+ADDR_065
 MemberExpr
 <Visited Children>
-ADDR_064
+ADDR_066
 0
 <PointerTypeData>
-ADDR_064
+ADDR_066
 PointerType
 unsigned int (*)()
 NONE
@@ -2063,18 +2107,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_012
+ADDR_014
 <Id to Class Map>
-ADDR_064
+ADDR_066
 PointerType
 <Top Level Types>
-ADDR_064
+ADDR_066
 <Visited Children>
-ADDR_065
+ADDR_067
 1
-ADDR_063
+ADDR_065
 <ExprData>
-ADDR_065
+ADDR_067
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -2084,70 +2128,88 @@ ImplicitCastExpr
 23
 0
 0
-ADDR_064
+ADDR_066
 0
 0
 0
 <Id to Class Map>
-ADDR_065
+ADDR_067
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
-<Visited Children>
-ADDR_066
-1
-ADDR_065
-<CallExprData>
-ADDR_066
-CallExpr
-<TEST_DIR>/atomicAdd.cu
-4
-14
-<TEST_DIR>/atomicAdd.cu
-4
-23
-0
-0
-ADDR_009
-0
-0
-0
-ADDR_013
-<Id to Class Map>
-ADDR_066
-CallExpr
-<Top Level Types>
-ADDR_009
-<Visited Children>
-ADDR_067
-3
-ADDR_062
-ADDR_060
-ADDR_066
-<PseudoObjectExprData>
-ADDR_067
-PseudoObjectExpr
-<TEST_DIR>/atomicAdd.cu
-4
-14
-<TEST_DIR>/atomicAdd.cu
-4
-23
-0
-0
-ADDR_009
-0
-0
-0
-1
-<Id to Class Map>
-ADDR_067
-PseudoObjectExpr
+ADDR_011
 <Visited Children>
 ADDR_068
+1
+ADDR_067
+<CallExprData>
+ADDR_068
+CallExpr
+<TEST_DIR>/atomicAdd.cu
+4
+14
+<TEST_DIR>/atomicAdd.cu
+4
+23
+0
+0
+ADDR_011
+0
+0
+0
+ADDR_015
+<Id to Class Map>
+ADDR_068
+CallExpr
+<Top Level Types>
+ADDR_011
+<Visited Children>
+ADDR_069
+3
+ADDR_064
+ADDR_062
+ADDR_068
+<PseudoObjectExprData>
+ADDR_069
+PseudoObjectExpr
+<TEST_DIR>/atomicAdd.cu
+4
+14
+<TEST_DIR>/atomicAdd.cu
+4
+23
+0
+0
+ADDR_011
+0
+0
+0
+1
+<Id to Class Map>
+ADDR_069
+PseudoObjectExpr
+<Visited Children>
+ADDR_070
+0
+<TagTypeData>
+ADDR_070
+RecordType
+__cuda_builtin_blockIdx_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_071
+<Id to Class Map>
+ADDR_070
+RecordType
+<Visited Children>
+ADDR_072
 0
 <MSPropertyDeclData>
-ADDR_068
+ADDR_072
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 66
@@ -2176,18 +2238,18 @@ x
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_x
 <NO_VALUE>
 <Id to Class Map>
-ADDR_068
+ADDR_072
 MSPropertyDecl
 <Visited Children>
-ADDR_069
+ADDR_073
 0
 <AttributeData>
-ADDR_069
+ADDR_073
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 66
@@ -2207,15 +2269,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_069
+ADDR_073
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_069
+ADDR_073
 <Visited Children>
-ADDR_070
+ADDR_074
 0
 <AttributeData>
-ADDR_070
+ADDR_074
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 66
@@ -2235,17 +2297,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_070
+ADDR_074
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_070
+ADDR_074
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_071
+ADDR_075
 0
 <CXXMethodDeclData>
-ADDR_071
+ADDR_075
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 66
@@ -2267,8 +2329,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_069
-ADDR_070
+ADDR_073
+ADDR_074
 __cuda_builtin_blockIdx_t
 __fetch_builtin_x
 0
@@ -2276,7 +2338,7 @@ __fetch_builtin_x
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -2287,10 +2349,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_071
+ADDR_075
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 1
 0
@@ -2304,13 +2366,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_071
+ADDR_075
 CXXMethodDecl
 <Visited Children>
-ADDR_073
+ADDR_076
 0
 <MSPropertyDeclData>
-ADDR_073
+ADDR_076
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 67
@@ -2339,18 +2401,18 @@ y
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_y
 <NO_VALUE>
 <Id to Class Map>
-ADDR_073
+ADDR_076
 MSPropertyDecl
 <Visited Children>
-ADDR_074
+ADDR_077
 0
 <AttributeData>
-ADDR_074
+ADDR_077
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 67
@@ -2370,15 +2432,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_074
+ADDR_077
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_074
+ADDR_077
 <Visited Children>
-ADDR_075
+ADDR_078
 0
 <AttributeData>
-ADDR_075
+ADDR_078
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 67
@@ -2398,17 +2460,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_075
+ADDR_078
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_075
+ADDR_078
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_076
+ADDR_079
 0
 <CXXMethodDeclData>
-ADDR_076
+ADDR_079
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 67
@@ -2430,8 +2492,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_074
-ADDR_075
+ADDR_077
+ADDR_078
 __cuda_builtin_blockIdx_t
 __fetch_builtin_y
 0
@@ -2439,7 +2501,7 @@ __fetch_builtin_y
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -2450,10 +2512,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_076
+ADDR_079
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 1
 0
@@ -2467,13 +2529,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_076
+ADDR_079
 CXXMethodDecl
 <Visited Children>
-ADDR_077
+ADDR_080
 0
 <MSPropertyDeclData>
-ADDR_077
+ADDR_080
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 68
@@ -2502,18 +2564,18 @@ z
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_z
 <NO_VALUE>
 <Id to Class Map>
-ADDR_077
+ADDR_080
 MSPropertyDecl
 <Visited Children>
-ADDR_078
+ADDR_081
 0
 <AttributeData>
-ADDR_078
+ADDR_081
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 68
@@ -2533,15 +2595,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_078
+ADDR_081
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_078
+ADDR_081
 <Visited Children>
-ADDR_079
+ADDR_082
 0
 <AttributeData>
-ADDR_079
+ADDR_082
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 68
@@ -2561,17 +2623,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_079
+ADDR_082
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_079
+ADDR_082
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_080
+ADDR_083
 0
 <CXXMethodDeclData>
-ADDR_080
+ADDR_083
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 68
@@ -2593,8 +2655,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_078
-ADDR_079
+ADDR_081
+ADDR_082
 __cuda_builtin_blockIdx_t
 __fetch_builtin_z
 0
@@ -2602,7 +2664,7 @@ __fetch_builtin_z
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -2613,10 +2675,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_080
+ADDR_083
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 1
 0
@@ -2630,13 +2692,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_080
+ADDR_083
 CXXMethodDecl
 <Visited Children>
-ADDR_081
+ADDR_084
 0
 <AttributeData>
-ADDR_081
+ADDR_084
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 71
@@ -2650,17 +2712,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_081
+ADDR_084
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_081
+ADDR_084
 <Top Level Types>
-ADDR_027
+ADDR_028
 <Visited Children>
-ADDR_082
+ADDR_085
 0
 <QualTypeData>
-ADDR_082
+ADDR_085
 QualType
 const __cuda_builtin_blockIdx_t
 NONE
@@ -2672,15 +2734,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_083
+ADDR_070
 <Id to Class Map>
-ADDR_082
+ADDR_085
 QualType
 <Visited Children>
-ADDR_084
+ADDR_086
 0
 <PointerTypeData>
-ADDR_084
+ADDR_086
 PointerType
 const __cuda_builtin_blockIdx_t *
 NONE
@@ -2688,15 +2750,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_082
+ADDR_085
 <Id to Class Map>
-ADDR_084
+ADDR_086
 PointerType
 <Visited Children>
-ADDR_085
+ADDR_087
 0
 <CXXConversionDeclData>
-ADDR_085
+ADDR_087
 CXXConversionDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 71
@@ -2712,7 +2774,7 @@ CXXConversionDecl
 0
 0
 1
-ADDR_081
+ADDR_084
 __cuda_builtin_blockIdx_t
 operator dim3
 5
@@ -2720,7 +2782,7 @@ operator dim3
 1
 External
 Default
-ADDR_027
+ADDR_028
 0
 0
 0
@@ -2731,10 +2793,10 @@ None
 0
 0
 nullptr_decl
-ADDR_085
+ADDR_087
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -2743,21 +2805,21 @@ ADDR_072
 0
 0
 0
-ADDR_084
-ADDR_082
-0
-0
-0
-0
-ADDR_026
-<Id to Class Map>
+ADDR_086
 ADDR_085
+0
+0
+0
+0
+ADDR_027
+<Id to Class Map>
+ADDR_087
 CXXConversionDecl
 <Visited Children>
-ADDR_086
+ADDR_088
 0
 <AttributeData>
-ADDR_086
+ADDR_088
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 72
@@ -2771,17 +2833,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_086
+ADDR_088
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_086
+ADDR_088
 <Top Level Types>
 ADDR_036
 <Visited Children>
-ADDR_087
+ADDR_089
 0
 <CXXConversionDeclData>
-ADDR_087
+ADDR_089
 CXXConversionDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 72
@@ -2797,7 +2859,7 @@ CXXConversionDecl
 0
 0
 1
-ADDR_086
+ADDR_088
 __cuda_builtin_blockIdx_t
 operator uint3
 5
@@ -2816,10 +2878,10 @@ None
 0
 0
 nullptr_decl
-ADDR_087
+ADDR_089
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -2828,21 +2890,21 @@ ADDR_072
 0
 0
 0
-ADDR_084
-ADDR_082
+ADDR_086
+ADDR_085
 0
 0
 0
 0
 ADDR_035
 <Id to Class Map>
-ADDR_087
+ADDR_089
 CXXConversionDecl
 <Visited Children>
-ADDR_088
+ADDR_090
 0
 <AccessSpecDeclData>
-ADDR_088
+ADDR_090
 AccessSpecDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 74
@@ -2860,13 +2922,13 @@ AccessSpecDecl
 0
 PRIVATE
 <Id to Class Map>
-ADDR_088
+ADDR_090
 AccessSpecDecl
 <Visited Children>
-ADDR_089
+ADDR_091
 0
 <AttributeData>
-ADDR_089
+ADDR_091
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -2886,17 +2948,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_089
+ADDR_091
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_089
+ADDR_091
 <Top Level Types>
 ADDR_040
 <Visited Children>
-ADDR_090
+ADDR_092
 0
 <PointerTypeData>
-ADDR_090
+ADDR_092
 PointerType
 __cuda_builtin_blockIdx_t *
 NONE
@@ -2904,15 +2966,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_083
+ADDR_070
 <Id to Class Map>
-ADDR_090
+ADDR_092
 PointerType
 <Visited Children>
-ADDR_091
+ADDR_093
 0
 <CXXConstructorDeclData>
-ADDR_091
+ADDR_093
 CXXConstructorDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -2934,7 +2996,7 @@ CXXConstructorDecl
 0
 0
 1
-ADDR_089
+ADDR_091
 __cuda_builtin_blockIdx_t
 __cuda_builtin_blockIdx_t
 3
@@ -2953,10 +3015,10 @@ None
 1
 0
 nullptr_decl
-ADDR_091
+ADDR_093
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -2965,8 +3027,8 @@ ADDR_072
 0
 0
 0
-ADDR_090
-ADDR_083
+ADDR_092
+ADDR_070
 0
 0
 0
@@ -2976,13 +3038,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_091
+ADDR_093
 CXXConstructorDecl
 <Visited Children>
-ADDR_092
+ADDR_094
 0
 <AttributeData>
-ADDR_092
+ADDR_094
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3002,15 +3064,53 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_092
+ADDR_094
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_092
+ADDR_094
 <Visited Children>
-ADDR_093
+ADDR_095
+0
+<TagTypeData>
+ADDR_095
+RecordType
+__cuda_builtin_blockIdx_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_071
+<Id to Class Map>
+ADDR_095
+RecordType
+<Visited Children>
+ADDR_096
+0
+<QualTypeData>
+ADDR_096
+QualType
+const __cuda_builtin_blockIdx_t
+NONE
+0
+0
+0
+nullptr_type
+1
+CONST
+NONE
+0
+ADDR_095
+<Id to Class Map>
+ADDR_096
+QualType
+<Visited Children>
+ADDR_097
 0
 <ReferenceTypeData>
-ADDR_093
+ADDR_097
 LValueReferenceType
 const __cuda_builtin_blockIdx_t &
 NONE
@@ -3018,15 +3118,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_094
+ADDR_096
 <Id to Class Map>
-ADDR_093
+ADDR_097
 LValueReferenceType
 <Visited Children>
-ADDR_095
+ADDR_098
 0
 <FunctionProtoTypeData>
-ADDR_095
+ADDR_098
 FunctionProtoType
 void (const __cuda_builtin_blockIdx_t &)
 NONE
@@ -3045,22 +3145,22 @@ C
 ADDR_003
 1
 1
-ADDR_093
+ADDR_097
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_095
+ADDR_098
 FunctionProtoType
 <Top Level Types>
-ADDR_095
+ADDR_098
 <Visited Children>
-ADDR_096
+ADDR_099
 0
 <CXXConstructorDeclData>
-ADDR_096
+ADDR_099
 CXXConstructorDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3082,7 +3182,7 @@ CXXConstructorDecl
 0
 0
 1
-ADDR_092
+ADDR_094
 __cuda_builtin_blockIdx_t
 __cuda_builtin_blockIdx_t
 3
@@ -3090,7 +3190,7 @@ __cuda_builtin_blockIdx_t
 1
 External
 Default
-ADDR_095
+ADDR_098
 0
 0
 0
@@ -3101,10 +3201,10 @@ None
 1
 0
 nullptr_decl
-ADDR_096
+ADDR_099
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -3113,8 +3213,8 @@ ADDR_072
 0
 0
 0
-ADDR_090
-ADDR_083
+ADDR_092
+ADDR_070
 0
 0
 0
@@ -3124,13 +3224,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_096
+ADDR_099
 CXXConstructorDecl
 <Visited Children>
-ADDR_097
+ADDR_100
 0
 <AttributeData>
-ADDR_097
+ADDR_100
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3150,15 +3250,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_097
+ADDR_100
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_097
+ADDR_100
 <Visited Children>
-ADDR_098
+ADDR_101
 0
 <FunctionProtoTypeData>
-ADDR_098
+ADDR_101
 FunctionProtoType
 void (const __cuda_builtin_blockIdx_t &) const
 NONE
@@ -3177,22 +3277,22 @@ C
 ADDR_003
 1
 1
-ADDR_093
+ADDR_097
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_098
+ADDR_101
 FunctionProtoType
 <Top Level Types>
-ADDR_098
+ADDR_101
 <Visited Children>
-ADDR_099
+ADDR_102
 0
 <CXXMethodDeclData>
-ADDR_099
+ADDR_102
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3214,7 +3314,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_097
+ADDR_100
 __cuda_builtin_blockIdx_t
 operator=
 6
@@ -3222,7 +3322,7 @@ operator=
 1
 External
 Default
-ADDR_098
+ADDR_101
 0
 0
 0
@@ -3233,10 +3333,10 @@ None
 1
 0
 nullptr_decl
-ADDR_099
+ADDR_102
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -3245,18 +3345,18 @@ ADDR_072
 0
 1
 0
-ADDR_084
-ADDR_082
+ADDR_086
+ADDR_085
 0
 0
 <Id to Class Map>
-ADDR_099
+ADDR_102
 CXXMethodDecl
 <Visited Children>
-ADDR_100
+ADDR_103
 0
 <AttributeData>
-ADDR_100
+ADDR_103
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3276,15 +3376,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_100
+ADDR_103
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_100
+ADDR_103
 <Visited Children>
-ADDR_101
+ADDR_104
 0
 <PointerTypeData>
-ADDR_101
+ADDR_104
 PointerType
 __cuda_builtin_blockIdx_t *
 NONE
@@ -3292,15 +3392,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_102
+ADDR_095
 <Id to Class Map>
-ADDR_101
+ADDR_104
 PointerType
 <Visited Children>
-ADDR_103
+ADDR_105
 0
 <FunctionProtoTypeData>
-ADDR_103
+ADDR_105
 FunctionProtoType
 __cuda_builtin_blockIdx_t *() const
 NONE
@@ -3316,7 +3416,7 @@ nullptr_type
 0
 0
 C
-ADDR_101
+ADDR_104
 0
 0
 0
@@ -3325,15 +3425,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_103
+ADDR_105
 FunctionProtoType
 <Top Level Types>
-ADDR_103
+ADDR_105
 <Visited Children>
-ADDR_104
+ADDR_106
 0
 <CXXMethodDeclData>
-ADDR_104
+ADDR_106
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 75
@@ -3355,7 +3455,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_100
+ADDR_103
 __cuda_builtin_blockIdx_t
 operator&
 6
@@ -3363,7 +3463,7 @@ operator&
 1
 External
 Default
-ADDR_103
+ADDR_105
 0
 0
 0
@@ -3374,10 +3474,10 @@ None
 1
 0
 nullptr_decl
-ADDR_104
+ADDR_106
 nullptr_decl
 0
-ADDR_072
+ADDR_071
 0
 0
 1
@@ -3386,31 +3486,31 @@ ADDR_072
 0
 0
 0
-ADDR_084
-ADDR_082
+ADDR_086
+ADDR_085
 0
 0
 <Id to Class Map>
-ADDR_104
+ADDR_106
 CXXMethodDecl
 <Visited Children>
-ADDR_072
-13
-ADDR_068
 ADDR_071
-ADDR_073
-ADDR_076
-ADDR_077
-ADDR_080
-ADDR_085
-ADDR_087
-ADDR_088
-ADDR_091
-ADDR_096
-ADDR_099
-ADDR_104
-<CXXRecordDeclData>
+13
 ADDR_072
+ADDR_075
+ADDR_076
+ADDR_079
+ADDR_080
+ADDR_083
+ADDR_087
+ADDR_089
+ADDR_090
+ADDR_093
+ADDR_099
+ADDR_102
+ADDR_106
+<CXXRecordDeclData>
+ADDR_071
 CXXRecordDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 65
@@ -3433,20 +3533,20 @@ __cuda_builtin_blockIdx_t
 0
 External
 Default
-ADDR_083
+ADDR_070
 Struct
 1
 0
 0
-ADDR_072
+ADDR_071
 <Id to Class Map>
-ADDR_072
+ADDR_071
 CXXRecordDecl
 <Visited Children>
-ADDR_083
+ADDR_107
 0
 <TagTypeData>
-ADDR_083
+ADDR_107
 RecordType
 __cuda_builtin_blockIdx_t
 NONE
@@ -3454,57 +3554,41 @@ NONE
 0
 0
 nullptr_type
-ADDR_072
-<Id to Class Map>
-ADDR_083
-RecordType
-<Visited Children>
-ADDR_102
-0
-<ElaboratedTypeData>
-ADDR_102
-ElaboratedType
-__cuda_builtin_blockIdx_t
-NONE
-0
-0
-0
-ADDR_083
 None
 
-ADDR_083
+ADDR_071
 <Id to Class Map>
-ADDR_102
-ElaboratedType
+ADDR_107
+RecordType
 <Visited Children>
-ADDR_094
+ADDR_108
 0
 <QualTypeData>
-ADDR_094
+ADDR_108
 QualType
 const __cuda_builtin_blockIdx_t
 NONE
 0
 0
 0
-ADDR_083
+nullptr_type
 1
 CONST
 NONE
 0
-ADDR_102
+ADDR_107
 <Id to Class Map>
-ADDR_094
+ADDR_108
 QualType
 <Top Level Types>
-ADDR_094
+ADDR_108
 <Top Level Types>
-ADDR_094
+ADDR_108
 <Visited Children>
-ADDR_105
+ADDR_109
 0
 <AttributeData>
-ADDR_105
+ADDR_109
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 107
@@ -3522,15 +3606,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_105
+ADDR_109
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_105
+ADDR_109
 <Visited Children>
-ADDR_106
+ADDR_110
 0
 <AttributeData>
-ADDR_106
+ADDR_110
 WeakAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 107
@@ -3548,17 +3632,17 @@ Weak
 0
 0
 <Id to Class Map>
-ADDR_106
+ADDR_110
 WeakAttr
 <Top Level Attributes>
-ADDR_106
+ADDR_110
 <Top Level Types>
-ADDR_094
+ADDR_108
 <Visited Children>
-ADDR_107
+ADDR_111
 0
 <VarDeclData>
-ADDR_107
+ADDR_111
 VarDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 107
@@ -3580,8 +3664,8 @@ VarDecl
 0
 0
 2
-ADDR_105
-ADDR_106
+ADDR_109
+ADDR_110
 
 blockIdx
 0
@@ -3589,7 +3673,7 @@ blockIdx
 0
 External
 Default
-ADDR_094
+ADDR_108
 1
 Extern
 NONE
@@ -3600,13 +3684,13 @@ CINIT
 0
 1
 <Id to Class Map>
-ADDR_107
+ADDR_111
 VarDecl
 <Visited Children>
-ADDR_108
+ADDR_112
 0
 <DeclRefExprData>
-ADDR_108
+ADDR_112
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3614,22 +3698,22 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_094
+ADDR_108
 1
 0
 0
 
 0
-ADDR_107
+ADDR_111
 <Id to Class Map>
-ADDR_108
+ADDR_112
 DeclRefExpr
 <Visited Children>
-ADDR_109
+ADDR_113
 1
-ADDR_108
+ADDR_112
 <ExprData>
-ADDR_109
+ADDR_113
 OpaqueValueExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3637,21 +3721,21 @@ OpaqueValueExpr
 <end>
 0
 0
-ADDR_094
+ADDR_108
 1
 0
 0
 <Id to Class Map>
-ADDR_109
+ADDR_113
 OpaqueValueExpr
 <Top Level Types>
-ADDR_061
+ADDR_063
 <Visited Children>
-ADDR_110
+ADDR_114
 1
-ADDR_109
+ADDR_113
 <MSPropertyRefExprData>
-ADDR_110
+ADDR_114
 MSPropertyRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3661,25 +3745,25 @@ MSPropertyRefExpr
 36
 0
 0
-ADDR_061
+ADDR_063
 1
 0
 0
-ADDR_109
-ADDR_068
+ADDR_113
+ADDR_072
 0
 0
 <Id to Class Map>
-ADDR_110
+ADDR_114
 MSPropertyRefExpr
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_111
+ADDR_115
 1
-ADDR_109
+ADDR_113
 <MemberExprData>
-ADDR_111
+ADDR_115
 MemberExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3689,26 +3773,26 @@ MemberExpr
 36
 0
 0
-ADDR_012
+ADDR_014
 1
 0
 0
 0
 __fetch_builtin_x
-ADDR_071
-ADDR_071
+ADDR_075
+ADDR_075
 PUBLIC
 <Id to Class Map>
-ADDR_111
+ADDR_115
 MemberExpr
 <Top Level Types>
-ADDR_064
+ADDR_066
 <Visited Children>
-ADDR_112
+ADDR_116
 1
-ADDR_111
+ADDR_115
 <ExprData>
-ADDR_112
+ADDR_116
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3718,21 +3802,21 @@ ImplicitCastExpr
 36
 0
 0
-ADDR_064
+ADDR_066
 0
 0
 0
 <Id to Class Map>
-ADDR_112
+ADDR_116
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_113
+ADDR_117
 1
-ADDR_112
+ADDR_116
 <CallExprData>
-ADDR_113
+ADDR_117
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3742,24 +3826,24 @@ CallExpr
 36
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
-ADDR_071
+ADDR_075
 <Id to Class Map>
-ADDR_113
+ADDR_117
 CallExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_114
+ADDR_118
 3
-ADDR_110
-ADDR_109
-ADDR_113
-<PseudoObjectExprData>
 ADDR_114
+ADDR_113
+ADDR_117
+<PseudoObjectExprData>
+ADDR_118
 PseudoObjectExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3769,23 +3853,23 @@ PseudoObjectExpr
 36
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 1
 <Id to Class Map>
-ADDR_114
+ADDR_118
 PseudoObjectExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_115
+ADDR_119
 2
-ADDR_067
-ADDR_114
+ADDR_069
+ADDR_118
 <BinaryOperatorData>
-ADDR_115
+ADDR_119
 BinaryOperator
 <TEST_DIR>/atomicAdd.cu
 4
@@ -3795,19 +3879,37 @@ BinaryOperator
 36
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 Mul
 <Id to Class Map>
-ADDR_115
+ADDR_119
 BinaryOperator
 <Visited Children>
-ADDR_116
+ADDR_120
+0
+<TagTypeData>
+ADDR_120
+RecordType
+__cuda_builtin_threadIdx_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_121
+<Id to Class Map>
+ADDR_120
+RecordType
+<Visited Children>
+ADDR_122
 0
 <MSPropertyDeclData>
-ADDR_116
+ADDR_122
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 53
@@ -3836,18 +3938,18 @@ x
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_x
 <NO_VALUE>
 <Id to Class Map>
-ADDR_116
+ADDR_122
 MSPropertyDecl
 <Visited Children>
-ADDR_117
+ADDR_123
 0
 <AttributeData>
-ADDR_117
+ADDR_123
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 53
@@ -3867,15 +3969,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_117
+ADDR_123
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_117
+ADDR_123
 <Visited Children>
-ADDR_118
+ADDR_124
 0
 <AttributeData>
-ADDR_118
+ADDR_124
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 53
@@ -3895,17 +3997,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_118
+ADDR_124
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_118
+ADDR_124
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_119
+ADDR_125
 0
 <CXXMethodDeclData>
-ADDR_119
+ADDR_125
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 53
@@ -3927,8 +4029,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_117
-ADDR_118
+ADDR_123
+ADDR_124
 __cuda_builtin_threadIdx_t
 __fetch_builtin_x
 0
@@ -3936,7 +4038,7 @@ __fetch_builtin_x
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -3947,10 +4049,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_119
+ADDR_125
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 1
 0
@@ -3964,13 +4066,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_119
+ADDR_125
 CXXMethodDecl
 <Visited Children>
-ADDR_121
+ADDR_126
 0
 <MSPropertyDeclData>
-ADDR_121
+ADDR_126
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 54
@@ -3999,18 +4101,18 @@ y
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_y
 <NO_VALUE>
 <Id to Class Map>
-ADDR_121
+ADDR_126
 MSPropertyDecl
 <Visited Children>
-ADDR_122
+ADDR_127
 0
 <AttributeData>
-ADDR_122
+ADDR_127
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 54
@@ -4030,15 +4132,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_122
+ADDR_127
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_122
+ADDR_127
 <Visited Children>
-ADDR_123
+ADDR_128
 0
 <AttributeData>
-ADDR_123
+ADDR_128
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 54
@@ -4058,17 +4160,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_123
+ADDR_128
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_123
+ADDR_128
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_124
+ADDR_129
 0
 <CXXMethodDeclData>
-ADDR_124
+ADDR_129
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 54
@@ -4090,8 +4192,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_122
-ADDR_123
+ADDR_127
+ADDR_128
 __cuda_builtin_threadIdx_t
 __fetch_builtin_y
 0
@@ -4099,7 +4201,7 @@ __fetch_builtin_y
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -4110,10 +4212,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_124
+ADDR_129
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 1
 0
@@ -4127,13 +4229,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_124
+ADDR_129
 CXXMethodDecl
 <Visited Children>
-ADDR_125
+ADDR_130
 0
 <MSPropertyDeclData>
-ADDR_125
+ADDR_130
 MSPropertyDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 55
@@ -4162,18 +4264,18 @@ z
 1
 None
 Default
-ADDR_009
+ADDR_011
 0
 __fetch_builtin_z
 <NO_VALUE>
 <Id to Class Map>
-ADDR_125
+ADDR_130
 MSPropertyDecl
 <Visited Children>
-ADDR_126
+ADDR_131
 0
 <AttributeData>
-ADDR_126
+ADDR_131
 AlwaysInlineAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 55
@@ -4193,15 +4295,15 @@ AlwaysInline
 0
 0
 <Id to Class Map>
-ADDR_126
+ADDR_131
 AlwaysInlineAttr
 <Top Level Attributes>
-ADDR_126
+ADDR_131
 <Visited Children>
-ADDR_127
+ADDR_132
 0
 <AttributeData>
-ADDR_127
+ADDR_132
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 55
@@ -4221,17 +4323,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_127
+ADDR_132
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_127
+ADDR_132
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_128
+ADDR_133
 0
 <CXXMethodDeclData>
-ADDR_128
+ADDR_133
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 55
@@ -4253,8 +4355,8 @@ CXXMethodDecl
 0
 0
 2
-ADDR_126
-ADDR_127
+ADDR_131
+ADDR_132
 __cuda_builtin_threadIdx_t
 __fetch_builtin_z
 0
@@ -4262,7 +4364,7 @@ __fetch_builtin_z
 0
 External
 Default
-ADDR_012
+ADDR_014
 0
 0
 0
@@ -4273,10 +4375,10 @@ Static
 0
 0
 nullptr_decl
-ADDR_128
+ADDR_133
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 1
 0
@@ -4290,13 +4392,13 @@ nullptr_type
 1
 0
 <Id to Class Map>
-ADDR_128
+ADDR_133
 CXXMethodDecl
 <Visited Children>
-ADDR_129
+ADDR_134
 0
 <AttributeData>
-ADDR_129
+ADDR_134
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 58
@@ -4310,17 +4412,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_129
+ADDR_134
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_129
+ADDR_134
 <Top Level Types>
-ADDR_027
+ADDR_028
 <Visited Children>
-ADDR_130
+ADDR_135
 0
 <QualTypeData>
-ADDR_130
+ADDR_135
 QualType
 const __cuda_builtin_threadIdx_t
 NONE
@@ -4332,15 +4434,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_131
+ADDR_120
 <Id to Class Map>
-ADDR_130
+ADDR_135
 QualType
 <Visited Children>
-ADDR_132
+ADDR_136
 0
 <PointerTypeData>
-ADDR_132
+ADDR_136
 PointerType
 const __cuda_builtin_threadIdx_t *
 NONE
@@ -4348,15 +4450,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_130
+ADDR_135
 <Id to Class Map>
-ADDR_132
+ADDR_136
 PointerType
 <Visited Children>
-ADDR_133
+ADDR_137
 0
 <CXXConversionDeclData>
-ADDR_133
+ADDR_137
 CXXConversionDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 58
@@ -4372,7 +4474,7 @@ CXXConversionDecl
 0
 0
 1
-ADDR_129
+ADDR_134
 __cuda_builtin_threadIdx_t
 operator dim3
 5
@@ -4380,7 +4482,7 @@ operator dim3
 1
 External
 Default
-ADDR_027
+ADDR_028
 0
 0
 0
@@ -4391,10 +4493,10 @@ None
 0
 0
 nullptr_decl
-ADDR_133
+ADDR_137
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -4403,21 +4505,21 @@ ADDR_120
 0
 0
 0
-ADDR_132
-ADDR_130
+ADDR_136
+ADDR_135
 0
 0
 0
 0
-ADDR_026
+ADDR_027
 <Id to Class Map>
-ADDR_133
+ADDR_137
 CXXConversionDecl
 <Visited Children>
-ADDR_134
+ADDR_138
 0
 <AttributeData>
-ADDR_134
+ADDR_138
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 59
@@ -4431,17 +4533,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_134
+ADDR_138
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_134
+ADDR_138
 <Top Level Types>
 ADDR_036
 <Visited Children>
-ADDR_135
+ADDR_139
 0
 <CXXConversionDeclData>
-ADDR_135
+ADDR_139
 CXXConversionDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 59
@@ -4457,7 +4559,7 @@ CXXConversionDecl
 0
 0
 1
-ADDR_134
+ADDR_138
 __cuda_builtin_threadIdx_t
 operator uint3
 5
@@ -4476,10 +4578,10 @@ None
 0
 0
 nullptr_decl
-ADDR_135
+ADDR_139
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -4488,21 +4590,21 @@ ADDR_120
 0
 0
 0
-ADDR_132
-ADDR_130
+ADDR_136
+ADDR_135
 0
 0
 0
 0
 ADDR_035
 <Id to Class Map>
-ADDR_135
+ADDR_139
 CXXConversionDecl
 <Visited Children>
-ADDR_136
+ADDR_140
 0
 <AccessSpecDeclData>
-ADDR_136
+ADDR_140
 AccessSpecDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 61
@@ -4520,13 +4622,13 @@ AccessSpecDecl
 0
 PRIVATE
 <Id to Class Map>
-ADDR_136
+ADDR_140
 AccessSpecDecl
 <Visited Children>
-ADDR_137
+ADDR_141
 0
 <AttributeData>
-ADDR_137
+ADDR_141
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4546,17 +4648,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_137
+ADDR_141
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_137
+ADDR_141
 <Top Level Types>
 ADDR_040
 <Visited Children>
-ADDR_138
+ADDR_142
 0
 <PointerTypeData>
-ADDR_138
+ADDR_142
 PointerType
 __cuda_builtin_threadIdx_t *
 NONE
@@ -4564,15 +4666,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_131
+ADDR_120
 <Id to Class Map>
-ADDR_138
+ADDR_142
 PointerType
 <Visited Children>
-ADDR_139
+ADDR_143
 0
 <CXXConstructorDeclData>
-ADDR_139
+ADDR_143
 CXXConstructorDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4594,7 +4696,7 @@ CXXConstructorDecl
 0
 0
 1
-ADDR_137
+ADDR_141
 __cuda_builtin_threadIdx_t
 __cuda_builtin_threadIdx_t
 3
@@ -4613,10 +4715,10 @@ None
 1
 0
 nullptr_decl
-ADDR_139
+ADDR_143
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -4625,8 +4727,8 @@ ADDR_120
 0
 0
 0
-ADDR_138
-ADDR_131
+ADDR_142
+ADDR_120
 0
 0
 0
@@ -4636,13 +4738,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_139
+ADDR_143
 CXXConstructorDecl
 <Visited Children>
-ADDR_140
+ADDR_144
 0
 <AttributeData>
-ADDR_140
+ADDR_144
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4662,15 +4764,53 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_140
+ADDR_144
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_140
+ADDR_144
 <Visited Children>
-ADDR_141
+ADDR_145
+0
+<TagTypeData>
+ADDR_145
+RecordType
+__cuda_builtin_threadIdx_t
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_121
+<Id to Class Map>
+ADDR_145
+RecordType
+<Visited Children>
+ADDR_146
+0
+<QualTypeData>
+ADDR_146
+QualType
+const __cuda_builtin_threadIdx_t
+NONE
+0
+0
+0
+nullptr_type
+1
+CONST
+NONE
+0
+ADDR_145
+<Id to Class Map>
+ADDR_146
+QualType
+<Visited Children>
+ADDR_147
 0
 <ReferenceTypeData>
-ADDR_141
+ADDR_147
 LValueReferenceType
 const __cuda_builtin_threadIdx_t &
 NONE
@@ -4678,15 +4818,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_142
+ADDR_146
 <Id to Class Map>
-ADDR_141
+ADDR_147
 LValueReferenceType
 <Visited Children>
-ADDR_143
+ADDR_148
 0
 <FunctionProtoTypeData>
-ADDR_143
+ADDR_148
 FunctionProtoType
 void (const __cuda_builtin_threadIdx_t &)
 NONE
@@ -4705,22 +4845,22 @@ C
 ADDR_003
 1
 1
-ADDR_141
+ADDR_147
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_143
+ADDR_148
 FunctionProtoType
 <Top Level Types>
-ADDR_143
+ADDR_148
 <Visited Children>
-ADDR_144
+ADDR_149
 0
 <CXXConstructorDeclData>
-ADDR_144
+ADDR_149
 CXXConstructorDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4742,7 +4882,7 @@ CXXConstructorDecl
 0
 0
 1
-ADDR_140
+ADDR_144
 __cuda_builtin_threadIdx_t
 __cuda_builtin_threadIdx_t
 3
@@ -4750,7 +4890,7 @@ __cuda_builtin_threadIdx_t
 1
 External
 Default
-ADDR_143
+ADDR_148
 0
 0
 0
@@ -4761,10 +4901,10 @@ None
 1
 0
 nullptr_decl
-ADDR_144
+ADDR_149
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -4773,8 +4913,8 @@ ADDR_120
 0
 0
 0
-ADDR_138
-ADDR_131
+ADDR_142
+ADDR_120
 0
 0
 0
@@ -4784,13 +4924,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_144
+ADDR_149
 CXXConstructorDecl
 <Visited Children>
-ADDR_145
+ADDR_150
 0
 <AttributeData>
-ADDR_145
+ADDR_150
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4810,15 +4950,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_145
+ADDR_150
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_145
+ADDR_150
 <Visited Children>
-ADDR_146
+ADDR_151
 0
 <FunctionProtoTypeData>
-ADDR_146
+ADDR_151
 FunctionProtoType
 void (const __cuda_builtin_threadIdx_t &) const
 NONE
@@ -4837,22 +4977,22 @@ C
 ADDR_003
 1
 1
-ADDR_141
+ADDR_147
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_146
+ADDR_151
 FunctionProtoType
 <Top Level Types>
-ADDR_146
+ADDR_151
 <Visited Children>
-ADDR_147
+ADDR_152
 0
 <CXXMethodDeclData>
-ADDR_147
+ADDR_152
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4874,7 +5014,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_145
+ADDR_150
 __cuda_builtin_threadIdx_t
 operator=
 6
@@ -4882,7 +5022,7 @@ operator=
 1
 External
 Default
-ADDR_146
+ADDR_151
 0
 0
 0
@@ -4893,10 +5033,10 @@ None
 1
 0
 nullptr_decl
-ADDR_147
+ADDR_152
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -4905,18 +5045,18 @@ ADDR_120
 0
 1
 0
-ADDR_132
-ADDR_130
+ADDR_136
+ADDR_135
 0
 0
 <Id to Class Map>
-ADDR_147
+ADDR_152
 CXXMethodDecl
 <Visited Children>
-ADDR_148
+ADDR_153
 0
 <AttributeData>
-ADDR_148
+ADDR_153
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -4936,15 +5076,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_148
+ADDR_153
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_148
+ADDR_153
 <Visited Children>
-ADDR_149
+ADDR_154
 0
 <PointerTypeData>
-ADDR_149
+ADDR_154
 PointerType
 __cuda_builtin_threadIdx_t *
 NONE
@@ -4952,15 +5092,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_150
+ADDR_145
 <Id to Class Map>
-ADDR_149
+ADDR_154
 PointerType
 <Visited Children>
-ADDR_151
+ADDR_155
 0
 <FunctionProtoTypeData>
-ADDR_151
+ADDR_155
 FunctionProtoType
 __cuda_builtin_threadIdx_t *() const
 NONE
@@ -4976,7 +5116,7 @@ nullptr_type
 0
 0
 C
-ADDR_149
+ADDR_154
 0
 0
 0
@@ -4985,15 +5125,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_151
+ADDR_155
 FunctionProtoType
 <Top Level Types>
-ADDR_151
+ADDR_155
 <Visited Children>
-ADDR_152
+ADDR_156
 0
 <CXXMethodDeclData>
-ADDR_152
+ADDR_156
 CXXMethodDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 62
@@ -5015,7 +5155,7 @@ CXXMethodDecl
 0
 0
 1
-ADDR_148
+ADDR_153
 __cuda_builtin_threadIdx_t
 operator&
 6
@@ -5023,7 +5163,7 @@ operator&
 1
 External
 Default
-ADDR_151
+ADDR_155
 0
 0
 0
@@ -5034,10 +5174,10 @@ None
 1
 0
 nullptr_decl
-ADDR_152
+ADDR_156
 nullptr_decl
 0
-ADDR_120
+ADDR_121
 0
 0
 1
@@ -5046,31 +5186,31 @@ ADDR_120
 0
 0
 0
-ADDR_132
-ADDR_130
+ADDR_136
+ADDR_135
 0
 0
 <Id to Class Map>
-ADDR_152
+ADDR_156
 CXXMethodDecl
 <Visited Children>
-ADDR_120
-13
-ADDR_116
-ADDR_119
 ADDR_121
-ADDR_124
+13
+ADDR_122
 ADDR_125
-ADDR_128
+ADDR_126
+ADDR_129
+ADDR_130
 ADDR_133
-ADDR_135
-ADDR_136
+ADDR_137
 ADDR_139
-ADDR_144
-ADDR_147
+ADDR_140
+ADDR_143
+ADDR_149
 ADDR_152
+ADDR_156
 <CXXRecordDeclData>
-ADDR_120
+ADDR_121
 CXXRecordDecl
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 52
@@ -5093,20 +5233,20 @@ __cuda_builtin_threadIdx_t
 0
 External
 Default
-ADDR_131
+ADDR_120
 Struct
 1
 0
 0
-ADDR_120
+ADDR_121
 <Id to Class Map>
-ADDR_120
+ADDR_121
 CXXRecordDecl
 <Visited Children>
-ADDR_131
+ADDR_157
 0
 <TagTypeData>
-ADDR_131
+ADDR_157
 RecordType
 __cuda_builtin_threadIdx_t
 NONE
@@ -5114,57 +5254,41 @@ NONE
 0
 0
 nullptr_type
-ADDR_120
-<Id to Class Map>
-ADDR_131
-RecordType
-<Visited Children>
-ADDR_150
-0
-<ElaboratedTypeData>
-ADDR_150
-ElaboratedType
-__cuda_builtin_threadIdx_t
-NONE
-0
-0
-0
-ADDR_131
 None
 
-ADDR_131
+ADDR_121
 <Id to Class Map>
-ADDR_150
-ElaboratedType
+ADDR_157
+RecordType
 <Visited Children>
-ADDR_142
+ADDR_158
 0
 <QualTypeData>
-ADDR_142
+ADDR_158
 QualType
 const __cuda_builtin_threadIdx_t
 NONE
 0
 0
 0
-ADDR_131
+nullptr_type
 1
 CONST
 NONE
 0
-ADDR_150
+ADDR_157
 <Id to Class Map>
-ADDR_142
+ADDR_158
 QualType
 <Top Level Types>
-ADDR_142
+ADDR_158
 <Top Level Types>
-ADDR_142
+ADDR_158
 <Visited Children>
-ADDR_153
+ADDR_159
 0
 <AttributeData>
-ADDR_153
+ADDR_159
 CUDADeviceAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 106
@@ -5182,15 +5306,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_153
+ADDR_159
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_153
+ADDR_159
 <Visited Children>
-ADDR_154
+ADDR_160
 0
 <AttributeData>
-ADDR_154
+ADDR_160
 WeakAttr
 <CLANG_INCLUDE>/__clang_cuda_builtin_vars.h
 106
@@ -5208,17 +5332,17 @@ Weak
 0
 0
 <Id to Class Map>
-ADDR_154
+ADDR_160
 WeakAttr
 <Top Level Attributes>
-ADDR_154
+ADDR_160
 <Top Level Types>
-ADDR_142
+ADDR_158
 <Visited Children>
-ADDR_155
+ADDR_161
 0
 <VarDeclData>
-ADDR_155
+ADDR_161
 VarDecl
 <SYSTEM_INCLUDE>/curand_mtgp32_kernel.h
 124
@@ -5234,8 +5358,8 @@ VarDecl
 0
 0
 2
-ADDR_153
-ADDR_154
+ADDR_159
+ADDR_160
 
 threadIdx
 0
@@ -5243,7 +5367,7 @@ threadIdx
 0
 External
 Default
-ADDR_142
+ADDR_158
 1
 Extern
 NONE
@@ -5254,13 +5378,13 @@ CINIT
 0
 1
 <Id to Class Map>
-ADDR_155
+ADDR_161
 VarDecl
 <Visited Children>
-ADDR_156
+ADDR_162
 0
 <DeclRefExprData>
-ADDR_156
+ADDR_162
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5268,22 +5392,22 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_142
+ADDR_158
 1
 0
 0
 
 0
-ADDR_155
+ADDR_161
 <Id to Class Map>
-ADDR_156
+ADDR_162
 DeclRefExpr
 <Visited Children>
-ADDR_157
+ADDR_163
 1
-ADDR_156
+ADDR_162
 <ExprData>
-ADDR_157
+ADDR_163
 OpaqueValueExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5291,21 +5415,21 @@ OpaqueValueExpr
 <end>
 0
 0
-ADDR_142
+ADDR_158
 1
 0
 0
 <Id to Class Map>
-ADDR_157
+ADDR_163
 OpaqueValueExpr
 <Top Level Types>
-ADDR_061
+ADDR_063
 <Visited Children>
-ADDR_158
+ADDR_164
 1
-ADDR_157
+ADDR_163
 <MSPropertyRefExprData>
-ADDR_158
+ADDR_164
 MSPropertyRefExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5315,25 +5439,25 @@ MSPropertyRefExpr
 50
 0
 0
-ADDR_061
+ADDR_063
 1
 0
 0
-ADDR_157
-ADDR_116
+ADDR_163
+ADDR_122
 0
 0
 <Id to Class Map>
-ADDR_158
+ADDR_164
 MSPropertyRefExpr
 <Top Level Types>
-ADDR_012
+ADDR_014
 <Visited Children>
-ADDR_159
+ADDR_165
 1
-ADDR_157
+ADDR_163
 <MemberExprData>
-ADDR_159
+ADDR_165
 MemberExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5343,26 +5467,26 @@ MemberExpr
 50
 0
 0
-ADDR_012
+ADDR_014
 1
 0
 0
 0
 __fetch_builtin_x
-ADDR_119
-ADDR_119
+ADDR_125
+ADDR_125
 PUBLIC
 <Id to Class Map>
-ADDR_159
+ADDR_165
 MemberExpr
 <Top Level Types>
-ADDR_064
+ADDR_066
 <Visited Children>
-ADDR_160
+ADDR_166
 1
-ADDR_159
+ADDR_165
 <ExprData>
-ADDR_160
+ADDR_166
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5372,21 +5496,21 @@ ImplicitCastExpr
 50
 0
 0
-ADDR_064
+ADDR_066
 0
 0
 0
 <Id to Class Map>
-ADDR_160
+ADDR_166
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_161
+ADDR_167
 1
-ADDR_160
+ADDR_166
 <CallExprData>
-ADDR_161
+ADDR_167
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5396,24 +5520,24 @@ CallExpr
 50
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
-ADDR_119
+ADDR_125
 <Id to Class Map>
-ADDR_161
+ADDR_167
 CallExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_162
+ADDR_168
 3
-ADDR_158
-ADDR_157
-ADDR_161
+ADDR_164
+ADDR_163
+ADDR_167
 <PseudoObjectExprData>
-ADDR_162
+ADDR_168
 PseudoObjectExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5423,23 +5547,23 @@ PseudoObjectExpr
 50
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 1
 <Id to Class Map>
-ADDR_162
+ADDR_168
 PseudoObjectExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_163
+ADDR_169
 2
-ADDR_115
-ADDR_162
+ADDR_119
+ADDR_168
 <BinaryOperatorData>
-ADDR_163
+ADDR_169
 BinaryOperator
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5449,22 +5573,22 @@ BinaryOperator
 50
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 Add
 <Id to Class Map>
-ADDR_163
+ADDR_169
 BinaryOperator
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_164
+ADDR_170
 1
-ADDR_163
+ADDR_169
 <ExprData>
-ADDR_164
+ADDR_170
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5479,14 +5603,14 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_164
+ADDR_170
 ImplicitCastExpr
 <Visited Children>
-ADDR_165
+ADDR_171
 1
-ADDR_164
+ADDR_170
 <VarDeclData>
-ADDR_165
+ADDR_171
 VarDecl
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5520,14 +5644,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_165
+ADDR_171
 VarDecl
 <Visited Children>
-ADDR_166
+ADDR_172
 1
-ADDR_165
+ADDR_171
 <StmtData>
-ADDR_166
+ADDR_172
 DeclStmt
 <TEST_DIR>/atomicAdd.cu
 4
@@ -5538,17 +5662,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_166
+ADDR_172
 DeclStmt
 <Top Level Types>
 ADDR_004
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_167
+ADDR_173
 0
 <DeclRefExprData>
-ADDR_167
+ADDR_173
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5562,18 +5686,18 @@ ADDR_004
 0
 
 0
-ADDR_165
+ADDR_171
 <Id to Class Map>
-ADDR_167
+ADDR_173
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_168
+ADDR_174
 1
-ADDR_167
+ADDR_173
 <ExprData>
-ADDR_168
+ADDR_174
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5586,15 +5710,15 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_168
+ADDR_174
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_169
+ADDR_175
 0
 <IntegerLiteralData>
-ADDR_169
+ADDR_175
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5611,17 +5735,17 @@ ADDR_004
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_169
+ADDR_175
 IntegerLiteral
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_170
+ADDR_176
 2
-ADDR_168
-ADDR_169
+ADDR_174
+ADDR_175
 <BinaryOperatorData>
-ADDR_170
+ADDR_176
 BinaryOperator
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5637,14 +5761,14 @@ ADDR_004
 0
 Rem
 <Id to Class Map>
-ADDR_170
+ADDR_176
 BinaryOperator
 <Visited Children>
-ADDR_171
+ADDR_177
 1
-ADDR_170
+ADDR_176
 <VarDeclData>
-ADDR_171
+ADDR_177
 VarDecl
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5678,14 +5802,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_171
+ADDR_177
 VarDecl
 <Visited Children>
-ADDR_172
+ADDR_178
 1
-ADDR_171
+ADDR_177
 <StmtData>
-ADDR_172
+ADDR_178
 DeclStmt
 <TEST_DIR>/atomicAdd.cu
 5
@@ -5696,13 +5820,13 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_172
+ADDR_178
 DeclStmt
 <Visited Children>
-ADDR_173
+ADDR_179
 0
 <FunctionProtoTypeData>
-ADDR_173
+ADDR_179
 FunctionProtoType
 int (int *, int)
 NONE
@@ -5729,15 +5853,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_173
+ADDR_179
 FunctionProtoType
 <Top Level Types>
-ADDR_173
+ADDR_179
 <Visited Children>
-ADDR_174
+ADDR_180
 0
 <AttributeData>
-ADDR_174
+ADDR_180
 CUDADeviceAttr
 <SYSTEM_INCLUDE>/device_atomic_functions.hpp
 75
@@ -5755,17 +5879,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_174
+ADDR_180
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_174
+ADDR_180
 <Top Level Types>
-ADDR_173
+ADDR_179
 <Visited Children>
-ADDR_175
+ADDR_181
 0
 <AttributeData>
-ADDR_175
+ADDR_181
 CUDADeviceAttr
 <SYSTEM_INCLUDE>/device_atomic_functions.h
 110
@@ -5783,17 +5907,17 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_175
+ADDR_181
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_175
+ADDR_181
 <Top Level Types>
-ADDR_173
+ADDR_179
 <Visited Children>
-ADDR_176
+ADDR_182
 0
 <FunctionDeclData>
-ADDR_176
+ADDR_182
 FunctionDecl
 <SYSTEM_INCLUDE>/device_atomic_functions.h
 110
@@ -5815,7 +5939,7 @@ FunctionDecl
 0
 0
 1
-ADDR_175
+ADDR_181
 
 atomicAdd
 0
@@ -5823,7 +5947,7 @@ atomicAdd
 0
 Internal
 Default
-ADDR_173
+ADDR_179
 0
 0
 0
@@ -5834,19 +5958,19 @@ Static
 0
 0
 nullptr_decl
-ADDR_176
+ADDR_182
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_176
+ADDR_182
 FunctionDecl
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_177
+ADDR_183
 0
 <ParmVarDeclData>
-ADDR_177
+ADDR_183
 ParmVarDecl
 <SYSTEM_INCLUDE>/device_atomic_functions.hpp
 75
@@ -5881,15 +6005,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_177
+ADDR_183
 ParmVarDecl
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_178
+ADDR_184
 0
 <ParmVarDeclData>
-ADDR_178
+ADDR_184
 ParmVarDecl
 <SYSTEM_INCLUDE>/device_atomic_functions.hpp
 75
@@ -5924,13 +6048,13 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_178
+ADDR_184
 ParmVarDecl
 <Visited Children>
-ADDR_179
+ADDR_185
 0
 <StmtData>
-ADDR_179
+ADDR_185
 CompoundStmt
 <SYSTEM_INCLUDE>/device_atomic_functions.hpp
 76
@@ -5941,16 +6065,16 @@ CompoundStmt
 0
 1
 <Id to Class Map>
-ADDR_179
+ADDR_185
 CompoundStmt
 <Visited Children>
-ADDR_180
+ADDR_186
 3
-ADDR_177
-ADDR_178
-ADDR_179
+ADDR_183
+ADDR_184
+ADDR_185
 <FunctionDeclData>
-ADDR_180
+ADDR_186
 FunctionDecl
 <SYSTEM_INCLUDE>/device_atomic_functions.hpp
 75
@@ -5972,7 +6096,7 @@ FunctionDecl
 0
 0
 1
-ADDR_174
+ADDR_180
 
 atomicAdd
 0
@@ -5980,7 +6104,7 @@ atomicAdd
 0
 Internal
 Default
-ADDR_173
+ADDR_179
 0
 0
 0
@@ -5990,18 +6114,18 @@ Static
 0
 0
 0
-ADDR_176
-ADDR_176
+ADDR_182
+ADDR_182
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_180
+ADDR_186
 FunctionDecl
 <Visited Children>
-ADDR_181
+ADDR_187
 0
 <DeclRefExprData>
-ADDR_181
+ADDR_187
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6009,21 +6133,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_173
+ADDR_179
 1
 0
 0
 
 0
-ADDR_180
+ADDR_186
 <Id to Class Map>
-ADDR_181
+ADDR_187
 DeclRefExpr
 <Visited Children>
-ADDR_182
+ADDR_188
 0
 <PointerTypeData>
-ADDR_182
+ADDR_188
 PointerType
 int (*)(int *, int)
 NONE
@@ -6031,18 +6155,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_173
+ADDR_179
 <Id to Class Map>
-ADDR_182
+ADDR_188
 PointerType
 <Top Level Types>
-ADDR_182
+ADDR_188
 <Visited Children>
-ADDR_183
+ADDR_189
 1
-ADDR_181
+ADDR_187
 <ExprData>
-ADDR_183
+ADDR_189
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6050,20 +6174,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_182
+ADDR_188
 0
 0
 0
 <Id to Class Map>
-ADDR_183
+ADDR_189
 ImplicitCastExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_184
+ADDR_190
 0
 <DeclRefExprData>
-ADDR_184
+ADDR_190
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6079,16 +6203,16 @@ ADDR_005
 0
 ADDR_007
 <Id to Class Map>
-ADDR_184
+ADDR_190
 DeclRefExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_185
+ADDR_191
 1
-ADDR_184
+ADDR_190
 <ExprData>
-ADDR_185
+ADDR_191
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6101,15 +6225,15 @@ ADDR_005
 0
 0
 <Id to Class Map>
-ADDR_185
+ADDR_191
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_186
+ADDR_192
 0
 <DeclRefExprData>
-ADDR_186
+ADDR_192
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6123,18 +6247,18 @@ ADDR_004
 0
 
 0
-ADDR_171
+ADDR_177
 <Id to Class Map>
-ADDR_186
+ADDR_192
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_187
+ADDR_193
 1
-ADDR_186
+ADDR_192
 <ExprData>
-ADDR_187
+ADDR_193
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6147,17 +6271,17 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_187
+ADDR_193
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_188
+ADDR_194
 2
-ADDR_185
-ADDR_187
+ADDR_191
+ADDR_193
 <ExprData>
-ADDR_188
+ADDR_194
 ArraySubscriptExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6172,16 +6296,16 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_188
+ADDR_194
 ArraySubscriptExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_189
+ADDR_195
 1
-ADDR_188
+ADDR_194
 <UnaryOperatorData>
-ADDR_189
+ADDR_195
 UnaryOperator
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6198,15 +6322,15 @@ ADDR_005
 AddrOf
 PREFIX
 <Id to Class Map>
-ADDR_189
+ADDR_195
 UnaryOperator
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_190
+ADDR_196
 0
 <IntegerLiteralData>
-ADDR_190
+ADDR_196
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6223,18 +6347,18 @@ ADDR_004
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_190
+ADDR_196
 IntegerLiteral
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_191
+ADDR_197
 3
-ADDR_183
 ADDR_189
-ADDR_190
+ADDR_195
+ADDR_196
 <CallExprData>
-ADDR_191
+ADDR_197
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 7
@@ -6248,18 +6372,18 @@ ADDR_004
 0
 0
 0
-ADDR_180
+ADDR_186
 <Id to Class Map>
-ADDR_191
+ADDR_197
 CallExpr
 <Visited Children>
-ADDR_192
+ADDR_198
 3
-ADDR_166
 ADDR_172
-ADDR_191
+ADDR_178
+ADDR_197
 <StmtData>
-ADDR_192
+ADDR_198
 CompoundStmt
 <TEST_DIR>/atomicAdd.cu
 3
@@ -6270,13 +6394,13 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_192
+ADDR_198
 CompoundStmt
 <Visited Children>
 ADDR_001
 2
 ADDR_007
-ADDR_192
+ADDR_198
 <FunctionDeclData>
 ADDR_001
 FunctionDecl
@@ -6326,12 +6450,12 @@ nullptr_decl
 ADDR_001
 FunctionDecl
 <Top Level Nodes>
-ADDR_193
+ADDR_199
 <Visited Children>
-ADDR_194
+ADDR_200
 0
 <FunctionProtoTypeData>
-ADDR_194
+ADDR_200
 FunctionProtoType
 int ()
 NONE
@@ -6356,17 +6480,17 @@ None
 None
 0
 <Id to Class Map>
-ADDR_194
+ADDR_200
 FunctionProtoType
 <Top Level Types>
-ADDR_194
+ADDR_200
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_195
+ADDR_201
 0
 <VarDeclData>
-ADDR_195
+ADDR_201
 VarDecl
 <TEST_DIR>/atomicAdd.cu
 11
@@ -6400,14 +6524,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_195
+ADDR_201
 VarDecl
 <Visited Children>
-ADDR_196
+ADDR_202
 1
-ADDR_195
+ADDR_201
 <StmtData>
-ADDR_196
+ADDR_202
 DeclStmt
 <TEST_DIR>/atomicAdd.cu
 11
@@ -6418,13 +6542,13 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_196
+ADDR_202
 DeclStmt
 <Visited Children>
-ADDR_197
+ADDR_203
 0
 <BuiltinTypeData>
-ADDR_197
+ADDR_203
 BuiltinType
 unsigned long
 NONE
@@ -6435,13 +6559,13 @@ nullptr_type
 ULong
 unsigned long
 <Id to Class Map>
-ADDR_197
+ADDR_203
 BuiltinType
 <Visited Children>
-ADDR_198
+ADDR_204
 0
 <TypedefNameDeclData>
-ADDR_198
+ADDR_204
 TypedefDecl
 <CLANG_INCLUDE>/__stddef_size_t.h
 18
@@ -6464,54 +6588,38 @@ size_t
 0
 None
 Default
-ADDR_199
-ADDR_197
+ADDR_205
+ADDR_203
 <Id to Class Map>
-ADDR_198
+ADDR_204
 TypedefDecl
 <Visited Children>
-ADDR_199
+ADDR_205
 0
 <TypedefTypeData>
-ADDR_199
+ADDR_205
 TypedefType
 size_t
 NONE
 0
 0
 0
-ADDR_197
-ADDR_198
-<Id to Class Map>
-ADDR_199
-TypedefType
-<Visited Children>
-ADDR_200
-0
-<ElaboratedTypeData>
-ADDR_200
-ElaboratedType
-size_t
-NONE
-0
-0
-0
-ADDR_199
+ADDR_203
 None
 
-ADDR_199
+ADDR_204
 <Id to Class Map>
-ADDR_200
-ElaboratedType
+ADDR_205
+TypedefType
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_201
+ADDR_206
 0
 <IntegerLiteralData>
-ADDR_201
+ADDR_206
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6528,16 +6636,31 @@ ADDR_004
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_201
+ADDR_206
 IntegerLiteral
-<Top Level Types>
-ADDR_197
 <Visited Children>
-ADDR_202
+ADDR_207
+0
+<TypeData>
+ADDR_207
+PredefinedSugarType
+__size_t
+NONE
+0
+0
+0
+ADDR_203
+<Id to Class Map>
+ADDR_207
+PredefinedSugarType
+<Top Level Types>
+ADDR_207
+<Visited Children>
+ADDR_208
 1
-ADDR_201
+ADDR_206
 <ExprData>
-ADDR_202
+ADDR_208
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6545,20 +6668,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_197
+ADDR_207
 0
 0
 0
 <Id to Class Map>
-ADDR_202
+ADDR_208
 ImplicitCastExpr
 <Top Level Types>
-ADDR_197
+ADDR_207
 <Visited Children>
-ADDR_203
+ADDR_209
 0
 <UnaryExprOrTypeTraitExprData>
-ADDR_203
+ADDR_209
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6568,7 +6691,7 @@ UnaryExprOrTypeTraitExpr
 34
 0
 0
-ADDR_197
+ADDR_207
 0
 0
 0
@@ -6579,17 +6702,17 @@ ADDR_004
 sizeof(int)
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_203
+ADDR_209
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
-ADDR_197
+ADDR_207
 <Visited Children>
-ADDR_204
+ADDR_210
 2
-ADDR_202
-ADDR_203
+ADDR_208
+ADDR_209
 <BinaryOperatorData>
-ADDR_204
+ADDR_210
 BinaryOperator
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6599,20 +6722,20 @@ BinaryOperator
 34
 0
 0
-ADDR_197
+ADDR_207
 0
 0
 0
 Mul
 <Id to Class Map>
-ADDR_204
+ADDR_210
 BinaryOperator
 <Visited Children>
-ADDR_205
+ADDR_211
 1
-ADDR_204
+ADDR_210
 <VarDeclData>
-ADDR_205
+ADDR_211
 VarDecl
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6635,7 +6758,7 @@ size
 0
 None
 Default
-ADDR_200
+ADDR_205
 0
 None
 NONE
@@ -6646,14 +6769,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_205
+ADDR_211
 VarDecl
 <Visited Children>
-ADDR_206
+ADDR_212
 1
-ADDR_205
+ADDR_211
 <StmtData>
-ADDR_206
+ADDR_212
 DeclStmt
 <TEST_DIR>/atomicAdd.cu
 12
@@ -6664,15 +6787,33 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_206
+ADDR_212
 DeclStmt
-<Top Level Types>
-ADDR_207
 <Visited Children>
-ADDR_208
+ADDR_213
+0
+<TagTypeData>
+ADDR_213
+EnumType
+cudaError
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_214
+<Id to Class Map>
+ADDR_213
+EnumType
+<Top Level Types>
+ADDR_213
+<Visited Children>
+ADDR_215
 0
 <ValueDeclData>
-ADDR_208
+ADDR_215
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 209
@@ -6695,18 +6836,18 @@ cudaSuccess
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_208
+ADDR_215
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_209
+ADDR_216
 0
 <ValueDeclData>
-ADDR_209
+ADDR_216
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 215
@@ -6729,18 +6870,18 @@ cudaErrorInvalidValue
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_209
+ADDR_216
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_210
+ADDR_217
 0
 <ValueDeclData>
-ADDR_210
+ADDR_217
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 221
@@ -6763,18 +6904,18 @@ cudaErrorMemoryAllocation
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_210
+ADDR_217
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_211
+ADDR_218
 0
 <ValueDeclData>
-ADDR_211
+ADDR_218
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 227
@@ -6797,18 +6938,18 @@ cudaErrorInitializationError
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_211
+ADDR_218
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_212
+ADDR_219
 0
 <ValueDeclData>
-ADDR_212
+ADDR_219
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 234
@@ -6831,18 +6972,18 @@ cudaErrorCudartUnloading
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_212
+ADDR_219
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
-<Visited Children>
 ADDR_213
+<Visited Children>
+ADDR_220
 0
 <ValueDeclData>
-ADDR_213
+ADDR_220
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 241
@@ -6865,18 +7006,18 @@ cudaErrorProfilerDisabled
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_213
+ADDR_220
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_214
+ADDR_221
 0
 <ValueDeclData>
-ADDR_214
+ADDR_221
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 249
@@ -6899,18 +7040,18 @@ cudaErrorProfilerNotInitialized
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_214
+ADDR_221
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_215
+ADDR_222
 0
 <ValueDeclData>
-ADDR_215
+ADDR_222
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 256
@@ -6933,18 +7074,18 @@ cudaErrorProfilerAlreadyStarted
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_215
+ADDR_222
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_216
+ADDR_223
 0
 <ValueDeclData>
-ADDR_216
+ADDR_223
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 263
@@ -6967,18 +7108,18 @@ cudaErrorProfilerAlreadyStopped
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_216
+ADDR_223
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_217
+ADDR_224
 0
 <ValueDeclData>
-ADDR_217
+ADDR_224
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 272
@@ -7001,18 +7142,18 @@ cudaErrorInvalidConfiguration
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_217
+ADDR_224
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_218
+ADDR_225
 0
 <ValueDeclData>
-ADDR_218
+ADDR_225
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 278
@@ -7035,18 +7176,18 @@ cudaErrorInvalidPitchValue
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_218
+ADDR_225
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_219
+ADDR_226
 0
 <ValueDeclData>
-ADDR_219
+ADDR_226
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 284
@@ -7069,18 +7210,18 @@ cudaErrorInvalidSymbol
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_219
+ADDR_226
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_220
+ADDR_227
 0
 <ValueDeclData>
-ADDR_220
+ADDR_227
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 292
@@ -7103,18 +7244,18 @@ cudaErrorInvalidHostPointer
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_220
+ADDR_227
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_221
+ADDR_228
 0
 <ValueDeclData>
-ADDR_221
+ADDR_228
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 300
@@ -7137,18 +7278,18 @@ cudaErrorInvalidDevicePointer
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_221
+ADDR_228
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_222
+ADDR_229
 0
 <ValueDeclData>
-ADDR_222
+ADDR_229
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 306
@@ -7171,18 +7312,18 @@ cudaErrorInvalidTexture
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_222
+ADDR_229
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_223
+ADDR_230
 0
 <ValueDeclData>
-ADDR_223
+ADDR_230
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 312
@@ -7205,18 +7346,18 @@ cudaErrorInvalidTextureBinding
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_223
+ADDR_230
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_224
+ADDR_231
 0
 <ValueDeclData>
-ADDR_224
+ADDR_231
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 319
@@ -7239,18 +7380,18 @@ cudaErrorInvalidChannelDescriptor
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_224
+ADDR_231
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_225
+ADDR_232
 0
 <ValueDeclData>
-ADDR_225
+ADDR_232
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 325
@@ -7273,18 +7414,18 @@ cudaErrorInvalidMemcpyDirection
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_225
+ADDR_232
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_226
+ADDR_233
 0
 <ValueDeclData>
-ADDR_226
+ADDR_233
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 335
@@ -7307,18 +7448,18 @@ cudaErrorAddressOfConstant
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_226
+ADDR_233
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_227
+ADDR_234
 0
 <ValueDeclData>
-ADDR_227
+ADDR_234
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 344
@@ -7341,18 +7482,18 @@ cudaErrorTextureFetchFailed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_227
+ADDR_234
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_228
+ADDR_235
 0
 <ValueDeclData>
-ADDR_228
+ADDR_235
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 353
@@ -7375,18 +7516,18 @@ cudaErrorTextureNotBound
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_228
+ADDR_235
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_229
+ADDR_236
 0
 <ValueDeclData>
-ADDR_229
+ADDR_236
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 362
@@ -7409,18 +7550,18 @@ cudaErrorSynchronizationError
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_229
+ADDR_236
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_230
+ADDR_237
 0
 <ValueDeclData>
-ADDR_230
+ADDR_237
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 368
@@ -7443,18 +7584,18 @@ cudaErrorInvalidFilterSetting
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_230
+ADDR_237
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_231
+ADDR_238
 0
 <ValueDeclData>
-ADDR_231
+ADDR_238
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 374
@@ -7477,18 +7618,18 @@ cudaErrorInvalidNormSetting
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_231
+ADDR_238
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_232
+ADDR_239
 0
 <ValueDeclData>
-ADDR_232
+ADDR_239
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 382
@@ -7511,18 +7652,18 @@ cudaErrorMixedDeviceExecution
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_232
+ADDR_239
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_233
+ADDR_240
 0
 <ValueDeclData>
-ADDR_233
+ADDR_240
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 390
@@ -7545,18 +7686,18 @@ cudaErrorNotYetImplemented
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_233
+ADDR_240
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_234
+ADDR_241
 0
 <ValueDeclData>
-ADDR_234
+ADDR_241
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 399
@@ -7579,18 +7720,18 @@ cudaErrorMemoryValueTooLarge
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_234
+ADDR_241
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_235
+ADDR_242
 0
 <ValueDeclData>
-ADDR_235
+ADDR_242
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 406
@@ -7613,18 +7754,18 @@ cudaErrorStubLibrary
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_235
+ADDR_242
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_236
+ADDR_243
 0
 <ValueDeclData>
-ADDR_236
+ADDR_243
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 413
@@ -7647,18 +7788,18 @@ cudaErrorInsufficientDriver
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_236
+ADDR_243
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_237
+ADDR_244
 0
 <ValueDeclData>
-ADDR_237
+ADDR_244
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 420
@@ -7681,18 +7822,18 @@ cudaErrorCallRequiresNewerDriver
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_237
+ADDR_244
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_238
+ADDR_245
 0
 <ValueDeclData>
-ADDR_238
+ADDR_245
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 426
@@ -7715,18 +7856,18 @@ cudaErrorInvalidSurface
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_238
+ADDR_245
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_239
+ADDR_246
 0
 <ValueDeclData>
-ADDR_239
+ADDR_246
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 432
@@ -7749,18 +7890,18 @@ cudaErrorDuplicateVariableName
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_239
+ADDR_246
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_240
+ADDR_247
 0
 <ValueDeclData>
-ADDR_240
+ADDR_247
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 438
@@ -7783,18 +7924,18 @@ cudaErrorDuplicateTextureName
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_240
+ADDR_247
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_241
+ADDR_248
 0
 <ValueDeclData>
-ADDR_241
+ADDR_248
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 444
@@ -7817,18 +7958,18 @@ cudaErrorDuplicateSurfaceName
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_241
+ADDR_248
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_242
+ADDR_249
 0
 <ValueDeclData>
-ADDR_242
+ADDR_249
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 454
@@ -7851,18 +7992,18 @@ cudaErrorDevicesUnavailable
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_242
+ADDR_249
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_243
+ADDR_250
 0
 <ValueDeclData>
-ADDR_243
+ADDR_250
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 467
@@ -7885,18 +8026,18 @@ cudaErrorIncompatibleDriverContext
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_243
+ADDR_250
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_244
+ADDR_251
 0
 <ValueDeclData>
-ADDR_244
+ADDR_251
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 473
@@ -7919,18 +8060,18 @@ cudaErrorMissingConfiguration
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_244
+ADDR_251
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_245
+ADDR_252
 0
 <ValueDeclData>
-ADDR_245
+ADDR_252
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 482
@@ -7953,18 +8094,18 @@ cudaErrorPriorLaunchFailure
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_245
+ADDR_252
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_246
+ADDR_253
 0
 <ValueDeclData>
-ADDR_246
+ADDR_253
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 489
@@ -7987,18 +8128,18 @@ cudaErrorLaunchMaxDepthExceeded
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_246
+ADDR_253
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_247
+ADDR_254
 0
 <ValueDeclData>
-ADDR_247
+ADDR_254
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 497
@@ -8021,18 +8162,18 @@ cudaErrorLaunchFileScopedTex
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_247
+ADDR_254
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_248
+ADDR_255
 0
 <ValueDeclData>
-ADDR_248
+ADDR_255
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 505
@@ -8055,18 +8196,18 @@ cudaErrorLaunchFileScopedSurf
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_248
+ADDR_255
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_249
+ADDR_256
 0
 <ValueDeclData>
-ADDR_249
+ADDR_256
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 521
@@ -8089,18 +8230,18 @@ cudaErrorSyncDepthExceeded
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_249
+ADDR_256
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_250
+ADDR_257
 0
 <ValueDeclData>
-ADDR_250
+ADDR_257
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 533
@@ -8123,18 +8264,18 @@ cudaErrorLaunchPendingCountExceeded
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_250
+ADDR_257
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_251
+ADDR_258
 0
 <ValueDeclData>
-ADDR_251
+ADDR_258
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 539
@@ -8157,18 +8298,18 @@ cudaErrorInvalidDeviceFunction
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_251
+ADDR_258
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_252
+ADDR_259
 0
 <ValueDeclData>
-ADDR_252
+ADDR_259
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 545
@@ -8191,18 +8332,18 @@ cudaErrorNoDevice
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_252
+ADDR_259
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_253
+ADDR_260
 0
 <ValueDeclData>
-ADDR_253
+ADDR_260
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 552
@@ -8225,18 +8366,18 @@ cudaErrorInvalidDevice
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_253
+ADDR_260
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_254
+ADDR_261
 0
 <ValueDeclData>
-ADDR_254
+ADDR_261
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 557
@@ -8259,18 +8400,18 @@ cudaErrorDeviceNotLicensed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_254
+ADDR_261
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_255
+ADDR_262
 0
 <ValueDeclData>
-ADDR_255
+ADDR_262
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 566
@@ -8293,18 +8434,18 @@ cudaErrorSoftwareValidityNotEstablished
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_255
+ADDR_262
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_256
+ADDR_263
 0
 <ValueDeclData>
-ADDR_256
+ADDR_263
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 571
@@ -8327,18 +8468,18 @@ cudaErrorStartupFailure
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_256
+ADDR_263
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_257
+ADDR_264
 0
 <ValueDeclData>
-ADDR_257
+ADDR_264
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 576
@@ -8361,18 +8502,18 @@ cudaErrorInvalidKernelImage
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_257
+ADDR_264
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_258
+ADDR_265
 0
 <ValueDeclData>
-ADDR_258
+ADDR_265
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 586
@@ -8395,18 +8536,18 @@ cudaErrorDeviceUninitialized
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_258
+ADDR_265
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_259
+ADDR_266
 0
 <ValueDeclData>
-ADDR_259
+ADDR_266
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 591
@@ -8429,18 +8570,18 @@ cudaErrorMapBufferObjectFailed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_259
+ADDR_266
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_260
+ADDR_267
 0
 <ValueDeclData>
-ADDR_260
+ADDR_267
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 596
@@ -8463,18 +8604,18 @@ cudaErrorUnmapBufferObjectFailed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_260
+ADDR_267
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_261
+ADDR_268
 0
 <ValueDeclData>
-ADDR_261
+ADDR_268
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 602
@@ -8497,18 +8638,18 @@ cudaErrorArrayIsMapped
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_261
+ADDR_268
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_262
+ADDR_269
 0
 <ValueDeclData>
-ADDR_262
+ADDR_269
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 607
@@ -8531,18 +8672,18 @@ cudaErrorAlreadyMapped
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_262
+ADDR_269
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_263
+ADDR_270
 0
 <ValueDeclData>
-ADDR_263
+ADDR_270
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 615
@@ -8565,18 +8706,18 @@ cudaErrorNoKernelImageForDevice
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_263
+ADDR_270
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_264
+ADDR_271
 0
 <ValueDeclData>
-ADDR_264
+ADDR_271
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 620
@@ -8599,18 +8740,18 @@ cudaErrorAlreadyAcquired
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_264
+ADDR_271
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_265
+ADDR_272
 0
 <ValueDeclData>
-ADDR_265
+ADDR_272
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 625
@@ -8633,18 +8774,18 @@ cudaErrorNotMapped
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_265
+ADDR_272
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_266
+ADDR_273
 0
 <ValueDeclData>
-ADDR_266
+ADDR_273
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 631
@@ -8667,18 +8808,18 @@ cudaErrorNotMappedAsArray
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_266
+ADDR_273
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_267
+ADDR_274
 0
 <ValueDeclData>
-ADDR_267
+ADDR_274
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 637
@@ -8701,18 +8842,18 @@ cudaErrorNotMappedAsPointer
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_267
+ADDR_274
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_268
+ADDR_275
 0
 <ValueDeclData>
-ADDR_268
+ADDR_275
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 643
@@ -8735,18 +8876,18 @@ cudaErrorECCUncorrectable
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_268
+ADDR_275
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_269
+ADDR_276
 0
 <ValueDeclData>
-ADDR_269
+ADDR_276
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 649
@@ -8769,18 +8910,18 @@ cudaErrorUnsupportedLimit
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_269
+ADDR_276
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_270
+ADDR_277
 0
 <ValueDeclData>
-ADDR_270
+ADDR_277
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 655
@@ -8803,18 +8944,18 @@ cudaErrorDeviceAlreadyInUse
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_270
+ADDR_277
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_271
+ADDR_278
 0
 <ValueDeclData>
-ADDR_271
+ADDR_278
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 661
@@ -8837,18 +8978,18 @@ cudaErrorPeerAccessUnsupported
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_271
+ADDR_278
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_272
+ADDR_279
 0
 <ValueDeclData>
-ADDR_272
+ADDR_279
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 667
@@ -8871,18 +9012,18 @@ cudaErrorInvalidPtx
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_272
+ADDR_279
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_273
+ADDR_280
 0
 <ValueDeclData>
-ADDR_273
+ADDR_280
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 672
@@ -8905,18 +9046,18 @@ cudaErrorInvalidGraphicsContext
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_273
+ADDR_280
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_274
+ADDR_281
 0
 <ValueDeclData>
-ADDR_274
+ADDR_281
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 678
@@ -8939,18 +9080,18 @@ cudaErrorNvlinkUncorrectable
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_274
+ADDR_281
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_275
+ADDR_282
 0
 <ValueDeclData>
-ADDR_275
+ADDR_282
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 685
@@ -8973,18 +9114,18 @@ cudaErrorJitCompilerNotFound
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_275
+ADDR_282
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_276
+ADDR_283
 0
 <ValueDeclData>
-ADDR_276
+ADDR_283
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 692
@@ -9007,18 +9148,18 @@ cudaErrorUnsupportedPtxVersion
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_276
+ADDR_283
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_277
+ADDR_284
 0
 <ValueDeclData>
-ADDR_277
+ADDR_284
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 699
@@ -9041,18 +9182,18 @@ cudaErrorJitCompilationDisabled
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_277
+ADDR_284
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_278
+ADDR_285
 0
 <ValueDeclData>
-ADDR_278
+ADDR_285
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 704
@@ -9075,18 +9216,18 @@ cudaErrorUnsupportedExecAffinity
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_278
+ADDR_285
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_279
+ADDR_286
 0
 <ValueDeclData>
-ADDR_279
+ADDR_286
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 709
@@ -9109,18 +9250,18 @@ cudaErrorInvalidSource
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_279
+ADDR_286
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_280
+ADDR_287
 0
 <ValueDeclData>
-ADDR_280
+ADDR_287
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 714
@@ -9143,18 +9284,18 @@ cudaErrorFileNotFound
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_280
+ADDR_287
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_281
+ADDR_288
 0
 <ValueDeclData>
-ADDR_281
+ADDR_288
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 719
@@ -9177,18 +9318,18 @@ cudaErrorSharedObjectSymbolNotFound
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_281
+ADDR_288
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_282
+ADDR_289
 0
 <ValueDeclData>
-ADDR_282
+ADDR_289
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 724
@@ -9211,18 +9352,18 @@ cudaErrorSharedObjectInitFailed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_282
+ADDR_289
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_283
+ADDR_290
 0
 <ValueDeclData>
-ADDR_283
+ADDR_290
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 729
@@ -9245,18 +9386,18 @@ cudaErrorOperatingSystem
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_283
+ADDR_290
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_284
+ADDR_291
 0
 <ValueDeclData>
-ADDR_284
+ADDR_291
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 736
@@ -9279,18 +9420,18 @@ cudaErrorInvalidResourceHandle
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_284
+ADDR_291
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_285
+ADDR_292
 0
 <ValueDeclData>
-ADDR_285
+ADDR_292
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 742
@@ -9313,18 +9454,18 @@ cudaErrorIllegalState
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_285
+ADDR_292
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_286
+ADDR_293
 0
 <ValueDeclData>
-ADDR_286
+ADDR_293
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 749
@@ -9347,18 +9488,18 @@ cudaErrorSymbolNotFound
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_286
+ADDR_293
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_287
+ADDR_294
 0
 <ValueDeclData>
-ADDR_287
+ADDR_294
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 757
@@ -9381,18 +9522,18 @@ cudaErrorNotReady
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_287
+ADDR_294
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_288
+ADDR_295
 0
 <ValueDeclData>
-ADDR_288
+ADDR_295
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 765
@@ -9415,18 +9556,18 @@ cudaErrorIllegalAddress
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_288
+ADDR_295
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_289
+ADDR_296
 0
 <ValueDeclData>
-ADDR_289
+ADDR_296
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 774
@@ -9449,18 +9590,18 @@ cudaErrorLaunchOutOfResources
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_289
+ADDR_296
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_290
+ADDR_297
 0
 <ValueDeclData>
-ADDR_290
+ADDR_297
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 785
@@ -9483,18 +9624,18 @@ cudaErrorLaunchTimeout
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_290
+ADDR_297
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_291
+ADDR_298
 0
 <ValueDeclData>
-ADDR_291
+ADDR_298
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 791
@@ -9517,18 +9658,18 @@ cudaErrorLaunchIncompatibleTexturing
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_291
+ADDR_298
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_292
+ADDR_299
 0
 <ValueDeclData>
-ADDR_292
+ADDR_299
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 798
@@ -9551,18 +9692,18 @@ cudaErrorPeerAccessAlreadyEnabled
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_292
+ADDR_299
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_293
+ADDR_300
 0
 <ValueDeclData>
-ADDR_293
+ADDR_300
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 805
@@ -9585,18 +9726,18 @@ cudaErrorPeerAccessNotEnabled
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_293
+ADDR_300
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_294
+ADDR_301
 0
 <ValueDeclData>
-ADDR_294
+ADDR_301
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 818
@@ -9619,18 +9760,18 @@ cudaErrorSetOnActiveProcess
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_294
+ADDR_301
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_295
+ADDR_302
 0
 <ValueDeclData>
-ADDR_295
+ADDR_302
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 825
@@ -9653,18 +9794,18 @@ cudaErrorContextIsDestroyed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_295
+ADDR_302
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_296
+ADDR_303
 0
 <ValueDeclData>
-ADDR_296
+ADDR_303
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 832
@@ -9687,18 +9828,18 @@ cudaErrorAssert
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_296
+ADDR_303
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_297
+ADDR_304
 0
 <ValueDeclData>
-ADDR_297
+ADDR_304
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 839
@@ -9721,18 +9862,18 @@ cudaErrorTooManyPeers
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_297
+ADDR_304
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_298
+ADDR_305
 0
 <ValueDeclData>
-ADDR_298
+ADDR_305
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 845
@@ -9755,18 +9896,18 @@ cudaErrorHostMemoryAlreadyRegistered
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_298
+ADDR_305
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_299
+ADDR_306
 0
 <ValueDeclData>
-ADDR_299
+ADDR_306
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 851
@@ -9789,18 +9930,18 @@ cudaErrorHostMemoryNotRegistered
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_299
+ADDR_306
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_300
+ADDR_307
 0
 <ValueDeclData>
-ADDR_300
+ADDR_307
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 860
@@ -9823,18 +9964,18 @@ cudaErrorHardwareStackError
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_300
+ADDR_307
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_301
+ADDR_308
 0
 <ValueDeclData>
-ADDR_301
+ADDR_308
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 868
@@ -9857,18 +9998,18 @@ cudaErrorIllegalInstruction
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_301
+ADDR_308
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_302
+ADDR_309
 0
 <ValueDeclData>
-ADDR_302
+ADDR_309
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 877
@@ -9891,18 +10032,18 @@ cudaErrorMisalignedAddress
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_302
+ADDR_309
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_303
+ADDR_310
 0
 <ValueDeclData>
-ADDR_303
+ADDR_310
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 888
@@ -9925,18 +10066,18 @@ cudaErrorInvalidAddressSpace
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_303
+ADDR_310
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_304
+ADDR_311
 0
 <ValueDeclData>
-ADDR_304
+ADDR_311
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 896
@@ -9959,18 +10100,18 @@ cudaErrorInvalidPc
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_304
+ADDR_311
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_305
+ADDR_312
 0
 <ValueDeclData>
-ADDR_305
+ADDR_312
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 907
@@ -9993,18 +10134,18 @@ cudaErrorLaunchFailure
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_305
+ADDR_312
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_306
+ADDR_313
 0
 <ValueDeclData>
-ADDR_306
+ADDR_313
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 916
@@ -10027,18 +10168,18 @@ cudaErrorCooperativeLaunchTooLarge
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_306
+ADDR_313
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_307
+ADDR_314
 0
 <ValueDeclData>
-ADDR_307
+ADDR_314
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 921
@@ -10061,18 +10202,18 @@ cudaErrorNotPermitted
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_307
+ADDR_314
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_308
+ADDR_315
 0
 <ValueDeclData>
-ADDR_308
+ADDR_315
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 927
@@ -10095,18 +10236,18 @@ cudaErrorNotSupported
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_308
+ADDR_315
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_309
+ADDR_316
 0
 <ValueDeclData>
-ADDR_309
+ADDR_316
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 936
@@ -10129,18 +10270,18 @@ cudaErrorSystemNotReady
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_309
+ADDR_316
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_310
+ADDR_317
 0
 <ValueDeclData>
-ADDR_310
+ADDR_317
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 943
@@ -10163,18 +10304,18 @@ cudaErrorSystemDriverMismatch
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_310
+ADDR_317
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_311
+ADDR_318
 0
 <ValueDeclData>
-ADDR_311
+ADDR_318
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 952
@@ -10197,18 +10338,18 @@ cudaErrorCompatNotSupportedOnDevice
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_311
+ADDR_318
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_312
+ADDR_319
 0
 <ValueDeclData>
-ADDR_312
+ADDR_319
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 957
@@ -10231,18 +10372,18 @@ cudaErrorMpsConnectionFailed
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_312
+ADDR_319
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_313
+ADDR_320
 0
 <ValueDeclData>
-ADDR_313
+ADDR_320
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 962
@@ -10265,18 +10406,18 @@ cudaErrorMpsRpcFailure
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_313
+ADDR_320
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_314
+ADDR_321
 0
 <ValueDeclData>
-ADDR_314
+ADDR_321
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 968
@@ -10299,18 +10440,18 @@ cudaErrorMpsServerNotReady
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_314
+ADDR_321
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_315
+ADDR_322
 0
 <ValueDeclData>
-ADDR_315
+ADDR_322
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 973
@@ -10333,18 +10474,18 @@ cudaErrorMpsMaxClientsReached
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_315
+ADDR_322
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_316
+ADDR_323
 0
 <ValueDeclData>
-ADDR_316
+ADDR_323
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 978
@@ -10367,18 +10508,18 @@ cudaErrorMpsMaxConnectionsReached
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_316
+ADDR_323
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_317
+ADDR_324
 0
 <ValueDeclData>
-ADDR_317
+ADDR_324
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 983
@@ -10401,18 +10542,18 @@ cudaErrorMpsClientTerminated
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_317
+ADDR_324
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_318
+ADDR_325
 0
 <ValueDeclData>
-ADDR_318
+ADDR_325
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 988
@@ -10435,18 +10576,18 @@ cudaErrorCdpNotSupported
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_318
+ADDR_325
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_319
+ADDR_326
 0
 <ValueDeclData>
-ADDR_319
+ADDR_326
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 993
@@ -10469,18 +10610,18 @@ cudaErrorCdpVersionMismatch
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_319
+ADDR_326
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_320
+ADDR_327
 0
 <ValueDeclData>
-ADDR_320
+ADDR_327
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 998
@@ -10503,18 +10644,18 @@ cudaErrorStreamCaptureUnsupported
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_320
+ADDR_327
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_321
+ADDR_328
 0
 <ValueDeclData>
-ADDR_321
+ADDR_328
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1004
@@ -10537,18 +10678,18 @@ cudaErrorStreamCaptureInvalidated
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_321
+ADDR_328
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_322
+ADDR_329
 0
 <ValueDeclData>
-ADDR_322
+ADDR_329
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1010
@@ -10571,18 +10712,18 @@ cudaErrorStreamCaptureMerge
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_322
+ADDR_329
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_323
+ADDR_330
 0
 <ValueDeclData>
-ADDR_323
+ADDR_330
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1015
@@ -10605,18 +10746,18 @@ cudaErrorStreamCaptureUnmatched
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_323
+ADDR_330
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_324
+ADDR_331
 0
 <ValueDeclData>
-ADDR_324
+ADDR_331
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1021
@@ -10639,18 +10780,18 @@ cudaErrorStreamCaptureUnjoined
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_324
+ADDR_331
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_325
+ADDR_332
 0
 <ValueDeclData>
-ADDR_325
+ADDR_332
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1028
@@ -10673,18 +10814,18 @@ cudaErrorStreamCaptureIsolation
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_325
+ADDR_332
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_326
+ADDR_333
 0
 <ValueDeclData>
-ADDR_326
+ADDR_333
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1034
@@ -10707,18 +10848,18 @@ cudaErrorStreamCaptureImplicit
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_326
+ADDR_333
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_327
+ADDR_334
 0
 <ValueDeclData>
-ADDR_327
+ADDR_334
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1040
@@ -10741,18 +10882,18 @@ cudaErrorCapturedEvent
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_327
+ADDR_334
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_328
+ADDR_335
 0
 <ValueDeclData>
-ADDR_328
+ADDR_335
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1047
@@ -10775,18 +10916,18 @@ cudaErrorStreamCaptureWrongThread
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_328
+ADDR_335
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_329
+ADDR_336
 0
 <ValueDeclData>
-ADDR_329
+ADDR_336
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1052
@@ -10809,18 +10950,18 @@ cudaErrorTimeout
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_329
+ADDR_336
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_330
+ADDR_337
 0
 <ValueDeclData>
-ADDR_330
+ADDR_337
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1058
@@ -10843,18 +10984,18 @@ cudaErrorGraphExecUpdateFailure
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_330
+ADDR_337
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_331
+ADDR_338
 0
 <ValueDeclData>
-ADDR_331
+ADDR_338
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1068
@@ -10877,18 +11018,18 @@ cudaErrorExternalDevice
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_331
+ADDR_338
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_332
+ADDR_339
 0
 <ValueDeclData>
-ADDR_332
+ADDR_339
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1074
@@ -10911,18 +11052,18 @@ cudaErrorInvalidClusterSize
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_332
+ADDR_339
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_333
+ADDR_340
 0
 <ValueDeclData>
-ADDR_333
+ADDR_340
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1079
@@ -10945,18 +11086,18 @@ cudaErrorUnknown
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_333
+ADDR_340
 EnumConstantDecl
 <Top Level Types>
-ADDR_207
+ADDR_213
 <Visited Children>
-ADDR_334
+ADDR_341
 0
 <ValueDeclData>
-ADDR_334
+ADDR_341
 EnumConstantDecl
 <SYSTEM_INCLUDE>/driver_types.h
 1087
@@ -10979,21 +11120,14 @@ cudaErrorApiFailureBase
 0
 External
 Default
-ADDR_207
+ADDR_213
 0
 <Id to Class Map>
-ADDR_334
+ADDR_341
 EnumConstantDecl
 <Visited Children>
-ADDR_335
-127
-ADDR_208
-ADDR_209
-ADDR_210
-ADDR_211
-ADDR_212
-ADDR_213
 ADDR_214
+127
 ADDR_215
 ADDR_216
 ADDR_217
@@ -11114,8 +11248,15 @@ ADDR_331
 ADDR_332
 ADDR_333
 ADDR_334
-<EnumDeclData>
 ADDR_335
+ADDR_336
+ADDR_337
+ADDR_338
+ADDR_339
+ADDR_340
+ADDR_341
+<EnumDeclData>
+ADDR_214
 EnumDecl
 <SYSTEM_INCLUDE>/driver_types.h
 202
@@ -11138,53 +11279,37 @@ cudaError
 0
 External
 Default
-ADDR_207
+ADDR_213
 Enum
 1
 NO_SCOPE
-ADDR_009
+ADDR_011
 <Id to Class Map>
-ADDR_335
+ADDR_214
 EnumDecl
 <Visited Children>
-ADDR_207
+ADDR_342
 0
 <TagTypeData>
-ADDR_207
+ADDR_342
 EnumType
-cudaError
-NONE
-0
-0
-0
-nullptr_type
-ADDR_335
-<Id to Class Map>
-ADDR_207
-EnumType
-<Visited Children>
-ADDR_336
-0
-<ElaboratedTypeData>
-ADDR_336
-ElaboratedType
 enum cudaError
 NONE
 0
 0
 0
-ADDR_207
+nullptr_type
 Enum
 
-ADDR_207
+ADDR_214
 <Id to Class Map>
-ADDR_336
-ElaboratedType
+ADDR_342
+EnumType
 <Visited Children>
-ADDR_337
+ADDR_343
 0
 <TypedefNameDeclData>
-ADDR_337
+ADDR_343
 TypedefDecl
 <SYSTEM_INCLUDE>/driver_types.h
 2780
@@ -11207,50 +11332,34 @@ cudaError_t
 0
 None
 Default
-ADDR_338
-ADDR_336
+ADDR_344
+ADDR_342
 <Id to Class Map>
-ADDR_337
+ADDR_343
 TypedefDecl
 <Visited Children>
-ADDR_338
+ADDR_344
 0
 <TypedefTypeData>
-ADDR_338
+ADDR_344
 TypedefType
 cudaError_t
 NONE
 0
 0
 0
-ADDR_336
-ADDR_337
-<Id to Class Map>
-ADDR_338
-TypedefType
-<Visited Children>
-ADDR_339
-0
-<ElaboratedTypeData>
-ADDR_339
-ElaboratedType
-cudaError_t
-NONE
-0
-0
-0
-ADDR_338
+ADDR_342
 None
 
-ADDR_338
+ADDR_343
 <Id to Class Map>
-ADDR_339
-ElaboratedType
+ADDR_344
+TypedefType
 <Visited Children>
-ADDR_340
+ADDR_345
 0
 <TemplateTypeParmTypeData>
-ADDR_340
+ADDR_345
 TemplateTypeParmType
 T
 DEPENDENT
@@ -11261,15 +11370,15 @@ nullptr_type
 0
 0
 0
-ADDR_341
+ADDR_346
 <Id to Class Map>
-ADDR_340
+ADDR_345
 TemplateTypeParmType
 <Visited Children>
-ADDR_341
+ADDR_346
 0
 <TemplateTypeParmDeclData>
-ADDR_341
+ADDR_346
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 628
@@ -11292,18 +11401,18 @@ T
 0
 None
 Default
-ADDR_340
+ADDR_345
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_341
+ADDR_346
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_342
+ADDR_347
 0
 <SubstTemplateTypeParmTypeData>
-ADDR_342
+ADDR_347
 SubstTemplateTypeParmType
 int
 NONE
@@ -11311,16 +11420,16 @@ NONE
 0
 0
 ADDR_004
-ADDR_341
+ADDR_346
 ADDR_004
 <Id to Class Map>
-ADDR_342
+ADDR_347
 SubstTemplateTypeParmType
 <Visited Children>
-ADDR_343
+ADDR_348
 0
 <PointerTypeData>
-ADDR_343
+ADDR_348
 PointerType
 int *
 NONE
@@ -11328,15 +11437,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_342
+ADDR_347
 <Id to Class Map>
-ADDR_343
+ADDR_348
 PointerType
 <Visited Children>
-ADDR_344
+ADDR_349
 0
 <PointerTypeData>
-ADDR_344
+ADDR_349
 PointerType
 int **
 NONE
@@ -11344,15 +11453,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_343
+ADDR_348
 <Id to Class Map>
-ADDR_344
+ADDR_349
 PointerType
 <Visited Children>
-ADDR_345
+ADDR_350
 0
 <FunctionProtoTypeData>
-ADDR_345
+ADDR_350
 FunctionProtoType
 cudaError_t (int **, size_t, unsigned int)
 NONE
@@ -11368,27 +11477,27 @@ nullptr_type
 0
 0
 C
-ADDR_339
-3
-3
 ADDR_344
-ADDR_200
-ADDR_009
+3
+3
+ADDR_349
+ADDR_205
+ADDR_011
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_345
+ADDR_350
 FunctionProtoType
 <Top Level Types>
-ADDR_345
+ADDR_350
 <Visited Children>
-ADDR_346
+ADDR_351
 0
 <AttributeData>
-ADDR_346
+ADDR_351
 CUDAHostAttr
 <SYSTEM_INCLUDE>/cuda_runtime.h
 629
@@ -11406,17 +11515,17 @@ CUDAHost
 0
 0
 <Id to Class Map>
-ADDR_346
+ADDR_351
 CUDAHostAttr
 <Top Level Attributes>
-ADDR_346
+ADDR_351
 <Top Level Types>
-ADDR_345
+ADDR_350
 <Visited Children>
-ADDR_347
+ADDR_352
 0
 <AttributeData>
-ADDR_347
+ADDR_352
 CUDAHostAttr
 <SYSTEM_INCLUDE>/cuda_runtime.h
 629
@@ -11434,15 +11543,15 @@ CUDAHost
 0
 0
 <Id to Class Map>
-ADDR_347
+ADDR_352
 CUDAHostAttr
 <Top Level Attributes>
-ADDR_347
+ADDR_352
 <Visited Children>
-ADDR_348
+ADDR_353
 0
 <PointerTypeData>
-ADDR_348
+ADDR_353
 PointerType
 T *
 DEPENDENT
@@ -11450,15 +11559,15 @@ DEPENDENT
 0
 0
 nullptr_type
-ADDR_340
+ADDR_345
 <Id to Class Map>
-ADDR_348
+ADDR_353
 PointerType
 <Visited Children>
-ADDR_349
+ADDR_354
 0
 <PointerTypeData>
-ADDR_349
+ADDR_354
 PointerType
 T **
 DEPENDENT
@@ -11466,15 +11575,15 @@ DEPENDENT
 0
 0
 nullptr_type
-ADDR_348
+ADDR_353
 <Id to Class Map>
-ADDR_349
+ADDR_354
 PointerType
 <Visited Children>
-ADDR_350
+ADDR_355
 0
 <FunctionProtoTypeData>
-ADDR_350
+ADDR_355
 FunctionProtoType
 cudaError_t (T **, size_t, unsigned int)
 DEPENDENT
@@ -11490,27 +11599,27 @@ nullptr_type
 0
 0
 C
-ADDR_339
+ADDR_344
 3
 3
-ADDR_349
-ADDR_200
-ADDR_009
+ADDR_354
+ADDR_205
+ADDR_011
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_350
+ADDR_355
 FunctionProtoType
 <Top Level Types>
-ADDR_350
+ADDR_355
 <Visited Children>
-ADDR_351
+ADDR_356
 0
 <FunctionDeclData>
-ADDR_351
+ADDR_356
 FunctionDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 629
@@ -11526,7 +11635,7 @@ FunctionDecl
 0
 0
 1
-ADDR_347
+ADDR_352
 
 cudaMallocManaged
 0
@@ -11534,7 +11643,7 @@ cudaMallocManaged
 0
 Internal
 Default
-ADDR_350
+ADDR_355
 0
 0
 1
@@ -11545,19 +11654,19 @@ Static
 0
 0
 nullptr_decl
-ADDR_351
+ADDR_356
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_351
+ADDR_356
 FunctionDecl
 <Top Level Types>
-ADDR_344
+ADDR_349
 <Visited Children>
-ADDR_352
+ADDR_357
 0
 <ParmVarDeclData>
-ADDR_352
+ADDR_357
 ParmVarDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 630
@@ -11580,7 +11689,7 @@ devPtr
 0
 None
 Default
-ADDR_344
+ADDR_349
 0
 None
 NONE
@@ -11592,15 +11701,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_352
+ADDR_357
 ParmVarDecl
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Visited Children>
-ADDR_353
+ADDR_358
 0
 <ParmVarDeclData>
-ADDR_353
+ADDR_358
 ParmVarDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 631
@@ -11623,7 +11732,7 @@ size
 0
 None
 Default
-ADDR_200
+ADDR_205
 0
 None
 NONE
@@ -11635,15 +11744,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_353
+ADDR_358
 ParmVarDecl
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_354
+ADDR_359
 0
 <ParmVarDeclData>
-ADDR_354
+ADDR_359
 ParmVarDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 632
@@ -11672,7 +11781,7 @@ flags
 0
 None
 Default
-ADDR_009
+ADDR_011
 0
 None
 NONE
@@ -11684,16 +11793,16 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_354
+ADDR_359
 ParmVarDecl
 <Visited Children>
-ADDR_355
+ADDR_360
 3
-ADDR_352
-ADDR_353
-ADDR_354
+ADDR_357
+ADDR_358
+ADDR_359
 <FunctionDeclData>
-ADDR_355
+ADDR_360
 FunctionDecl
 <SYSTEM_INCLUDE>/cuda_runtime.h
 629
@@ -11709,7 +11818,7 @@ FunctionDecl
 0
 0
 1
-ADDR_346
+ADDR_351
 
 cudaMallocManaged
 0
@@ -11717,7 +11826,7 @@ cudaMallocManaged
 0
 Internal
 Default
-ADDR_345
+ADDR_350
 0
 0
 3
@@ -11728,19 +11837,19 @@ Static
 0
 0
 nullptr_decl
-ADDR_355
-ADDR_351
+ADDR_360
+ADDR_356
 1
 Type
 ADDR_004
 <Id to Class Map>
-ADDR_355
+ADDR_360
 FunctionDecl
 <Visited Children>
-ADDR_356
+ADDR_361
 0
 <DeclRefExprData>
-ADDR_356
+ADDR_361
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11748,21 +11857,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_345
+ADDR_350
 1
 0
 0
 
 0
-ADDR_355
+ADDR_360
 <Id to Class Map>
-ADDR_356
+ADDR_361
 DeclRefExpr
 <Visited Children>
-ADDR_357
+ADDR_362
 0
 <PointerTypeData>
-ADDR_357
+ADDR_362
 PointerType
 cudaError_t (*)(int **, size_t, unsigned int)
 NONE
@@ -11770,18 +11879,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_345
+ADDR_350
 <Id to Class Map>
-ADDR_357
+ADDR_362
 PointerType
 <Top Level Types>
-ADDR_357
+ADDR_362
 <Visited Children>
-ADDR_358
+ADDR_363
 1
-ADDR_356
+ADDR_361
 <ExprData>
-ADDR_358
+ADDR_363
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11789,20 +11898,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_357
+ADDR_362
 0
 0
 0
 <Id to Class Map>
-ADDR_358
+ADDR_363
 ImplicitCastExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_359
+ADDR_364
 0
 <DeclRefExprData>
-ADDR_359
+ADDR_364
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11816,15 +11925,15 @@ ADDR_005
 0
 
 0
-ADDR_195
+ADDR_201
 <Id to Class Map>
-ADDR_359
+ADDR_364
 DeclRefExpr
 <Visited Children>
-ADDR_360
+ADDR_365
 0
 <PointerTypeData>
-ADDR_360
+ADDR_365
 PointerType
 int **
 NONE
@@ -11834,16 +11943,16 @@ NONE
 nullptr_type
 ADDR_005
 <Id to Class Map>
-ADDR_360
+ADDR_365
 PointerType
 <Top Level Types>
-ADDR_360
+ADDR_365
 <Visited Children>
-ADDR_361
+ADDR_366
 1
-ADDR_359
+ADDR_364
 <UnaryOperatorData>
-ADDR_361
+ADDR_366
 UnaryOperator
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11853,22 +11962,22 @@ UnaryOperator
 24
 0
 0
-ADDR_360
+ADDR_365
 0
 0
 0
 AddrOf
 PREFIX
 <Id to Class Map>
-ADDR_361
+ADDR_366
 UnaryOperator
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Visited Children>
-ADDR_362
+ADDR_367
 0
 <DeclRefExprData>
-ADDR_362
+ADDR_367
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11876,24 +11985,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_200
+ADDR_205
 1
 0
 0
 
 0
-ADDR_205
+ADDR_211
 <Id to Class Map>
-ADDR_362
+ADDR_367
 DeclRefExpr
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Visited Children>
-ADDR_363
+ADDR_368
 1
-ADDR_362
+ADDR_367
 <ExprData>
-ADDR_363
+ADDR_368
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11901,42 +12010,42 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_200
+ADDR_205
 0
 0
 0
 <Id to Class Map>
-ADDR_363
+ADDR_368
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_364
+ADDR_369
 0
 <ExprData>
-ADDR_364
+ADDR_369
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 1
 <Id to Class Map>
-ADDR_364
+ADDR_369
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_339
+ADDR_344
 <Visited Children>
-ADDR_365
+ADDR_370
 4
-ADDR_358
-ADDR_361
 ADDR_363
-ADDR_364
+ADDR_366
+ADDR_368
+ADDR_369
 <CallExprData>
-ADDR_365
+ADDR_370
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 14
@@ -11946,21 +12055,21 @@ CallExpr
 31
 0
 0
-ADDR_339
+ADDR_344
 0
 0
 0
-ADDR_355
+ADDR_360
 <Id to Class Map>
-ADDR_365
+ADDR_370
 CallExpr
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_366
+ADDR_371
 0
 <DeclRefExprData>
-ADDR_366
+ADDR_371
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -11976,13 +12085,13 @@ ADDR_006
 0
 ADDR_001
 <Id to Class Map>
-ADDR_366
+ADDR_371
 DeclRefExpr
 <Visited Children>
-ADDR_367
+ADDR_372
 0
 <PointerTypeData>
-ADDR_367
+ADDR_372
 PointerType
 void (*)(int *)
 NONE
@@ -11992,16 +12101,16 @@ NONE
 nullptr_type
 ADDR_006
 <Id to Class Map>
-ADDR_367
+ADDR_372
 PointerType
 <Top Level Types>
-ADDR_367
+ADDR_372
 <Visited Children>
-ADDR_368
+ADDR_373
 1
-ADDR_366
+ADDR_371
 <ExprData>
-ADDR_368
+ADDR_373
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -12009,36 +12118,36 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_367
+ADDR_372
 0
 0
 0
 <Id to Class Map>
-ADDR_368
+ADDR_373
 ImplicitCastExpr
 <Visited Children>
-ADDR_369
+ADDR_374
 0
-<ElaboratedTypeData>
-ADDR_369
-ElaboratedType
+<TagTypeData>
+ADDR_374
+RecordType
 struct dim3
 NONE
 0
 0
 0
-ADDR_025
+nullptr_type
 Struct
 
-ADDR_025
+ADDR_026
 <Id to Class Map>
-ADDR_369
-ElaboratedType
+ADDR_374
+RecordType
 <Visited Children>
-ADDR_370
+ADDR_375
 0
 <TypedefNameDeclData>
-ADDR_370
+ADDR_375
 TypedefDecl
 <SYSTEM_INCLUDE>/vector_types.h
 434
@@ -12061,50 +12170,34 @@ dim3
 0
 None
 Default
-ADDR_371
-ADDR_369
+ADDR_376
+ADDR_374
 <Id to Class Map>
-ADDR_370
+ADDR_375
 TypedefDecl
 <Visited Children>
-ADDR_371
+ADDR_376
 0
 <TypedefTypeData>
-ADDR_371
+ADDR_376
 TypedefType
 dim3
 NONE
 0
 0
 0
-ADDR_369
-ADDR_370
-<Id to Class Map>
-ADDR_371
-TypedefType
-<Visited Children>
-ADDR_372
-0
-<ElaboratedTypeData>
-ADDR_372
-ElaboratedType
-dim3
-NONE
-0
-0
-0
-ADDR_371
+ADDR_374
 None
 
-ADDR_371
+ADDR_375
 <Id to Class Map>
-ADDR_372
-ElaboratedType
+ADDR_376
+TypedefType
 <Visited Children>
-ADDR_373
+ADDR_377
 0
 <PointerTypeData>
-ADDR_373
+ADDR_377
 PointerType
 void *
 NONE
@@ -12114,13 +12207,13 @@ NONE
 nullptr_type
 ADDR_003
 <Id to Class Map>
-ADDR_373
+ADDR_377
 PointerType
 <Visited Children>
-ADDR_374
+ADDR_378
 0
 <FunctionProtoTypeData>
-ADDR_374
+ADDR_378
 FunctionProtoType
 unsigned int (dim3, dim3, size_t, void *)
 NONE
@@ -12136,38 +12229,38 @@ nullptr_type
 0
 0
 C
-ADDR_009
+ADDR_011
 4
 4
-ADDR_372
-ADDR_372
-ADDR_200
-ADDR_373
+ADDR_376
+ADDR_376
+ADDR_205
+ADDR_377
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_374
+ADDR_378
 FunctionProtoType
 <Top Level Types>
-ADDR_374
+ADDR_378
 <Top Level Types>
-ADDR_374
+ADDR_378
 <Top Level Types>
-ADDR_372
+ADDR_376
 <Visited Children>
-ADDR_375
+ADDR_379
 0
 <ParmVarDeclData>
-ADDR_375
+ADDR_379
 ParmVarDecl
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-498
+516
 49
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-498
+516
 54
 0
 1
@@ -12184,7 +12277,7 @@ gridDim
 0
 None
 Default
-ADDR_372
+ADDR_376
 0
 None
 NONE
@@ -12196,21 +12289,21 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_375
+ADDR_379
 ParmVarDecl
 <Top Level Types>
-ADDR_372
-<Visited Children>
 ADDR_376
+<Visited Children>
+ADDR_380
 0
 <ParmVarDeclData>
-ADDR_376
+ADDR_380
 ParmVarDecl
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-498
+516
 63
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-498
+516
 68
 0
 1
@@ -12227,7 +12320,7 @@ blockDim
 0
 None
 Default
-ADDR_372
+ADDR_376
 0
 None
 NONE
@@ -12239,21 +12332,21 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_376
+ADDR_380
 ParmVarDecl
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Visited Children>
-ADDR_377
+ADDR_381
 0
 <ParmVarDeclData>
-ADDR_377
+ADDR_381
 ParmVarDecl
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-499
+517
 49
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-499
+517
 68
 0
 1
@@ -12270,7 +12363,7 @@ sharedMem
 0
 None
 Default
-ADDR_200
+ADDR_205
 0
 None
 NONE
@@ -12282,21 +12375,21 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_377
+ADDR_381
 ParmVarDecl
 <Top Level Types>
-ADDR_373
+ADDR_377
 <Visited Children>
-ADDR_378
+ADDR_382
 0
 <ParmVarDeclData>
-ADDR_378
+ADDR_382
 ParmVarDecl
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-500
+518
 49
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-500
+518
 64
 0
 1
@@ -12313,7 +12406,7 @@ stream
 0
 None
 Default
-ADDR_373
+ADDR_377
 0
 None
 NONE
@@ -12325,23 +12418,23 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_378
+ADDR_382
 ParmVarDecl
 <Visited Children>
-ADDR_379
+ADDR_383
 4
-ADDR_375
-ADDR_376
-ADDR_377
-ADDR_378
-<FunctionDeclData>
 ADDR_379
+ADDR_380
+ADDR_381
+ADDR_382
+<FunctionDeclData>
+ADDR_383
 FunctionDecl
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-498
+516
 12
 <CLANG_INCLUDE>/__clang_cuda_runtime_wrapper.h
-500
+518
 65
 0
 1
@@ -12358,7 +12451,7 @@ __cudaPushCallConfiguration
 0
 External
 Default
-ADDR_374
+ADDR_378
 0
 0
 0
@@ -12369,17 +12462,17 @@ None
 0
 0
 nullptr_decl
-ADDR_379
+ADDR_383
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_379
+ADDR_383
 FunctionDecl
 <Visited Children>
-ADDR_380
+ADDR_384
 0
 <DeclRefExprData>
-ADDR_380
+ADDR_384
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -12387,21 +12480,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_374
+ADDR_378
 1
 0
 0
 
 0
-ADDR_379
+ADDR_383
 <Id to Class Map>
-ADDR_380
+ADDR_384
 DeclRefExpr
 <Visited Children>
-ADDR_381
+ADDR_385
 0
 <PointerTypeData>
-ADDR_381
+ADDR_385
 PointerType
 unsigned int (*)(dim3, dim3, size_t, void *)
 NONE
@@ -12409,18 +12502,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_374
+ADDR_378
 <Id to Class Map>
-ADDR_381
+ADDR_385
 PointerType
 <Top Level Types>
-ADDR_381
+ADDR_385
 <Visited Children>
-ADDR_382
+ADDR_386
 1
-ADDR_380
+ADDR_384
 <ExprData>
-ADDR_382
+ADDR_386
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -12428,20 +12521,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_381
+ADDR_385
 0
 0
 0
 <Id to Class Map>
-ADDR_382
+ADDR_386
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_383
+ADDR_387
 0
 <IntegerLiteralData>
-ADDR_383
+ADDR_387
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 16
@@ -12458,16 +12551,16 @@ ADDR_004
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_383
+ADDR_387
 IntegerLiteral
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_384
+ADDR_388
 1
-ADDR_383
+ADDR_387
 <ExprData>
-ADDR_384
+ADDR_388
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -12475,56 +12568,56 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 <Id to Class Map>
-ADDR_384
+ADDR_388
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_385
+ADDR_389
 0
 <ExprData>
-ADDR_385
+ADDR_389
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 1
 <Id to Class Map>
-ADDR_385
+ADDR_389
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_386
+ADDR_390
 0
 <ExprData>
-ADDR_386
+ADDR_390
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 1
 <Id to Class Map>
-ADDR_386
+ADDR_390
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_372
+ADDR_376
 <Visited Children>
-ADDR_387
+ADDR_391
 0
 <AttributeData>
-ADDR_387
+ADDR_391
 CUDAHostAttr
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12542,15 +12635,15 @@ CUDAHost
 0
 0
 <Id to Class Map>
-ADDR_387
+ADDR_391
 CUDAHostAttr
 <Top Level Attributes>
-ADDR_387
+ADDR_391
 <Visited Children>
-ADDR_388
+ADDR_392
 0
 <AttributeData>
-ADDR_388
+ADDR_392
 CUDADeviceAttr
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12568,15 +12661,15 @@ CUDADevice
 0
 0
 <Id to Class Map>
-ADDR_388
+ADDR_392
 CUDADeviceAttr
 <Top Level Attributes>
-ADDR_388
+ADDR_392
 <Visited Children>
-ADDR_389
+ADDR_393
 0
 <FunctionProtoTypeData>
-ADDR_389
+ADDR_393
 FunctionProtoType
 void (unsigned int, unsigned int, unsigned int)
 NONE
@@ -12595,26 +12688,26 @@ C
 ADDR_003
 3
 3
-ADDR_009
-ADDR_009
-ADDR_009
+ADDR_011
+ADDR_011
+ADDR_011
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_389
+ADDR_393
 FunctionProtoType
 <Top Level Types>
-ADDR_389
+ADDR_393
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_390
+ADDR_394
 0
 <ParmVarDeclData>
-ADDR_390
+ADDR_394
 ParmVarDecl
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12637,7 +12730,7 @@ vx
 0
 None
 Default
-ADDR_009
+ADDR_011
 0
 None
 NONE
@@ -12649,15 +12742,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_390
+ADDR_394
 ParmVarDecl
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_391
+ADDR_395
 0
 <ParmVarDeclData>
-ADDR_391
+ADDR_395
 ParmVarDecl
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12680,7 +12773,7 @@ vy
 0
 None
 Default
-ADDR_009
+ADDR_011
 0
 None
 NONE
@@ -12692,15 +12785,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_391
+ADDR_395
 ParmVarDecl
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_392
+ADDR_396
 0
 <ParmVarDeclData>
-ADDR_392
+ADDR_396
 ParmVarDecl
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12723,7 +12816,7 @@ vz
 0
 None
 Default
-ADDR_009
+ADDR_011
 0
 None
 NONE
@@ -12735,13 +12828,13 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_392
+ADDR_396
 ParmVarDecl
 <Visited Children>
-ADDR_393
+ADDR_397
 0
 <StmtData>
-ADDR_393
+ADDR_397
 CompoundStmt
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12752,13 +12845,13 @@ CompoundStmt
 0
 1
 <Id to Class Map>
-ADDR_393
+ADDR_397
 CompoundStmt
 <Visited Children>
-ADDR_394
+ADDR_398
 0
 <PointerTypeData>
-ADDR_394
+ADDR_398
 PointerType
 dim3 *
 NONE
@@ -12768,15 +12861,15 @@ NONE
 nullptr_type
 ADDR_025
 <Id to Class Map>
-ADDR_394
+ADDR_398
 PointerType
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_395
+ADDR_399
 0
 <ExprData>
-ADDR_395
+ADDR_399
 ImplicitCastExpr
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12784,20 +12877,20 @@ ImplicitCastExpr
 <end>
 0
 1
-ADDR_009
+ADDR_011
 0
 0
 0
 <Id to Class Map>
-ADDR_395
+ADDR_399
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_396
+ADDR_400
 0
 <FieldDeclData>
-ADDR_396
+ADDR_400
 FieldDecl
 <SYSTEM_INCLUDE>/vector_types.h
 420
@@ -12820,19 +12913,19 @@ x
 1
 External
 Default
-ADDR_009
+ADDR_011
 0
 0
 <Id to Class Map>
-ADDR_396
+ADDR_400
 FieldDecl
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_397
+ADDR_401
 0
 <ExprData>
-ADDR_397
+ADDR_401
 ImplicitCastExpr
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12840,20 +12933,20 @@ ImplicitCastExpr
 <end>
 0
 1
-ADDR_009
+ADDR_011
 0
 0
 0
 <Id to Class Map>
-ADDR_397
+ADDR_401
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_398
+ADDR_402
 0
 <FieldDeclData>
-ADDR_398
+ADDR_402
 FieldDecl
 <SYSTEM_INCLUDE>/vector_types.h
 420
@@ -12876,19 +12969,19 @@ y
 1
 External
 Default
-ADDR_009
+ADDR_011
 0
 0
 <Id to Class Map>
-ADDR_398
+ADDR_402
 FieldDecl
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_399
+ADDR_403
 0
 <ExprData>
-ADDR_399
+ADDR_403
 ImplicitCastExpr
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12896,20 +12989,20 @@ ImplicitCastExpr
 <end>
 0
 1
-ADDR_009
+ADDR_011
 0
 0
 0
 <Id to Class Map>
-ADDR_399
+ADDR_403
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_400
+ADDR_404
 0
 <FieldDeclData>
-ADDR_400
+ADDR_404
 FieldDecl
 <SYSTEM_INCLUDE>/vector_types.h
 420
@@ -12932,21 +13025,21 @@ z
 1
 External
 Default
-ADDR_009
+ADDR_011
 0
 0
 <Id to Class Map>
-ADDR_400
+ADDR_404
 FieldDecl
 <Visited Children>
-ADDR_401
+ADDR_405
 4
-ADDR_390
-ADDR_391
-ADDR_392
-ADDR_393
+ADDR_394
+ADDR_395
+ADDR_396
+ADDR_397
 <CXXConstructorDeclData>
-ADDR_401
+ADDR_405
 CXXConstructorDecl
 <SYSTEM_INCLUDE>/vector_types.h
 423
@@ -12968,8 +13061,8 @@ CXXConstructorDecl
 0
 0
 2
-ADDR_387
-ADDR_388
+ADDR_391
+ADDR_392
 dim3
 dim3
 3
@@ -12977,7 +13070,7 @@ dim3
 1
 External
 Default
-ADDR_389
+ADDR_393
 0
 1
 0
@@ -12988,10 +13081,10 @@ None
 0
 0
 nullptr_decl
-ADDR_401
+ADDR_405
 nullptr_decl
 0
-ADDR_024
+ADDR_026
 0
 0
 1
@@ -13000,24 +13093,24 @@ ADDR_024
 0
 0
 0
-ADDR_394
+ADDR_398
 ADDR_025
 1
 0
 3
 ANY_MEMBER_INITIALIZER
-ADDR_396
-ADDR_395
-0
-1
-ANY_MEMBER_INITIALIZER
-ADDR_398
-ADDR_397
-0
-1
-ANY_MEMBER_INITIALIZER
 ADDR_400
 ADDR_399
+0
+1
+ANY_MEMBER_INITIALIZER
+ADDR_402
+ADDR_401
+0
+1
+ANY_MEMBER_INITIALIZER
+ADDR_404
+ADDR_403
 0
 1
 1
@@ -13026,16 +13119,16 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_401
+ADDR_405
 CXXConstructorDecl
 <Visited Children>
-ADDR_402
+ADDR_406
 3
-ADDR_384
-ADDR_385
-ADDR_386
+ADDR_388
+ADDR_389
+ADDR_390
 <CXXConstructExprData>
-ADDR_402
+ADDR_406
 CXXConstructExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13043,7 +13136,7 @@ CXXConstructExpr
 <end>
 0
 0
-ADDR_372
+ADDR_376
 0
 0
 0
@@ -13053,18 +13146,18 @@ ADDR_372
 0
 Complete
 1
-ADDR_401
+ADDR_405
 <Id to Class Map>
-ADDR_402
+ADDR_406
 CXXConstructExpr
 <Top Level Types>
-ADDR_372
+ADDR_376
 <Visited Children>
-ADDR_403
+ADDR_407
 1
-ADDR_402
+ADDR_406
 <ExprData>
-ADDR_403
+ADDR_407
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13072,20 +13165,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_372
+ADDR_376
 0
 0
 0
 <Id to Class Map>
-ADDR_403
+ADDR_407
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_404
+ADDR_408
 0
 <IntegerLiteralData>
-ADDR_404
+ADDR_408
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13102,16 +13195,16 @@ ADDR_004
 %CLAVA_SOURCE_END%
 1024
 <Id to Class Map>
-ADDR_404
+ADDR_408
 IntegerLiteral
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_405
+ADDR_409
 1
-ADDR_404
+ADDR_408
 <ExprData>
-ADDR_405
+ADDR_409
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13119,59 +13212,59 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
 <Id to Class Map>
-ADDR_405
+ADDR_409
 ImplicitCastExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_406
+ADDR_410
 0
 <ExprData>
-ADDR_406
+ADDR_410
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 1
 <Id to Class Map>
-ADDR_406
+ADDR_410
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_407
+ADDR_411
 0
 <ExprData>
-ADDR_407
+ADDR_411
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 1
 <Id to Class Map>
-ADDR_407
+ADDR_411
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_372
+ADDR_376
 <Visited Children>
-ADDR_408
+ADDR_412
 3
-ADDR_405
-ADDR_406
-ADDR_407
+ADDR_409
+ADDR_410
+ADDR_411
 <CXXConstructExprData>
-ADDR_408
+ADDR_412
 CXXConstructExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13179,7 +13272,7 @@ CXXConstructExpr
 <end>
 0
 0
-ADDR_372
+ADDR_376
 0
 0
 0
@@ -13189,18 +13282,18 @@ ADDR_372
 0
 Complete
 1
-ADDR_401
+ADDR_405
 <Id to Class Map>
-ADDR_408
+ADDR_412
 CXXConstructExpr
 <Top Level Types>
-ADDR_372
+ADDR_376
 <Visited Children>
-ADDR_409
+ADDR_413
 1
-ADDR_408
+ADDR_412
 <ExprData>
-ADDR_409
+ADDR_413
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13208,61 +13301,61 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_372
+ADDR_376
 0
 0
 0
 <Id to Class Map>
-ADDR_409
+ADDR_413
 ImplicitCastExpr
 <Top Level Types>
-ADDR_200
+ADDR_205
 <Visited Children>
-ADDR_410
+ADDR_414
 0
 <ExprData>
-ADDR_410
+ADDR_414
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_200
+ADDR_205
 0
 0
 1
 <Id to Class Map>
-ADDR_410
+ADDR_414
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_373
+ADDR_377
 <Visited Children>
-ADDR_411
+ADDR_415
 0
 <ExprData>
-ADDR_411
+ADDR_415
 CXXDefaultArgExpr
 <invalid>
 0
 0
-ADDR_373
+ADDR_377
 0
 0
 1
 <Id to Class Map>
-ADDR_411
+ADDR_415
 CXXDefaultArgExpr
 <Top Level Types>
-ADDR_009
+ADDR_011
 <Visited Children>
-ADDR_412
+ADDR_416
 5
-ADDR_382
-ADDR_403
-ADDR_409
-ADDR_410
-ADDR_411
+ADDR_386
+ADDR_407
+ADDR_413
+ADDR_414
+ADDR_415
 <CallExprData>
-ADDR_412
+ADDR_416
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13272,21 +13365,21 @@ CallExpr
 18
 0
 0
-ADDR_009
+ADDR_011
 0
 0
 0
-ADDR_379
+ADDR_383
 <Id to Class Map>
-ADDR_412
+ADDR_416
 CallExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_413
+ADDR_417
 0
 <DeclRefExprData>
-ADDR_413
+ADDR_417
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13300,18 +13393,18 @@ ADDR_005
 0
 
 0
-ADDR_195
+ADDR_201
 <Id to Class Map>
-ADDR_413
+ADDR_417
 DeclRefExpr
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_414
+ADDR_418
 1
-ADDR_413
+ADDR_417
 <ExprData>
-ADDR_414
+ADDR_418
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13324,18 +13417,18 @@ ADDR_005
 0
 0
 <Id to Class Map>
-ADDR_414
+ADDR_418
 ImplicitCastExpr
 <Top Level Types>
 ADDR_003
 <Visited Children>
-ADDR_415
+ADDR_419
 3
-ADDR_368
-ADDR_412
-ADDR_414
+ADDR_373
+ADDR_416
+ADDR_418
 <ExprData>
-ADDR_415
+ADDR_419
 CUDAKernelCallExpr
 <TEST_DIR>/atomicAdd.cu
 16
@@ -13350,13 +13443,13 @@ ADDR_003
 0
 0
 <Id to Class Map>
-ADDR_415
+ADDR_419
 CUDAKernelCallExpr
 <Visited Children>
-ADDR_416
+ADDR_420
 0
 <FunctionProtoTypeData>
-ADDR_416
+ADDR_420
 FunctionProtoType
 cudaError_t ()
 NONE
@@ -13372,7 +13465,7 @@ nullptr_type
 0
 0
 C
-ADDR_339
+ADDR_344
 0
 0
 0
@@ -13381,15 +13474,15 @@ None
 None
 0
 <Id to Class Map>
-ADDR_416
+ADDR_420
 FunctionProtoType
 <Top Level Types>
-ADDR_416
+ADDR_420
 <Visited Children>
-ADDR_417
+ADDR_421
 0
 <AttributeData>
-ADDR_417
+ADDR_421
 CUDAHostAttr
 <SYSTEM_INCLUDE>/cuda_runtime_api.h
 333
@@ -13407,17 +13500,17 @@ CUDAHost
 0
 0
 <Id to Class Map>
-ADDR_417
+ADDR_421
 CUDAHostAttr
 <Top Level Attributes>
-ADDR_417
+ADDR_421
 <Top Level Types>
-ADDR_416
+ADDR_420
 <Visited Children>
-ADDR_418
+ADDR_422
 0
 <FunctionDeclData>
-ADDR_418
+ADDR_422
 FunctionDecl
 <SYSTEM_INCLUDE>/cuda_runtime_api.h
 333
@@ -13433,7 +13526,7 @@ FunctionDecl
 0
 0
 1
-ADDR_417
+ADDR_421
 
 cudaDeviceSynchronize
 0
@@ -13441,7 +13534,7 @@ cudaDeviceSynchronize
 0
 External
 Default
-ADDR_416
+ADDR_420
 0
 0
 0
@@ -13452,17 +13545,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_418
+ADDR_422
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_418
+ADDR_422
 FunctionDecl
 <Visited Children>
-ADDR_419
+ADDR_423
 0
 <DeclRefExprData>
-ADDR_419
+ADDR_423
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 17
@@ -13470,21 +13563,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_416
+ADDR_420
 1
 0
 0
 
 0
-ADDR_418
+ADDR_422
 <Id to Class Map>
-ADDR_419
+ADDR_423
 DeclRefExpr
 <Visited Children>
-ADDR_420
+ADDR_424
 0
 <PointerTypeData>
-ADDR_420
+ADDR_424
 PointerType
 cudaError_t (*)()
 NONE
@@ -13492,18 +13585,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_416
-<Id to Class Map>
 ADDR_420
+<Id to Class Map>
+ADDR_424
 PointerType
 <Top Level Types>
-ADDR_420
+ADDR_424
 <Visited Children>
-ADDR_421
+ADDR_425
 1
-ADDR_419
+ADDR_423
 <ExprData>
-ADDR_421
+ADDR_425
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 17
@@ -13511,21 +13604,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_420
+ADDR_424
 0
 0
 0
 <Id to Class Map>
-ADDR_421
+ADDR_425
 ImplicitCastExpr
 <Top Level Types>
-ADDR_339
+ADDR_344
 <Visited Children>
-ADDR_422
+ADDR_426
 1
-ADDR_421
+ADDR_425
 <CallExprData>
-ADDR_422
+ADDR_426
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 17
@@ -13535,23 +13628,23 @@ CallExpr
 27
 0
 0
-ADDR_339
+ADDR_344
 0
 0
 0
-ADDR_418
-<Id to Class Map>
 ADDR_422
+<Id to Class Map>
+ADDR_426
 CallExpr
 <Top Level Types>
 ADDR_004
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_423
+ADDR_427
 0
 <IntegerLiteralData>
-ADDR_423
+ADDR_427
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13568,14 +13661,14 @@ ADDR_004
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_423
+ADDR_427
 IntegerLiteral
 <Visited Children>
-ADDR_424
+ADDR_428
 1
-ADDR_423
+ADDR_427
 <VarDeclData>
-ADDR_424
+ADDR_428
 VarDecl
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13609,14 +13702,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_424
+ADDR_428
 VarDecl
 <Visited Children>
-ADDR_425
+ADDR_429
 1
-ADDR_424
+ADDR_428
 <StmtData>
-ADDR_425
+ADDR_429
 DeclStmt
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13627,15 +13720,15 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_425
+ADDR_429
 DeclStmt
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_426
+ADDR_430
 0
 <DeclRefExprData>
-ADDR_426
+ADDR_430
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13649,18 +13742,18 @@ ADDR_004
 0
 
 0
-ADDR_424
+ADDR_428
 <Id to Class Map>
-ADDR_426
+ADDR_430
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_427
+ADDR_431
 1
-ADDR_426
+ADDR_430
 <ExprData>
-ADDR_427
+ADDR_431
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13673,15 +13766,15 @@ ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_427
+ADDR_431
 ImplicitCastExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_428
+ADDR_432
 0
 <IntegerLiteralData>
-ADDR_428
+ADDR_432
 IntegerLiteral
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13698,13 +13791,13 @@ ADDR_004
 %CLAVA_SOURCE_END%
 10
 <Id to Class Map>
-ADDR_428
+ADDR_432
 IntegerLiteral
 <Visited Children>
-ADDR_429
+ADDR_433
 0
 <BuiltinTypeData>
-ADDR_429
+ADDR_433
 BuiltinType
 bool
 NONE
@@ -13715,17 +13808,17 @@ nullptr_type
 Bool
 bool
 <Id to Class Map>
-ADDR_429
+ADDR_433
 BuiltinType
 <Top Level Types>
-ADDR_429
+ADDR_433
 <Visited Children>
-ADDR_430
+ADDR_434
 2
-ADDR_427
-ADDR_428
+ADDR_431
+ADDR_432
 <BinaryOperatorData>
-ADDR_430
+ADDR_434
 BinaryOperator
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13735,21 +13828,21 @@ BinaryOperator
 25
 0
 0
-ADDR_429
+ADDR_433
 0
 0
 0
 LT
 <Id to Class Map>
-ADDR_430
+ADDR_434
 BinaryOperator
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_431
+ADDR_435
 0
 <DeclRefExprData>
-ADDR_431
+ADDR_435
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13763,18 +13856,18 @@ ADDR_004
 0
 
 0
-ADDR_424
+ADDR_428
 <Id to Class Map>
-ADDR_431
+ADDR_435
 DeclRefExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_432
+ADDR_436
 1
-ADDR_431
+ADDR_435
 <UnaryOperatorData>
-ADDR_432
+ADDR_436
 UnaryOperator
 <TEST_DIR>/atomicAdd.cu
 19
@@ -13791,13 +13884,13 @@ ADDR_004
 PostInc
 POSTFIX
 <Id to Class Map>
-ADDR_432
+ADDR_436
 UnaryOperator
 <Visited Children>
-ADDR_433
+ADDR_437
 0
 <BuiltinTypeData>
-ADDR_433
+ADDR_437
 BuiltinType
 char
 NONE
@@ -13808,13 +13901,13 @@ nullptr_type
 Char_S
 char
 <Id to Class Map>
-ADDR_433
+ADDR_437
 BuiltinType
 <Visited Children>
-ADDR_434
+ADDR_438
 0
 <QualTypeData>
-ADDR_434
+ADDR_438
 QualType
 const char
 NONE
@@ -13826,15 +13919,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_433
+ADDR_437
 <Id to Class Map>
-ADDR_434
+ADDR_438
 QualType
 <Visited Children>
-ADDR_435
+ADDR_439
 0
 <PointerTypeData>
-ADDR_435
+ADDR_439
 PointerType
 const char *
 NONE
@@ -13842,15 +13935,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_434
+ADDR_438
 <Id to Class Map>
-ADDR_435
+ADDR_439
 PointerType
 <Visited Children>
-ADDR_436
+ADDR_440
 0
 <QualTypeData>
-ADDR_436
+ADDR_440
 QualType
 const char *__restrict
 NONE
@@ -13862,15 +13955,15 @@ nullptr_type
 RESTRICT
 NONE
 0
-ADDR_435
+ADDR_439
 <Id to Class Map>
-ADDR_436
+ADDR_440
 QualType
 <Visited Children>
-ADDR_437
+ADDR_441
 0
 <FunctionProtoTypeData>
-ADDR_437
+ADDR_441
 FunctionProtoType
 int (const char *__restrict, ...)
 NONE
@@ -13889,22 +13982,22 @@ C
 ADDR_004
 1
 1
-ADDR_436
+ADDR_440
 0
 1
 None
 None
 0
 <Id to Class Map>
-ADDR_437
+ADDR_441
 FunctionProtoType
 <Top Level Types>
-ADDR_437
+ADDR_441
 <Visited Children>
-ADDR_438
+ADDR_442
 0
 <AttributeData>
-ADDR_438
+ADDR_442
 BuiltinAttr
 <invalid>
 0
@@ -13915,15 +14008,15 @@ Builtin
 0
 0
 <Id to Class Map>
-ADDR_438
+ADDR_442
 BuiltinAttr
 <Top Level Attributes>
-ADDR_438
+ADDR_442
 <Visited Children>
-ADDR_439
+ADDR_443
 0
 <FormatAttrData>
-ADDR_439
+ADDR_443
 FormatAttr
 <SYSTEM_INCLUDE>/stdio.h
 363
@@ -13940,19 +14033,36 @@ printf
 1
 2
 <Id to Class Map>
-ADDR_439
+ADDR_443
 FormatAttr
 <Top Level Attributes>
-ADDR_439
+ADDR_443
 <Top Level Types>
-ADDR_437
-<Top Level Types>
-ADDR_436
+ADDR_441
 <Visited Children>
+ADDR_444
+0
+<AttributedTypeData>
+ADDR_444
+AttributedType
+const char *__restrict _Nonnull
+NONE
+0
+0
+0
 ADDR_440
+ADDR_440
+ADDR_440
+<Id to Class Map>
+ADDR_444
+AttributedType
+<Top Level Types>
+ADDR_444
+<Visited Children>
+ADDR_445
 0
 <ParmVarDeclData>
-ADDR_440
+ADDR_445
 ParmVarDecl
 <SYSTEM_INCLUDE>/stdio.h
 363
@@ -13975,7 +14085,7 @@ __format
 0
 None
 Default
-ADDR_436
+ADDR_444
 0
 None
 NONE
@@ -13987,14 +14097,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_440
+ADDR_445
 ParmVarDecl
 <Visited Children>
-ADDR_441
+ADDR_446
 1
-ADDR_440
+ADDR_445
 <FunctionDeclData>
-ADDR_441
+ADDR_446
 FunctionDecl
 <SYSTEM_INCLUDE>/stdio.h
 363
@@ -14010,8 +14120,8 @@ FunctionDecl
 0
 0
 2
-ADDR_438
-ADDR_439
+ADDR_442
+ADDR_443
 
 printf
 0
@@ -14019,7 +14129,7 @@ printf
 0
 External
 Default
-ADDR_437
+ADDR_441
 0
 0
 0
@@ -14030,17 +14140,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_441
+ADDR_446
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_441
+ADDR_446
 FunctionDecl
 <Visited Children>
-ADDR_442
+ADDR_447
 0
 <DeclRefExprData>
-ADDR_442
+ADDR_447
 DeclRefExpr
 <TEST_DIR>/atomicAdd.cu
 20
@@ -14048,21 +14158,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_437
+ADDR_441
 1
 0
 0
 
 0
-ADDR_441
+ADDR_446
 <Id to Class Map>
-ADDR_442
+ADDR_447
 DeclRefExpr
 <Visited Children>
-ADDR_443
+ADDR_448
 0
 <PointerTypeData>
-ADDR_443
+ADDR_448
 PointerType
 int (*)(const char *__restrict, ...)
 NONE
@@ -14070,18 +14180,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_437
+ADDR_441
 <Id to Class Map>
-ADDR_443
+ADDR_448
 PointerType
 <Top Level Types>
-ADDR_443
+ADDR_448
 <Visited Children>
-ADDR_444
+ADDR_449
 1
-ADDR_442
+ADDR_447
 <ExprData>
-ADDR_444
+ADDR_449
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 20
@@ -14089,18 +14199,18 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_443
+ADDR_448
 0
 0
 0
 <Id to Class Map>
-ADDR_444
+ADDR_449
 ImplicitCastExpr
 <Visited Children>
-ADDR_445
+ADDR_450
 0
 <ConstantArrayTypeData>
-ADDR_445
+ADDR_450
 ConstantArrayType
 const char[4]
 NONE
@@ -14110,18 +14220,18 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_434
+ADDR_438
 4
 <Id to Class Map>
-ADDR_445
+ADDR_450
 ConstantArrayType
 <Top Level Types>
-ADDR_445
+ADDR_450
 <Visited Children>
-ADDR_446
+ADDR_451
 0
 <StringLiteralData>
-ADDR_446
+ADDR_451
 StringLiteral
 <TEST_DIR>/atomicAdd.cu
 20
@@ -14129,7 +14239,7 @@ StringLiteral
 <end>
 0
 0
-ADDR_445
+ADDR_450
 1
 0
 0
@@ -14144,16 +14254,16 @@ ORDINARY
 100
 32
 <Id to Class Map>
-ADDR_446
+ADDR_451
 StringLiteral
 <Top Level Types>
-ADDR_435
+ADDR_439
 <Visited Children>
-ADDR_447
+ADDR_452
 1
-ADDR_446
+ADDR_451
 <ExprData>
-ADDR_447
+ADDR_452
 ImplicitCastExpr
 <TEST_DIR>/atomicAdd.cu
 20
@@ -14161,164 +14271,164 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_435
+ADDR_439
 0
 0
 0
 <Id to Class Map>
-ADDR_447
-ImplicitCastExpr
-<Top Level Types>
-ADDR_005
-<Visited Children>
-ADDR_448
-0
-<DeclRefExprData>
-ADDR_448
-DeclRefExpr
-<TEST_DIR>/atomicAdd.cu
-20
-23
-<end>
-0
-0
-ADDR_005
-1
-0
-0
-
-0
-ADDR_195
-<Id to Class Map>
-ADDR_448
-DeclRefExpr
-<Top Level Types>
-ADDR_005
-<Visited Children>
-ADDR_449
-1
-ADDR_448
-<ExprData>
-ADDR_449
-ImplicitCastExpr
-<TEST_DIR>/atomicAdd.cu
-20
-23
-<end>
-0
-0
-ADDR_005
-0
-0
-0
-<Id to Class Map>
-ADDR_449
-ImplicitCastExpr
-<Top Level Types>
-ADDR_004
-<Visited Children>
-ADDR_450
-0
-<DeclRefExprData>
-ADDR_450
-DeclRefExpr
-<TEST_DIR>/atomicAdd.cu
-20
-25
-<end>
-0
-0
-ADDR_004
-1
-0
-0
-
-0
-ADDR_424
-<Id to Class Map>
-ADDR_450
-DeclRefExpr
-<Top Level Types>
-ADDR_004
-<Visited Children>
-ADDR_451
-1
-ADDR_450
-<ExprData>
-ADDR_451
-ImplicitCastExpr
-<TEST_DIR>/atomicAdd.cu
-20
-25
-<end>
-0
-0
-ADDR_004
-0
-0
-0
-<Id to Class Map>
-ADDR_451
-ImplicitCastExpr
-<Top Level Types>
-ADDR_004
-<Visited Children>
 ADDR_452
+ImplicitCastExpr
+<Top Level Types>
+ADDR_005
+<Visited Children>
+ADDR_453
+0
+<DeclRefExprData>
+ADDR_453
+DeclRefExpr
+<TEST_DIR>/atomicAdd.cu
+20
+23
+<end>
+0
+0
+ADDR_005
+1
+0
+0
+
+0
+ADDR_201
+<Id to Class Map>
+ADDR_453
+DeclRefExpr
+<Top Level Types>
+ADDR_005
+<Visited Children>
+ADDR_454
+1
+ADDR_453
+<ExprData>
+ADDR_454
+ImplicitCastExpr
+<TEST_DIR>/atomicAdd.cu
+20
+23
+<end>
+0
+0
+ADDR_005
+0
+0
+0
+<Id to Class Map>
+ADDR_454
+ImplicitCastExpr
+<Top Level Types>
+ADDR_004
+<Visited Children>
+ADDR_455
+0
+<DeclRefExprData>
+ADDR_455
+DeclRefExpr
+<TEST_DIR>/atomicAdd.cu
+20
+25
+<end>
+0
+0
+ADDR_004
+1
+0
+0
+
+0
+ADDR_428
+<Id to Class Map>
+ADDR_455
+DeclRefExpr
+<Top Level Types>
+ADDR_004
+<Visited Children>
+ADDR_456
+1
+ADDR_455
+<ExprData>
+ADDR_456
+ImplicitCastExpr
+<TEST_DIR>/atomicAdd.cu
+20
+25
+<end>
+0
+0
+ADDR_004
+0
+0
+0
+<Id to Class Map>
+ADDR_456
+ImplicitCastExpr
+<Top Level Types>
+ADDR_004
+<Visited Children>
+ADDR_457
 2
-ADDR_449
-ADDR_451
-<ExprData>
-ADDR_452
-ArraySubscriptExpr
-<TEST_DIR>/atomicAdd.cu
-20
-23
-<TEST_DIR>/atomicAdd.cu
-20
-26
-0
-0
-ADDR_004
-1
-0
-0
-<Id to Class Map>
-ADDR_452
-ArraySubscriptExpr
-<Top Level Types>
-ADDR_004
-<Visited Children>
-ADDR_453
-1
-ADDR_452
-<ExprData>
-ADDR_453
-ImplicitCastExpr
-<TEST_DIR>/atomicAdd.cu
-20
-23
-<TEST_DIR>/atomicAdd.cu
-20
-26
-0
-0
-ADDR_004
-0
-0
-0
-<Id to Class Map>
-ADDR_453
-ImplicitCastExpr
-<Top Level Types>
-ADDR_004
-<Visited Children>
 ADDR_454
+ADDR_456
+<ExprData>
+ADDR_457
+ArraySubscriptExpr
+<TEST_DIR>/atomicAdd.cu
+20
+23
+<TEST_DIR>/atomicAdd.cu
+20
+26
+0
+0
+ADDR_004
+1
+0
+0
+<Id to Class Map>
+ADDR_457
+ArraySubscriptExpr
+<Top Level Types>
+ADDR_004
+<Visited Children>
+ADDR_458
+1
+ADDR_457
+<ExprData>
+ADDR_458
+ImplicitCastExpr
+<TEST_DIR>/atomicAdd.cu
+20
+23
+<TEST_DIR>/atomicAdd.cu
+20
+26
+0
+0
+ADDR_004
+0
+0
+0
+<Id to Class Map>
+ADDR_458
+ImplicitCastExpr
+<Top Level Types>
+ADDR_004
+<Visited Children>
+ADDR_459
 3
-ADDR_444
-ADDR_447
-ADDR_453
+ADDR_449
+ADDR_452
+ADDR_458
 <CallExprData>
-ADDR_454
+ADDR_459
 CallExpr
 <TEST_DIR>/atomicAdd.cu
 20
@@ -14332,20 +14442,20 @@ ADDR_004
 0
 0
 0
-ADDR_441
+ADDR_446
 <Id to Class Map>
-ADDR_454
+ADDR_459
 CallExpr
 <Visited Children>
-ADDR_455
+ADDR_460
 5
-ADDR_425
-ADDR_430
-ADDR_432
-ADDR_454
+ADDR_429
+ADDR_434
+ADDR_436
+ADDR_459
 nullptr_decl
 <StmtData>
-ADDR_455
+ADDR_460
 ForStmt
 <TEST_DIR>/atomicAdd.cu
 19
@@ -14356,19 +14466,19 @@ ForStmt
 0
 0
 <Id to Class Map>
-ADDR_455
+ADDR_460
 ForStmt
 <Visited Children>
-ADDR_456
+ADDR_461
 6
-ADDR_196
-ADDR_206
-ADDR_365
-ADDR_415
-ADDR_422
-ADDR_455
+ADDR_202
+ADDR_212
+ADDR_370
+ADDR_419
+ADDR_426
+ADDR_460
 <StmtData>
-ADDR_456
+ADDR_461
 CompoundStmt
 <TEST_DIR>/atomicAdd.cu
 10
@@ -14379,14 +14489,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_456
+ADDR_461
 CompoundStmt
 <Visited Children>
-ADDR_193
+ADDR_199
 1
-ADDR_456
+ADDR_461
 <FunctionDeclData>
-ADDR_193
+ADDR_199
 FunctionDecl
 <TEST_DIR>/atomicAdd.cu
 10
@@ -14409,7 +14519,7 @@ main
 0
 External
 Default
-ADDR_194
+ADDR_200
 0
 0
 0
@@ -14420,9 +14530,9 @@ None
 0
 0
 nullptr_decl
-ADDR_193
+ADDR_199
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_193
+ADDR_199
 FunctionDecl

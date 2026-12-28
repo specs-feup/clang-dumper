@@ -398,6 +398,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_014
 <Id to Class Map>
 ADDR_015
@@ -460,6 +462,8 @@ NONE
 0
 0
 ADDR_016
+None
+
 ADDR_017
 <Id to Class Map>
 ADDR_018
@@ -467,26 +471,8 @@ TypedefType
 <Visited Children>
 ADDR_019
 0
-<ElaboratedTypeData>
-ADDR_019
-ElaboratedType
-__builtin_va_list
-NONE
-0
-0
-0
-ADDR_018
-None
-
-ADDR_018
-<Id to Class Map>
-ADDR_019
-ElaboratedType
-<Visited Children>
-ADDR_020
-0
 <TypedefNameDeclData>
-ADDR_020
+ADDR_019
 TypedefDecl
 <CLANG_INCLUDE>/__stdarg_va_list.h
 12
@@ -509,52 +495,36 @@ va_list
 0
 None
 Default
-ADDR_021
-ADDR_019
-<Id to Class Map>
 ADDR_020
+ADDR_018
+<Id to Class Map>
+ADDR_019
 TypedefDecl
 <Visited Children>
-ADDR_021
+ADDR_020
 0
 <TypedefTypeData>
-ADDR_021
-TypedefType
-va_list
-NONE
-0
-0
-0
-ADDR_019
 ADDR_020
-<Id to Class Map>
-ADDR_021
 TypedefType
-<Visited Children>
-ADDR_022
-0
-<ElaboratedTypeData>
-ADDR_022
-ElaboratedType
 va_list
 NONE
 0
 0
 0
-ADDR_021
+ADDR_018
 None
 
-ADDR_021
+ADDR_019
 <Id to Class Map>
-ADDR_022
-ElaboratedType
+ADDR_020
+TypedefType
 <Top Level Types>
-ADDR_022
+ADDR_020
 <Visited Children>
-ADDR_023
+ADDR_021
 0
 <VarDeclData>
-ADDR_023
+ADDR_021
 VarDecl
 <TEST_DIR>/variadic.c
 5
@@ -577,7 +547,7 @@ argptr
 0
 None
 Default
-ADDR_022
+ADDR_020
 0
 None
 NONE
@@ -588,14 +558,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_021
 VarDecl
 <Visited Children>
-ADDR_024
+ADDR_022
 1
-ADDR_023
+ADDR_021
 <StmtData>
-ADDR_024
+ADDR_022
 DeclStmt
 <TEST_DIR>/variadic.c
 5
@@ -606,13 +576,13 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_024
+ADDR_022
 DeclStmt
 <Visited Children>
-ADDR_025
+ADDR_023
 0
 <BuiltinTypeData>
-ADDR_025
+ADDR_023
 BuiltinType
 <builtin fn type>
 NONE
@@ -623,15 +593,15 @@ nullptr_type
 BuiltinFn
 <builtin fn type>
 <Id to Class Map>
-ADDR_025
+ADDR_023
 BuiltinType
 <Top Level Types>
-ADDR_025
+ADDR_023
 <Visited Children>
-ADDR_026
+ADDR_024
 0
 <AttributeData>
-ADDR_026
+ADDR_024
 BuiltinAttr
 <invalid>
 0
@@ -642,15 +612,15 @@ Builtin
 0
 0
 <Id to Class Map>
-ADDR_026
+ADDR_024
 BuiltinAttr
 <Top Level Attributes>
-ADDR_026
+ADDR_024
 <Visited Children>
-ADDR_027
+ADDR_025
 0
 <AttributeData>
-ADDR_027
+ADDR_025
 NoThrowAttr
 <TEST_DIR>/variadic.c
 6
@@ -664,15 +634,15 @@ NoThrow
 0
 0
 <Id to Class Map>
-ADDR_027
+ADDR_025
 NoThrowAttr
 <Top Level Attributes>
-ADDR_027
+ADDR_025
 <Visited Children>
-ADDR_028
+ADDR_026
 0
 <PointerTypeData>
-ADDR_028
+ADDR_026
 PointerType
 struct __va_list_tag *
 NONE
@@ -682,13 +652,13 @@ NONE
 nullptr_type
 ADDR_015
 <Id to Class Map>
-ADDR_028
+ADDR_026
 PointerType
 <Visited Children>
-ADDR_029
+ADDR_027
 0
 <FunctionProtoTypeData>
-ADDR_029
+ADDR_027
 FunctionProtoType
 void (struct __va_list_tag *, ...)
 NONE
@@ -707,24 +677,24 @@ C
 ADDR_002
 1
 1
-ADDR_028
+ADDR_026
 0
 1
 None
 None
 0
 <Id to Class Map>
-ADDR_029
+ADDR_027
 FunctionProtoType
 <Top Level Types>
-ADDR_029
+ADDR_027
 <Top Level Types>
-ADDR_028
+ADDR_026
 <Visited Children>
-ADDR_030
+ADDR_028
 0
 <ParmVarDeclData>
-ADDR_030
+ADDR_028
 ParmVarDecl
 <invalid>
 0
@@ -742,7 +712,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_028
+ADDR_026
 0
 None
 NONE
@@ -754,14 +724,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_030
+ADDR_028
 ParmVarDecl
 <Visited Children>
-ADDR_031
+ADDR_029
 1
-ADDR_030
+ADDR_028
 <FunctionDeclData>
-ADDR_031
+ADDR_029
 FunctionDecl
 <TEST_DIR>/variadic.c
 6
@@ -775,8 +745,8 @@ FunctionDecl
 0
 0
 2
-ADDR_026
-ADDR_027
+ADDR_024
+ADDR_025
 
 __builtin_va_start
 0
@@ -784,7 +754,7 @@ __builtin_va_start
 0
 External
 Default
-ADDR_029
+ADDR_027
 0
 0
 0
@@ -795,17 +765,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_031
+ADDR_029
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_031
+ADDR_029
 FunctionDecl
 <Visited Children>
-ADDR_032
+ADDR_030
 0
 <DeclRefExprData>
-ADDR_032
+ADDR_030
 DeclRefExpr
 <TEST_DIR>/variadic.c
 6
@@ -813,21 +783,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_025
+ADDR_023
 0
 0
 0
 
 0
-ADDR_031
+ADDR_029
 <Id to Class Map>
-ADDR_032
+ADDR_030
 DeclRefExpr
 <Visited Children>
-ADDR_033
+ADDR_031
 0
 <PointerTypeData>
-ADDR_033
+ADDR_031
 PointerType
 void (*)(struct __va_list_tag *, ...)
 NONE
@@ -835,18 +805,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_029
+ADDR_027
 <Id to Class Map>
-ADDR_033
+ADDR_031
 PointerType
 <Top Level Types>
-ADDR_033
+ADDR_031
 <Visited Children>
-ADDR_034
-1
 ADDR_032
+1
+ADDR_030
 <ExprData>
-ADDR_034
+ADDR_032
 ImplicitCastExpr
 <TEST_DIR>/variadic.c
 6
@@ -854,7 +824,53 @@ ImplicitCastExpr
 <end>
 0
 0
+ADDR_031
+0
+0
+0
+<Id to Class Map>
+ADDR_032
+ImplicitCastExpr
+<Top Level Types>
+ADDR_020
+<Visited Children>
 ADDR_033
+0
+<DeclRefExprData>
+ADDR_033
+DeclRefExpr
+<TEST_DIR>/variadic.c
+6
+23
+<end>
+0
+0
+ADDR_020
+1
+0
+0
+
+0
+ADDR_021
+<Id to Class Map>
+ADDR_033
+DeclRefExpr
+<Top Level Types>
+ADDR_026
+<Visited Children>
+ADDR_034
+1
+ADDR_033
+<ExprData>
+ADDR_034
+ImplicitCastExpr
+<TEST_DIR>/variadic.c
+6
+23
+<end>
+0
+0
+ADDR_026
 0
 0
 0
@@ -862,58 +878,12 @@ ADDR_033
 ADDR_034
 ImplicitCastExpr
 <Top Level Types>
-ADDR_022
-<Visited Children>
-ADDR_035
-0
-<DeclRefExprData>
-ADDR_035
-DeclRefExpr
-<TEST_DIR>/variadic.c
-6
-23
-<end>
-0
-0
-ADDR_022
-1
-0
-0
-
-0
-ADDR_023
-<Id to Class Map>
-ADDR_035
-DeclRefExpr
-<Top Level Types>
-ADDR_028
-<Visited Children>
-ADDR_036
-1
-ADDR_035
-<ExprData>
-ADDR_036
-ImplicitCastExpr
-<TEST_DIR>/variadic.c
-6
-23
-<end>
-0
-0
-ADDR_028
-0
-0
-0
-<Id to Class Map>
-ADDR_036
-ImplicitCastExpr
-<Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_037
+ADDR_035
 0
 <DeclRefExprData>
-ADDR_037
+ADDR_035
 DeclRefExpr
 <TEST_DIR>/variadic.c
 6
@@ -929,18 +899,18 @@ ADDR_004
 0
 ADDR_006
 <Id to Class Map>
-ADDR_037
+ADDR_035
 DeclRefExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_038
-3
-ADDR_034
 ADDR_036
-ADDR_037
+3
+ADDR_032
+ADDR_034
+ADDR_035
 <CallExprData>
-ADDR_038
+ADDR_036
 CallExpr
 <TEST_DIR>/variadic.c
 6
@@ -954,17 +924,17 @@ ADDR_002
 0
 0
 0
-ADDR_031
+ADDR_029
 <Id to Class Map>
-ADDR_038
+ADDR_036
 CallExpr
 <Top Level Types>
-ADDR_025
+ADDR_023
 <Visited Children>
-ADDR_039
+ADDR_037
 0
 <AttributeData>
-ADDR_039
+ADDR_037
 BuiltinAttr
 <invalid>
 0
@@ -975,15 +945,15 @@ Builtin
 0
 0
 <Id to Class Map>
-ADDR_039
+ADDR_037
 BuiltinAttr
 <Top Level Attributes>
-ADDR_039
+ADDR_037
 <Visited Children>
-ADDR_040
+ADDR_038
 0
 <AttributeData>
-ADDR_040
+ADDR_038
 NoThrowAttr
 <TEST_DIR>/variadic.c
 7
@@ -997,15 +967,15 @@ NoThrow
 0
 0
 <Id to Class Map>
-ADDR_040
+ADDR_038
 NoThrowAttr
 <Top Level Attributes>
-ADDR_040
+ADDR_038
 <Visited Children>
-ADDR_041
+ADDR_039
 0
 <FunctionProtoTypeData>
-ADDR_041
+ADDR_039
 FunctionProtoType
 void (struct __va_list_tag *)
 NONE
@@ -1024,24 +994,24 @@ C
 ADDR_002
 1
 1
-ADDR_028
+ADDR_026
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_041
+ADDR_039
 FunctionProtoType
 <Top Level Types>
-ADDR_041
+ADDR_039
 <Top Level Types>
-ADDR_028
+ADDR_026
 <Visited Children>
-ADDR_042
+ADDR_040
 0
 <ParmVarDeclData>
-ADDR_042
+ADDR_040
 ParmVarDecl
 <invalid>
 0
@@ -1059,7 +1029,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_028
+ADDR_026
 0
 None
 NONE
@@ -1071,14 +1041,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_042
+ADDR_040
 ParmVarDecl
 <Visited Children>
-ADDR_043
+ADDR_041
 1
-ADDR_042
+ADDR_040
 <FunctionDeclData>
-ADDR_043
+ADDR_041
 FunctionDecl
 <TEST_DIR>/variadic.c
 7
@@ -1092,8 +1062,8 @@ FunctionDecl
 0
 0
 2
-ADDR_039
-ADDR_040
+ADDR_037
+ADDR_038
 
 __builtin_va_end
 0
@@ -1101,7 +1071,7 @@ __builtin_va_end
 0
 External
 Default
-ADDR_041
+ADDR_039
 0
 0
 0
@@ -1112,17 +1082,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_043
+ADDR_041
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_043
+ADDR_041
 FunctionDecl
 <Visited Children>
-ADDR_044
+ADDR_042
 0
 <DeclRefExprData>
-ADDR_044
+ADDR_042
 DeclRefExpr
 <TEST_DIR>/variadic.c
 7
@@ -1130,21 +1100,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_025
+ADDR_023
 0
 0
 0
 
 0
-ADDR_043
+ADDR_041
 <Id to Class Map>
-ADDR_044
+ADDR_042
 DeclRefExpr
 <Visited Children>
-ADDR_045
+ADDR_043
 0
 <PointerTypeData>
-ADDR_045
+ADDR_043
 PointerType
 void (*)(struct __va_list_tag *)
 NONE
@@ -1152,18 +1122,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_041
+ADDR_039
 <Id to Class Map>
-ADDR_045
+ADDR_043
 PointerType
 <Top Level Types>
-ADDR_045
+ADDR_043
 <Visited Children>
-ADDR_046
-1
 ADDR_044
+1
+ADDR_042
 <ExprData>
-ADDR_046
+ADDR_044
 ImplicitCastExpr
 <TEST_DIR>/variadic.c
 7
@@ -1171,20 +1141,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_045
+ADDR_043
 0
 0
 0
 <Id to Class Map>
-ADDR_046
+ADDR_044
 ImplicitCastExpr
 <Top Level Types>
-ADDR_022
+ADDR_020
 <Visited Children>
-ADDR_047
+ADDR_045
 0
 <DeclRefExprData>
-ADDR_047
+ADDR_045
 DeclRefExpr
 <TEST_DIR>/variadic.c
 7
@@ -1192,24 +1162,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_022
+ADDR_020
 1
 0
 0
 
 0
-ADDR_023
+ADDR_021
 <Id to Class Map>
-ADDR_047
+ADDR_045
 DeclRefExpr
 <Top Level Types>
-ADDR_028
+ADDR_026
 <Visited Children>
-ADDR_048
+ADDR_046
 1
-ADDR_047
+ADDR_045
 <ExprData>
-ADDR_048
+ADDR_046
 ImplicitCastExpr
 <TEST_DIR>/variadic.c
 7
@@ -1217,22 +1187,22 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_028
+ADDR_026
 0
 0
 0
 <Id to Class Map>
-ADDR_048
+ADDR_046
 ImplicitCastExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_049
+ADDR_047
 2
+ADDR_044
 ADDR_046
-ADDR_048
 <CallExprData>
-ADDR_049
+ADDR_047
 CallExpr
 <TEST_DIR>/variadic.c
 7
@@ -1246,15 +1216,15 @@ ADDR_002
 0
 0
 0
-ADDR_043
+ADDR_041
 <Id to Class Map>
-ADDR_049
+ADDR_047
 CallExpr
 <Visited Children>
-ADDR_050
+ADDR_048
 0
 <BuiltinTypeData>
-ADDR_050
+ADDR_048
 BuiltinType
 int
 NONE
@@ -1265,13 +1235,13 @@ nullptr_type
 Int
 int
 <Id to Class Map>
-ADDR_050
+ADDR_048
 BuiltinType
 <Visited Children>
-ADDR_051
+ADDR_049
 0
 <QualTypeData>
-ADDR_051
+ADDR_049
 QualType
 const char
 NONE
@@ -1285,13 +1255,13 @@ NONE
 0
 ADDR_003
 <Id to Class Map>
-ADDR_051
+ADDR_049
 QualType
 <Visited Children>
-ADDR_052
+ADDR_050
 0
 <PointerTypeData>
-ADDR_052
+ADDR_050
 PointerType
 const char *
 NONE
@@ -1299,15 +1269,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_051
+ADDR_049
 <Id to Class Map>
-ADDR_052
+ADDR_050
 PointerType
 <Visited Children>
-ADDR_053
+ADDR_051
 0
 <FunctionProtoTypeData>
-ADDR_053
+ADDR_051
 FunctionProtoType
 int (const char *, ...)
 NONE
@@ -1323,20 +1293,66 @@ nullptr_type
 0
 0
 C
+ADDR_048
+1
+1
 ADDR_050
-1
-1
-ADDR_052
 0
 1
 None
 None
 0
 <Id to Class Map>
-ADDR_053
+ADDR_051
 FunctionProtoType
 <Top Level Types>
+ADDR_051
+<Visited Children>
+ADDR_052
+0
+<AttributeData>
+ADDR_052
+BuiltinAttr
+<invalid>
+0
+0
+Builtin
+1
+1
+0
+0
+<Id to Class Map>
+ADDR_052
+BuiltinAttr
+<Top Level Attributes>
+ADDR_052
+<Visited Children>
 ADDR_053
+0
+<FormatAttrData>
+ADDR_053
+FormatAttr
+<SYSTEM_INCLUDE>/stdio.h
+363
+12
+<end>
+0
+1
+Format
+0
+1
+0
+0
+printf
+1
+2
+<Id to Class Map>
+ADDR_053
+FormatAttr
+<Top Level Attributes>
+ADDR_053
+<Top Level Types>
+ADDR_051
 <Visited Children>
 ADDR_054
 0
@@ -1348,7 +1364,7 @@ BuiltinAttr
 0
 Builtin
 1
-1
+0
 0
 0
 <Id to Class Map>
@@ -1369,8 +1385,8 @@ FormatAttr
 0
 1
 Format
-0
 1
+0
 0
 0
 printf
@@ -1382,58 +1398,12 @@ FormatAttr
 <Top Level Attributes>
 ADDR_055
 <Top Level Types>
-ADDR_053
+ADDR_051
 <Visited Children>
 ADDR_056
-0
-<AttributeData>
-ADDR_056
-BuiltinAttr
-<invalid>
-0
-0
-Builtin
-1
-0
-0
-0
-<Id to Class Map>
-ADDR_056
-BuiltinAttr
-<Top Level Attributes>
-ADDR_056
-<Visited Children>
-ADDR_057
-0
-<FormatAttrData>
-ADDR_057
-FormatAttr
-<SYSTEM_INCLUDE>/stdio.h
-363
-12
-<end>
-0
-1
-Format
-1
-0
-0
-0
-printf
-1
-2
-<Id to Class Map>
-ADDR_057
-FormatAttr
-<Top Level Attributes>
-ADDR_057
-<Top Level Types>
-ADDR_053
-<Visited Children>
-ADDR_058
 0
 <FunctionDeclData>
-ADDR_058
+ADDR_056
 FunctionDecl
 <SYSTEM_INCLUDE>/stdio.h
 363
@@ -1447,8 +1417,8 @@ FunctionDecl
 0
 0
 2
-ADDR_056
-ADDR_057
+ADDR_054
+ADDR_055
 
 printf
 0
@@ -1456,7 +1426,7 @@ printf
 0
 External
 Default
-ADDR_053
+ADDR_051
 0
 0
 0
@@ -1467,17 +1437,17 @@ Extern
 0
 0
 nullptr_decl
-ADDR_058
+ADDR_056
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_058
+ADDR_056
 FunctionDecl
 <Visited Children>
-ADDR_059
+ADDR_057
 0
 <QualTypeData>
-ADDR_059
+ADDR_057
 QualType
 const char *restrict
 NONE
@@ -1489,10 +1459,44 @@ nullptr_type
 RESTRICT_C99
 NONE
 0
-ADDR_052
+ADDR_050
+<Id to Class Map>
+ADDR_057
+QualType
+<Visited Children>
+ADDR_058
+0
+<AttributedTypeData>
+ADDR_058
+AttributedType
+const char *restrict _Nonnull
+NONE
+0
+0
+0
+ADDR_057
+ADDR_057
+ADDR_057
+<Id to Class Map>
+ADDR_058
+AttributedType
+<Visited Children>
+ADDR_059
+0
+<AttributedTypeData>
+ADDR_059
+AttributedType
+const char *restrict _Nonnull _Nonnull
+NONE
+0
+0
+0
+ADDR_058
+ADDR_058
+ADDR_058
 <Id to Class Map>
 ADDR_059
-QualType
+AttributedType
 <Top Level Types>
 ADDR_059
 <Visited Children>
@@ -1557,8 +1561,8 @@ FunctionDecl
 0
 0
 2
-ADDR_054
-ADDR_055
+ADDR_052
+ADDR_053
 
 printf
 0
@@ -1566,7 +1570,7 @@ printf
 0
 External
 Default
-ADDR_053
+ADDR_051
 0
 0
 0
@@ -1576,8 +1580,8 @@ Extern
 0
 0
 0
-ADDR_058
-ADDR_058
+ADDR_056
+ADDR_056
 nullptr_decl
 0
 <Id to Class Map>
@@ -1595,7 +1599,7 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_053
+ADDR_051
 0
 0
 0
@@ -1617,7 +1621,7 @@ NONE
 0
 0
 nullptr_type
-ADDR_053
+ADDR_051
 <Id to Class Map>
 ADDR_063
 PointerType
@@ -1715,7 +1719,7 @@ ADDR_004
 ADDR_067
 ImplicitCastExpr
 <Top Level Types>
-ADDR_052
+ADDR_050
 <Visited Children>
 ADDR_068
 1
@@ -1729,7 +1733,7 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_052
+ADDR_050
 0
 0
 0
@@ -1783,7 +1787,7 @@ ADDR_004
 ADDR_070
 ImplicitCastExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_071
 3
@@ -1801,7 +1805,7 @@ CallExpr
 20
 0
 0
-ADDR_050
+ADDR_048
 0
 0
 0
@@ -1810,7 +1814,7 @@ ADDR_061
 ADDR_071
 CallExpr
 <Top Level Types>
-ADDR_022
+ADDR_020
 <Visited Children>
 ADDR_072
 0
@@ -1838,7 +1842,7 @@ argp
 0
 None
 Default
-ADDR_022
+ADDR_020
 0
 None
 NONE
@@ -1870,9 +1874,9 @@ DeclStmt
 ADDR_073
 DeclStmt
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Top Level Types>
-ADDR_022
+ADDR_020
 <Visited Children>
 ADDR_074
 0
@@ -1891,18 +1895,18 @@ DeclRefExpr
 20
 <end>
 0
-ADDR_022
+ADDR_020
 1
 0
 0
 
 0
-ADDR_023
+ADDR_021
 <Id to Class Map>
 ADDR_074
 DeclRefExpr
 <Top Level Types>
-ADDR_028
+ADDR_026
 <Visited Children>
 ADDR_075
 1
@@ -1922,7 +1926,7 @@ ImplicitCastExpr
 20
 <end>
 0
-ADDR_028
+ADDR_026
 0
 0
 0
@@ -1930,7 +1934,7 @@ ADDR_028
 ADDR_075
 ImplicitCastExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_076
 1
@@ -1952,7 +1956,7 @@ VAArgExpr
 20
 51
 0
-ADDR_050
+ADDR_048
 0
 0
 0
@@ -1993,7 +1997,7 @@ gain
 0
 None
 Default
-ADDR_050
+ADDR_048
 0
 None
 NONE
@@ -2027,9 +2031,9 @@ DeclStmt
 <Visited Children>
 ADDR_079
 6
-ADDR_024
-ADDR_038
-ADDR_049
+ADDR_022
+ADDR_036
+ADDR_047
 ADDR_071
 ADDR_073
 ADDR_078
@@ -2115,16 +2119,16 @@ nullptr_type
 0
 0
 C
-ADDR_050
+ADDR_048
 <Id to Class Map>
 ADDR_081
 FunctionNoProtoType
 <Top Level Types>
 ADDR_081
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_082
 0
@@ -2137,7 +2141,7 @@ IntegerLiteral
 <end>
 0
 0
-ADDR_050
+ADDR_048
 0
 0
 0
@@ -2176,7 +2180,7 @@ a
 0
 None
 Default
-ADDR_050
+ADDR_048
 0
 None
 NONE
@@ -2208,7 +2212,7 @@ DeclStmt
 ADDR_084
 DeclStmt
 <Top Level Types>
-ADDR_053
+ADDR_051
 <Visited Children>
 ADDR_085
 0
@@ -2221,7 +2225,7 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_053
+ADDR_051
 0
 0
 0
@@ -2333,7 +2337,7 @@ ADDR_004
 ADDR_089
 ImplicitCastExpr
 <Top Level Types>
-ADDR_052
+ADDR_050
 <Visited Children>
 ADDR_090
 1
@@ -2347,7 +2351,7 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_052
+ADDR_050
 0
 0
 0
@@ -2355,7 +2359,7 @@ ADDR_052
 ADDR_090
 ImplicitCastExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_091
 0
@@ -2368,7 +2372,7 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_050
+ADDR_048
 1
 0
 0
@@ -2379,7 +2383,7 @@ ADDR_083
 ADDR_091
 DeclRefExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_092
 1
@@ -2393,7 +2397,7 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_050
+ADDR_048
 0
 0
 0
@@ -2401,7 +2405,7 @@ ADDR_050
 ADDR_092
 ImplicitCastExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_093
 3
@@ -2419,7 +2423,7 @@ CallExpr
 26
 0
 0
-ADDR_050
+ADDR_048
 0
 0
 0
@@ -2591,7 +2595,7 @@ ADDR_001
 ADDR_100
 CallExpr
 <Top Level Types>
-ADDR_050
+ADDR_048
 <Visited Children>
 ADDR_101
 0
@@ -2604,7 +2608,7 @@ IntegerLiteral
 <end>
 0
 0
-ADDR_050
+ADDR_048
 0
 0
 0

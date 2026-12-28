@@ -4,34 +4,22 @@
 
 #include "../Clang/ClangNodes.h"
 #include "../ClangAstDumper/ClangAstDumper.h"
-#include "../ClangEnums/ClangEnums.h"
-
-#include <string>
 
 void ClangAstDumper::VisitNestedNameSpecifierChildren(
-    NestedNameSpecifier *qualifier) {
+    NestedNameSpecifier qualifier) {
 
-    auto qualifierKind = qualifier->getKind();
-
-    switch (qualifierKind) {
-    case clang::NestedNameSpecifier::Namespace:
-        VisitDeclTop(qualifier->getAsNamespace());
+    switch (qualifier.getKind()) {
+    case NestedNameSpecifier::Kind::Namespace:
+        VisitDeclTop(qualifier.getAsNamespaceAndPrefix().Namespace);
         break;
-    case clang::NestedNameSpecifier::NamespaceAlias:
-        VisitDeclTop(qualifier->getAsNamespaceAlias());
+    case NestedNameSpecifier::Kind::Type:
+        VisitTypeTop(qualifier.getAsType());
         break;
-    case clang::NestedNameSpecifier::TypeSpec:
-        VisitTypeTop(qualifier->getAsType());
+    case NestedNameSpecifier::Kind::MicrosoftSuper:
+        VisitDeclTop(qualifier.getAsMicrosoftSuper());
         break;
-    case clang::NestedNameSpecifier::Global:
+    case NestedNameSpecifier::Kind::Global:
+    case NestedNameSpecifier::Kind::Null:
         break;
-    case clang::NestedNameSpecifier::Super:
-        VisitDeclTop(qualifier->getAsRecordDecl());
-        break;
-    default:
-        throw std::invalid_argument(
-            "ClangAstDumper::VisitNestedNameSpecifierChildren("
-            "NestedNameSpecifier):: Case not implemented, '" +
-            clava::NESTED_NAMED_SPECIFIER[qualifier->getKind()] + "'");
     }
 }
