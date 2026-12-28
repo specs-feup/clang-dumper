@@ -12,7 +12,7 @@ mkdir -p "${work}/src"
 source_name="llvm-project-${LLVM_RELEASE}.src"
 curl -fL --proto '=https' --retry 3 \
   "https://github.com/llvm/llvm-project/releases/download/llvmorg-${LLVM_RELEASE}/${source_name}.tar.xz" |
-  tar -xJ -C "${work}/src" --strip-components=1 "${source_name}"/{llvm,clang,cmake,third-party}
+  tar -xJ -C "${work}/src" --strip-components=1 "${source_name}"/{llvm,clang,cmake,libc,third-party}
 
 # The Linux x64 target makes the dumps match the native Linux x64 tool.
 # LLVM uses setjmp, which needs the same mechanism as the dumper's -fwasm-exceptions.

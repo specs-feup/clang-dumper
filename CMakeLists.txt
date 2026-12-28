@@ -277,6 +277,11 @@ function(clang_dumper_find_clang_archives out_var llvm_libdir)
         clangSema
         clangAnalysis
         clangAnalysisLifetimeSafety
+        clangDependencyScanning
+        clangScalableStaticAnalysisAnalyses
+        clangScalableStaticAnalysisCore
+        clangScalableStaticAnalysisSourceTransformation
+        clangUnifiedSymbolResolution
         clangASTMatchers
         clangAST
         clangLex
@@ -500,7 +505,8 @@ else()
                 list(APPEND APPLE_FORCE_LOAD_CLANG_FLAGS "-Wl,-force_load,${archive}")
             endforeach()
             target_link_options(tool PRIVATE ${APPLE_FORCE_LOAD_CLANG_FLAGS} -Wl,-dead_strip)
-            target_link_libraries(tool PRIVATE ${LLVM_LIBS_CLEAN})
+            # Homebrew's Clang uses this macOS library to find the default SDK
+            target_link_libraries(tool PRIVATE ${LLVM_LIBS_CLEAN} xcselect)
         else()
             # We must enclose the static archives inside a single start/end group so the linker
             # can resolve circular dependencies between Clang and LLVM components. Previously we
