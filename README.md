@@ -9,7 +9,8 @@ The CMakeLists.txt has two targets, `plugin` and `tool`; pass one or both to
 `cmake --build build --target ...` to select what to build.
 
 The target `tool` has been successfully built in Ubuntu and macOS (Apple
-silicon). Windows executables are cross-compiled from Linux.
+silicon). Windows executables and the WebAssembly tool are cross-compiled from
+Linux.
 
 ## Dependencies
 
@@ -29,6 +30,9 @@ sudo apt install zstd
 
 # Required for Linux-hosted Windows cross builds
 sudo apt install curl dpkg lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools rsync tar zstd
+
+# Required for WebAssembly builds, along with Node.js 24 to run the tests
+sudo apt install curl git zstd
 ```
 
 ## Windows Cross Builds
@@ -66,6 +70,47 @@ scripts/create_windows_cross_sdk_bundle.sh
 Copy the resulting SHA-256 into `WINDOWS_SDK_SHA256`, then publish with
 `scripts/publish_windows_cross_sdk_bundle.sh`. Existing asset names are never
 overwritten.
+
+## WebAssembly Build
+
+```sh
+scripts/build_wasm.sh
+```
+
+This installs Emscripten, downloads the LLVM libraries built with it, and builds
+`build-wasm/clang-dumper.mjs` and `clang-dumper.wasm`. To test them, extract
+`clang-dumper-linux-x64-includes.tar.zst` to `test-includes` and run:
+
+```sh
+python3 test/run_tests.py --path build-wasm/clang-dumper.mjs --baseline-platform linux-x64 --include-root test-includes
+```
+
+Releases have both files in `clang-dumper-wasm-wasm32.tar.zst`. Keep them in the same
+directory. They work in Node.js and in browsers, on any CPU:
+
+```js
+import createDumper from "./clang-dumper.mjs";
+
+const { FS, callMain } = await createDumper(); // a new instance for each run
+FS.writeFile("/input.c", "int x;");
+const exitCode = callMain(["/input.c", "--", "-nostdinc"]); // the native tool's arguments
+```
+
+The tool only sees Emscripten's in-memory file system. Node.js can add real directories
+with `FS.mount`, as `test/run_wasm.mts` does. The code is parsed for
+`x86_64-unknown-linux-gnu`, so use the Linux x64 include package. `createDumper` accepts
+[Emscripten's options](https://emscripten.org/docs/api_reference/module.html), for
+example to capture the output. If Clang crashes, `callMain` throws.
+
+The LLVM libraries are in the
+[WebAssembly build SDKs](https://github.com/specs-feup/clang-dumper/releases/tag/wasm-build-sdks)
+release. After changing `LLVM_RELEASE` or `EMSCRIPTEN_VERSION` in `llvm-version.env`,
+build and publish new ones:
+
+```sh
+scripts/create_wasm_llvm_bundle.sh
+gh release upload wasm-build-sdks dist/llvm-*-emscripten-*.tar.zst
+```
 
 ## Include Packages
 
@@ -117,10 +162,11 @@ scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-incl
 
 ## Release Archives
 
-Each platform has two `.tar.zst` archives: the executable, named `clang-dumper` or
+Each native platform has two `.tar.zst` archives: the executable, named `clang-dumper` or
 `clang-dumper.exe`, and the headers. Both have a `licenses` directory with the license
 files of what they contain. For the executable, `scripts/package_tool.py` finds them from
-the libraries that were linked into it, and fails if one has none.
+the libraries that were linked into it, and fails if one has none. The WebAssembly archive
+holds the loader, the binary and their `licenses`.
 
 ## License Checks
 
