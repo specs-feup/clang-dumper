@@ -91,11 +91,10 @@ including OpenMP, are copied separately.
 Windows SDK setup records the MinGW, winpthreads, libc++ and OpenMP package inventories.
 The `licenses` directory in each archive holds the license files of
 the packages that provide the headers.
-macOS uses the open source Darwin headers that Zig publishes, at the commit pinned in
-`scripts/package_includes.py`, without `launch.h`, `simd` and `xpc`, which have no open
-source license.
+macOS uses the open source Darwin headers in Homebrew's `zig@0.16` package, without
+`launch.h`, `simd` and `xpc`, which have no open source license.
 Apple's frameworks cannot be redistributed; code that uses them needs an installed SDK.
-Set `LLVM_PREFIX`, `LIBOMP_PREFIX` and `SDKROOT` as in CI. The SDK only provides the search order.
+Set `LLVM_PREFIX` and `SDKROOT` as in CI. The SDK only provides the search order.
 
 CI runs the parser tests with the extracted bundle, default includes disabled
 and the flags from `entrypoints.json`.
