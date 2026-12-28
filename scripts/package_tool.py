@@ -52,16 +52,10 @@ def windows(build, dest):
 def wasm(build, dest):
     # The executable is the JavaScript loader, which reads the binary next to it.
     shutil.copy(build / "clang-dumper.wasm", dest.parent)
-    # Every library comes from LLVM or Emscripten, which keep license files next to the sources.
+    # The LLVM bundle has the license files of LLVM and of Emscripten's own libraries.
     cache = (build / "CMakeCache.txt").read_text()
-    llvm = Path(re.search(r"^LLVM_DIR:\w+=(.+)/build/lib/cmake/llvm$", cache, re.M)[1]) / "src/llvm"
-    emscripten = Path(re.search(r"^CMAKE_TOOLCHAIN_FILE:\w+=(.+)/cmake/Modules/", cache, re.M)[1])
-    paths = [llvm / "LICENSE.TXT", emscripten / "LICENSE"]
-    for sources in (llvm / "lib", emscripten / "system/lib"):
-        paths += [*sources.rglob("LICENSE*"), *sources.rglob("COPYRIGHT*")]
-    for path in paths:
-        (dest / path.parent.name).mkdir(exist_ok=True)
-        shutil.copyfile(path, dest / path.parent.name / path.name)
+    llvm = Path(re.search(r"^LLVM_DIR:\w+=(.+)/lib/cmake/llvm$", cache, re.M)[1])
+    shutil.copytree(llvm / "share/licenses", dest, dirs_exist_ok=True)
 
 
 def main():

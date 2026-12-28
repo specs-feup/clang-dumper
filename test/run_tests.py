@@ -79,7 +79,7 @@ def T(
 TEST_INPUTS_DIR = Path(__file__).resolve().parent / "inputs"
 
 # Runs the WebAssembly tool under Node
-WASM_LAUNCHER = Path(__file__).resolve().parent / "run_wasm.mjs"
+WASM_LAUNCHER = Path(__file__).resolve().parent / "run_wasm.mts"
 
 
 TEST_REGISTRY: dict[str, TestConfig] = {

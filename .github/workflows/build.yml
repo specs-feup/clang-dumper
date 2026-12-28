@@ -515,61 +515,19 @@ jobs:
           name: linux-x64-includes
           path: dist/
 
-      - name: Install build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build zstd
-
-      - name: Restore LLVM libraries
-        id: llvm_cache
-        uses: actions/cache/restore@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          path: .deps/llvm-wasm
-          key: llvm-wasm-${{ hashFiles('llvm-version.env', 'scripts/setup_wasm_sdk.sh') }}
-
-      - name: Setup Emscripten and LLVM
-        run: scripts/setup_wasm_sdk.sh
-
-      # Saved before building the tool, so that a failure below does not cost
-      # another LLVM build
-      - name: Save LLVM libraries
-        if: steps.llvm_cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
-        with:
-          path: .deps/llvm-wasm
-          key: ${{ steps.llvm_cache.outputs.cache-primary-key }}
+          node-version: 24
 
       - name: Build
         run: SKIP_ENUM_GENERATION=ON scripts/build_wasm.sh
 
-      - name: Extract includes for tests
-        run: mkdir test-includes && zstd -dc dist/clang-dumper-linux-x64-includes.tar.zst | tar -xC test-includes
-
       - name: Test tool
         run: |
+          mkdir test-includes && zstd -dc dist/clang-dumper-linux-x64-includes.tar.zst | tar -xC test-includes
           python3 test/run_tests.py --mode tool --path build-wasm/clang-dumper.mjs --enable-opencl \
-            --baseline-platform linux-x64 \
-            --failure-output-dir test/failures/wasm/tool \
-            --raw-output-dir test/raw-outputs/wasm/tool \
-            --include-root test-includes
-
-      - name: Upload failed test outputs
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: failed-test-outputs-wasm
-          path: test/failures/wasm/
-          retention-days: 1
-          if-no-files-found: ignore
-
-      - name: Upload raw test outputs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: raw-test-outputs-wasm
-          path: test/raw-outputs/wasm/
-          retention-days: 1
-          if-no-files-found: ignore
+            --baseline-platform linux-x64 --include-root test-includes
 
       - name: Package tool
         run: python3 scripts/package_tool.py wasm build-wasm/clang-dumper.mjs dist/clang-dumper-wasm-wasm32.tar.zst

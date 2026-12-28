@@ -31,8 +31,8 @@ sudo apt install zstd
 # Required for Linux-hosted Windows cross builds
 sudo apt install curl dpkg lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools rsync tar zstd
 
-# Required for WebAssembly builds, along with Node.js 20.11 or later to run the tests
-sudo apt install curl git ninja-build xz-utils
+# Required for WebAssembly builds, along with Node.js 24 to run the tests
+sudo apt install curl git zstd
 ```
 
 ## Windows Cross Builds
@@ -74,61 +74,43 @@ overwritten.
 ## WebAssembly Build
 
 ```sh
-scripts/setup_wasm_sdk.sh
 scripts/build_wasm.sh
+```
+
+This installs Emscripten, downloads the LLVM libraries built with it, and builds
+`build-wasm/clang-dumper.mjs` and `clang-dumper.wasm`. To test them, extract
+`clang-dumper-linux-x64-includes.tar.zst` to `test-includes` and run:
+
+```sh
 python3 test/run_tests.py --path build-wasm/clang-dumper.mjs --baseline-platform linux-x64 --include-root test-includes
 ```
 
-The first script installs Emscripten and builds the LLVM/Clang libraries from
-source, under `.deps/`. That build is slow, but only runs again when the LLVM or
-Emscripten version in `llvm-version.env` changes; delete `.deps/llvm-wasm` after
-editing its flags. CI caches the libraries. The tests need
-`clang-dumper-linux-x64-includes.tar.zst` extracted inside the repository, here in
-`test-includes`.
-
-Releases include `clang-dumper-wasm-wasm32.tar.zst`, with the ES module loader
-`clang-dumper.mjs` and the binary `clang-dumper.wasm`. Keep them together, since the
-loader looks for the binary next to it. They run in Node and in browser module workers.
-The target is `x86_64-unknown-linux-gnu`, so use the headers in
-`clang-dumper-linux-x64-includes.tar.zst`:
+Releases have both files in `clang-dumper-wasm-wasm32.tar.zst`. Keep them in the same
+directory. They work in Node.js and in browsers, on any CPU:
 
 ```js
 import createDumper from "./clang-dumper.mjs";
 
-// Compile once and reuse for every run
-const binary = await WebAssembly.compileStreaming(fetch("clang-dumper.wasm"));
-
-async function dump(source, headers, entrypoints) {
-  const stderr = [];
-  const dumper = await createDumper({
-    stdout: () => {},
-    stderr: (byte) => stderr.push(byte), // one byte at a time
-    instantiateWasm(imports, done) {
-      WebAssembly.instantiate(binary, imports).then((instance) => done(instance, binary));
-      return {};
-    },
-  });
-
-  // Path in the include package -> contents
-  for (const [path, contents] of headers) {
-    const file = `/includes/${path}`;
-    dumper.FS.mkdirTree(file.slice(0, file.lastIndexOf("/")));
-    dumper.FS.writeFile(file, contents);
-  }
-  dumper.FS.writeFile("/input.cpp", source);
-
-  // Same arguments and exit code as the native tool. entrypoints is the parsed
-  // entrypoints.json of the include package.
-  const exitCode = dumper.callMain([
-    "-id=1", "-system-header-threshold=1", "/input.cpp", "--",
-    "-nostdinc", ...entrypoints.flatMap(([flag, dir]) => [flag, `/includes/${dir}`]),
-  ]);
-  return { exitCode, dump: new TextDecoder().decode(new Uint8Array(stderr)) };
-}
+const { FS, callMain } = await createDumper(); // a new instance for each run
+FS.writeFile("/input.c", "int x;");
+const exitCode = callMain(["/input.c", "--", "-nostdinc"]); // the native tool's arguments
 ```
 
-Create a new instance for each run, because the dumper keeps global state, as a
-process does. If Clang crashes, `callMain` throws and the dump may be incomplete.
+The tool only sees Emscripten's in-memory file system. Node.js can add real directories
+with `FS.mount`, as `test/run_wasm.mts` does. The code is parsed for
+`x86_64-unknown-linux-gnu`, so use the Linux x64 include package. `createDumper` accepts
+[Emscripten's options](https://emscripten.org/docs/api_reference/module.html), for
+example to capture the output. If Clang crashes, `callMain` throws.
+
+The LLVM libraries are in the
+[WebAssembly build SDKs](https://github.com/specs-feup/clang-dumper/releases/tag/wasm-build-sdks)
+release. After changing `LLVM_RELEASE` or `EMSCRIPTEN_VERSION` in `llvm-version.env`,
+build and publish new ones:
+
+```sh
+scripts/create_wasm_llvm_bundle.sh
+gh release upload wasm-build-sdks dist/llvm-*-emscripten-*.tar.zst
+```
 
 ## Include Packages
 
