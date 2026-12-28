@@ -91,7 +91,7 @@ TemplateTypeParmDecl
 <Visited Children>
 ADDR_004
 0
-<TypeData>
+<TagTypeData>
 ADDR_004
 InjectedClassNameType
 Base<T>
@@ -100,6 +100,9 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
+ADDR_005
 <Id to Class Map>
 ADDR_004
 InjectedClassNameType
@@ -232,7 +235,7 @@ TemplateTypeParmDecl
 <Visited Children>
 ADDR_009
 0
-<TypeData>
+<TagTypeData>
 ADDR_009
 InjectedClassNameType
 A<T>
@@ -241,14 +244,34 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
+ADDR_010
 <Id to Class Map>
 ADDR_009
 InjectedClassNameType
 <Visited Children>
-ADDR_010
+ADDR_011
+0
+<TypeWithKeywordData>
+ADDR_011
+UnresolvedUsingType
+A::foo
+DEPENDENT
+0
+0
+0
+nullptr_type
+None
+
+<Id to Class Map>
+ADDR_011
+UnresolvedUsingType
+<Visited Children>
+ADDR_012
 0
 <UnresolvedUsingTypenameDeclData>
-ADDR_010
+ADDR_012
 UnresolvedUsingTypenameDecl
 <TEST_DIR>/types.cpp
 15
@@ -271,17 +294,17 @@ foo
 0
 None
 Default
-nullptr_type
+ADDR_011
 Base<T>::
 0
 <Id to Class Map>
-ADDR_010
+ADDR_012
 UnresolvedUsingTypenameDecl
 <Visited Children>
-ADDR_011
+ADDR_013
 0
 <TemplateSpecializationTypeData>
-ADDR_011
+ADDR_013
 TemplateSpecializationType
 Base<T>
 DEPENDENT
@@ -289,6 +312,8 @@ DEPENDENT
 0
 0
 nullptr_type
+None
+
 0
 nullptr_type
 Base
@@ -297,32 +322,14 @@ ADDR_001
 Type
 ADDR_007
 <Id to Class Map>
-ADDR_011
+ADDR_013
 TemplateSpecializationType
 <Visited Children>
-ADDR_012
-0
-<ElaboratedTypeData>
-ADDR_012
-ElaboratedType
-Base<T>
-DEPENDENT
-0
-0
-0
-ADDR_011
-None
-
-ADDR_011
-<Id to Class Map>
-ADDR_012
-ElaboratedType
-<Visited Children>
-ADDR_013
-1
 ADDR_010
+1
+ADDR_012
 <CXXRecordDeclData>
-ADDR_013
+ADDR_010
 CXXRecordDecl
 <TEST_DIR>/types.cpp
 14
@@ -354,16 +361,16 @@ Class
 0
 PUBLIC
 PUBLIC
-ADDR_012
 ADDR_013
+ADDR_010
 <Id to Class Map>
-ADDR_013
+ADDR_010
 CXXRecordDecl
 <Visited Children>
 ADDR_006
 2
 ADDR_008
-ADDR_013
+ADDR_010
 <TemplateDeclData>
 ADDR_006
 ClassTemplateDecl
@@ -390,7 +397,7 @@ External
 Default
 1
 ADDR_008
-ADDR_013
+ADDR_010
 <Id to Class Map>
 ADDR_006
 ClassTemplateDecl

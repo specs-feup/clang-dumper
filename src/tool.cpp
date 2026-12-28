@@ -61,7 +61,7 @@ int main(int argc, const char *argv[]) {
 
   DumpResources::init(UserIdOption.getValue(),
                       UserSystemHeaderThresholdOption.getValue());
-  // init() buffers llvm::errs(), where LLVM also prints the stack trace of a
+  // The dump buffers llvm::errs(), where LLVM also prints the stack trace of a
   // crash. Stop buffering then, or the trace is lost, and on macOS possibly the
   // end of the dump too: only there, LLVM's own crash handler does not flush.
   // A flush is not enough on Windows, which prints the trace after this handler.

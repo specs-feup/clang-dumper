@@ -56,13 +56,11 @@ const std::map<std::string, ClangAstDumper::TypeChildrenFn>
         TYPE_CHILDREN_ENTRY(PointerType, VisitPointerTypeChildren),
         TYPE_CHILDREN_ENTRY(EnumType, VisitTagTypeChildren),
         TYPE_CHILDREN_ENTRY(RecordType, VisitTagTypeChildren),
-        TYPE_CHILDREN_ENTRY(ElaboratedType, VisitElaboratedTypeChildren),
         TYPE_CHILDREN_ENTRY(LValueReferenceType,
                             VisitReferenceTypeChildren),
         TYPE_CHILDREN_ENTRY(RValueReferenceType,
                             VisitReferenceTypeChildren),
-        TYPE_CHILDREN_ENTRY(InjectedClassNameType,
-                            VisitInjectedClassNameTypeChildren),
+        TYPE_CHILDREN_ENTRY(InjectedClassNameType, VisitTagTypeChildren),
         TYPE_CHILDREN_ENTRY(TemplateTypeParmType,
                             VisitTemplateTypeParmTypeChildren),
         TYPE_CHILDREN_ENTRY(SubstTemplateTypeParmType,
@@ -163,7 +161,7 @@ void ClangAstDumper::VisitTagTypeChildren(
     VisitTypeChildren(T, visitedChildren);
 
     // Just visit decl
-    VisitDeclTop(T->getDecl());
+    VisitDeclTop(T->getDecl()->getDefinitionOrSelf());
 }
 
 void ClangAstDumper::VisitArrayTypeChildren(
@@ -195,26 +193,12 @@ void ClangAstDumper::VisitPointerTypeChildren(
     VisitTypeTop(T->getPointeeType());
 }
 
-void ClangAstDumper::VisitElaboratedTypeChildren(
-    const ElaboratedType *T, std::vector<std::string> &visitedChildren) {
-    // Hierarchy
-    VisitTypeChildren(T, visitedChildren);
-
-    // Visit named type
-    VisitTypeTop(T->getNamedType());
-}
-
 void ClangAstDumper::VisitReferenceTypeChildren(
     const ReferenceType *T, std::vector<std::string> &visitedChildren) {
     // Hierarchy
     VisitTypeChildren(T, visitedChildren);
 
     VisitTypeTop(T->getPointeeTypeAsWritten());
-}
-
-void ClangAstDumper::VisitInjectedClassNameTypeChildren(
-    const InjectedClassNameType *T, std::vector<std::string> &visitedChildren) {
-    visitTypeWithDecl(*this, T, visitedChildren);
 }
 
 void ClangAstDumper::VisitTemplateTypeParmTypeChildren(

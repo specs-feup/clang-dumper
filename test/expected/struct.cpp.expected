@@ -51,6 +51,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_001
 <Id to Class Map>
 ADDR_004
@@ -96,7 +98,7 @@ FieldDecl
 0
 0
 0
-(anonymous struct)
+(unnamed struct)
 n1
 0
 1
@@ -133,7 +135,7 @@ FieldDecl
 0
 0
 0
-(anonymous struct)
+(unnamed struct)
 n2
 0
 1
@@ -187,28 +189,28 @@ CXXRecordDecl
 <Visited Children>
 ADDR_008
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_008
-ElaboratedType
-struct (unnamed struct at <TEST_DIR>/struct.cpp:1:7)
+RecordType
+struct (unnamed at <TEST_DIR>/struct.cpp:1:7)
 NONE
 0
 0
 0
-ADDR_004
+nullptr_type
 Struct
 
-ADDR_004
+ADDR_001
 <Id to Class Map>
 ADDR_008
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_009
 0
 <QualTypeData>
 ADDR_009
 QualType
-const (unnamed struct at <TEST_DIR>/struct.cpp:1:7)
+const struct (unnamed at <TEST_DIR>/struct.cpp:1:7)
 NONE
 0
 0
@@ -218,39 +220,19 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_004
+ADDR_008
 <Id to Class Map>
 ADDR_009
 QualType
-<Visited Children>
-ADDR_010
-0
-<QualTypeData>
-ADDR_010
-QualType
-const struct (unnamed struct at <TEST_DIR>/struct.cpp:1:7)
-NONE
-0
-0
-0
-ADDR_004
-1
-CONST
-NONE
-0
-ADDR_008
-<Id to Class Map>
-ADDR_010
-QualType
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_011
+ADDR_010
 0
 <IntegerLiteralData>
-ADDR_011
+ADDR_010
 IntegerLiteral
 <TEST_DIR>/struct.cpp
 4
@@ -267,15 +249,15 @@ ADDR_005
 %CLAVA_SOURCE_END%
 1
 <Id to Class Map>
-ADDR_011
+ADDR_010
 IntegerLiteral
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_012
+ADDR_011
 0
 <IntegerLiteralData>
-ADDR_012
+ADDR_011
 IntegerLiteral
 <TEST_DIR>/struct.cpp
 4
@@ -292,17 +274,45 @@ ADDR_005
 %CLAVA_SOURCE_END%
 2
 <Id to Class Map>
-ADDR_012
+ADDR_011
 IntegerLiteral
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Top Level Types>
+ADDR_009
+<Visited Children>
+ADDR_012
+2
 ADDR_010
+ADDR_011
+<InitListExprData>
+ADDR_012
+InitListExpr
+<TEST_DIR>/struct.cpp
+4
+7
+<TEST_DIR>/struct.cpp
+4
+12
+0
+0
+ADDR_009
+0
+0
+0
+nullptr_expr
+1
+0
+nullptr_expr
+ADDR_013
+<Id to Class Map>
+ADDR_012
+InitListExpr
 <Visited Children>
 ADDR_013
 2
+ADDR_010
 ADDR_011
-ADDR_012
 <InitListExprData>
 ADDR_013
 InitListExpr
@@ -314,50 +324,22 @@ InitListExpr
 12
 0
 0
-ADDR_010
+ADDR_009
 0
 0
 0
 nullptr_expr
 1
 0
-nullptr_expr
-ADDR_014
-<Id to Class Map>
-ADDR_013
-InitListExpr
-<Visited Children>
-ADDR_014
-2
-ADDR_011
 ADDR_012
-<InitListExprData>
-ADDR_014
-InitListExpr
-<TEST_DIR>/struct.cpp
-4
-7
-<TEST_DIR>/struct.cpp
-4
-12
-0
-0
-ADDR_010
-0
-0
-0
-nullptr_expr
-1
-0
-ADDR_013
 nullptr_expr
 <Id to Class Map>
-ADDR_014
+ADDR_013
 InitListExpr
 <Visited Children>
 ADDR_002
 1
-ADDR_014
+ADDR_013
 <VarDeclData>
 ADDR_002
 VarDecl
@@ -382,7 +364,7 @@ x
 0
 Internal
 Default
-ADDR_010
+ADDR_009
 0
 None
 NONE
@@ -396,14 +378,14 @@ CINIT
 ADDR_002
 VarDecl
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_015
+ADDR_014
 0
 <IntegerLiteralData>
-ADDR_015
+ADDR_014
 IntegerLiteral
 <TEST_DIR>/struct.cpp
 4
@@ -420,15 +402,15 @@ ADDR_005
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_015
+ADDR_014
 IntegerLiteral
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_016
+ADDR_015
 0
 <IntegerLiteralData>
-ADDR_016
+ADDR_015
 IntegerLiteral
 <TEST_DIR>/struct.cpp
 4
@@ -445,17 +427,45 @@ ADDR_005
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_016
+ADDR_015
 IntegerLiteral
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Top Level Types>
-ADDR_010
+ADDR_009
+<Visited Children>
+ADDR_016
+2
+ADDR_014
+ADDR_015
+<InitListExprData>
+ADDR_016
+InitListExpr
+<TEST_DIR>/struct.cpp
+4
+20
+<TEST_DIR>/struct.cpp
+4
+25
+0
+0
+ADDR_009
+0
+0
+0
+nullptr_expr
+1
+0
+nullptr_expr
+ADDR_017
+<Id to Class Map>
+ADDR_016
+InitListExpr
 <Visited Children>
 ADDR_017
 2
+ADDR_014
 ADDR_015
-ADDR_016
 <InitListExprData>
 ADDR_017
 InitListExpr
@@ -467,50 +477,22 @@ InitListExpr
 25
 0
 0
-ADDR_010
+ADDR_009
 0
 0
 0
 nullptr_expr
 1
 0
-nullptr_expr
-ADDR_018
-<Id to Class Map>
-ADDR_017
-InitListExpr
-<Visited Children>
-ADDR_018
-2
-ADDR_015
 ADDR_016
-<InitListExprData>
-ADDR_018
-InitListExpr
-<TEST_DIR>/struct.cpp
-4
-20
-<TEST_DIR>/struct.cpp
-4
-25
-0
-0
-ADDR_010
-0
-0
-0
-nullptr_expr
-1
-0
-ADDR_017
 nullptr_expr
 <Id to Class Map>
-ADDR_018
+ADDR_017
 InitListExpr
 <Visited Children>
 ADDR_003
 1
-ADDR_018
+ADDR_017
 <VarDeclData>
 ADDR_003
 VarDecl
@@ -535,7 +517,7 @@ y
 0
 Internal
 Default
-ADDR_010
+ADDR_009
 0
 None
 NONE

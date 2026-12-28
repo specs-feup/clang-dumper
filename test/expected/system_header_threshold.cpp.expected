@@ -101,30 +101,14 @@ NONE
 0
 0
 ADDR_002
+None
+
 ADDR_003
 <Id to Class Map>
 ADDR_004
 TypedefType
-<Visited Children>
-ADDR_005
-0
-<ElaboratedTypeData>
-ADDR_005
-ElaboratedType
-threshold_word
-NONE
-0
-0
-0
-ADDR_004
-None
-
-ADDR_004
-<Id to Class Map>
-ADDR_005
-ElaboratedType
 <Top Level Types>
-ADDR_005
+ADDR_004
 <Visited Children>
 ADDR_001
 0
@@ -152,7 +136,7 @@ threshold_value
 0
 External
 Default
-ADDR_005
+ADDR_004
 0
 None
 NONE
@@ -166,12 +150,12 @@ CINIT
 ADDR_001
 VarDecl
 <Top Level Nodes>
-ADDR_006
+ADDR_005
 <Visited Children>
-ADDR_007
+ADDR_006
 0
 <BuiltinTypeData>
-ADDR_007
+ADDR_006
 BuiltinType
 int
 NONE
@@ -182,15 +166,15 @@ nullptr_type
 Int
 int
 <Id to Class Map>
-ADDR_007
+ADDR_006
 BuiltinType
 <Top Level Types>
-ADDR_007
+ADDR_006
 <Visited Children>
-ADDR_008
+ADDR_007
 0
 <ExprData>
-ADDR_008
+ADDR_007
 ConstantExpr
 <TEST_DIR>/system_headers/system_header_threshold.h
 3
@@ -198,19 +182,19 @@ ConstantExpr
 <end>
 0
 1
-ADDR_007
+ADDR_006
 0
 0
 0
 <Id to Class Map>
-ADDR_008
+ADDR_007
 ConstantExpr
 <Visited Children>
-ADDR_009
-1
 ADDR_008
+1
+ADDR_007
 <AlignedAttrData>
-ADDR_009
+ADDR_008
 AlignedAttr
 <TEST_DIR>/system_headers/system_header_threshold.h
 3
@@ -227,17 +211,35 @@ Aligned
 0
 aligned
 1
-ADDR_008
+ADDR_007
 <Id to Class Map>
-ADDR_009
+ADDR_008
 AlignedAttr
 <Top Level Attributes>
-ADDR_009
+ADDR_008
 <Visited Children>
-ADDR_010
+ADDR_009
 0
 <TagTypeData>
+ADDR_009
+RecordType
+threshold_outer
+NONE
+0
+0
+0
+nullptr_type
+None
+
 ADDR_010
+<Id to Class Map>
+ADDR_009
+RecordType
+<Visited Children>
+ADDR_011
+0
+<TagTypeData>
+ADDR_011
 RecordType
 threshold_outer::threshold_nested
 NONE
@@ -245,15 +247,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_011
+None
+
+ADDR_012
 <Id to Class Map>
-ADDR_010
+ADDR_011
 RecordType
 <Visited Children>
-ADDR_011
+ADDR_012
 0
 <CXXRecordDeclData>
-ADDR_011
+ADDR_012
 CXXRecordDecl
 <TEST_DIR>/system_headers/system_header_threshold.h
 4
@@ -276,22 +280,22 @@ threshold_nested
 0
 External
 Default
-ADDR_010
+ADDR_011
 Struct
 1
 0
 0
-ADDR_011
+ADDR_012
 <Id to Class Map>
-ADDR_011
+ADDR_012
 CXXRecordDecl
 <Top Level Types>
-ADDR_005
+ADDR_004
 <Visited Children>
-ADDR_012
+ADDR_013
 0
 <FieldDeclData>
-ADDR_012
+ADDR_013
 FieldDecl
 <TEST_DIR>/system_headers/system_header_threshold.h
 5
@@ -314,19 +318,19 @@ value
 1
 External
 Default
-ADDR_005
+ADDR_004
 0
 0
 <Id to Class Map>
-ADDR_012
+ADDR_013
 FieldDecl
 <Visited Children>
-ADDR_013
+ADDR_010
 2
-ADDR_011
 ADDR_012
-<CXXRecordDeclData>
 ADDR_013
+<CXXRecordDeclData>
+ADDR_010
 CXXRecordDecl
 <TEST_DIR>/system_headers/system_header_threshold.h
 3
@@ -342,7 +346,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_009
+ADDR_008
 
 threshold_outer
 0
@@ -350,14 +354,14 @@ threshold_outer
 0
 External
 Default
-ADDR_014
+ADDR_009
 Struct
 1
 0
 0
-ADDR_013
+ADDR_010
 <Id to Class Map>
-ADDR_013
+ADDR_010
 CXXRecordDecl
 <Visited Children>
 ADDR_014
@@ -371,37 +375,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_013
+None
+
+ADDR_010
 <Id to Class Map>
 ADDR_014
 RecordType
+<Top Level Types>
+ADDR_014
+<Top Level Types>
+ADDR_014
 <Visited Children>
 ADDR_015
-0
-<ElaboratedTypeData>
-ADDR_015
-ElaboratedType
-threshold_outer
-NONE
-0
-0
-0
-ADDR_014
-None
-
-ADDR_014
-<Id to Class Map>
-ADDR_015
-ElaboratedType
-<Top Level Types>
-ADDR_015
-<Top Level Types>
-ADDR_015
-<Visited Children>
-ADDR_016
 0
 <BuiltinTypeData>
-ADDR_016
+ADDR_015
 BuiltinType
 void
 NONE
@@ -412,13 +400,13 @@ nullptr_type
 Void
 void
 <Id to Class Map>
-ADDR_016
+ADDR_015
 BuiltinType
 <Visited Children>
-ADDR_017
+ADDR_016
 0
 <FunctionProtoTypeData>
-ADDR_017
+ADDR_016
 FunctionProtoType
 void () noexcept
 NONE
@@ -434,7 +422,7 @@ nullptr_type
 0
 0
 C
-ADDR_016
+ADDR_015
 0
 0
 0
@@ -443,15 +431,15 @@ None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_017
+ADDR_016
 FunctionProtoType
 <Top Level Types>
-ADDR_017
+ADDR_016
 <Visited Children>
-ADDR_018
+ADDR_017
 0
 <StmtData>
-ADDR_018
+ADDR_017
 CompoundStmt
 <TEST_DIR>/system_headers/system_header_threshold.h
 3
@@ -460,13 +448,13 @@ CompoundStmt
 0
 1
 <Id to Class Map>
-ADDR_018
+ADDR_017
 CompoundStmt
 <Visited Children>
-ADDR_019
+ADDR_018
 0
 <PointerTypeData>
-ADDR_019
+ADDR_018
 PointerType
 threshold_outer *
 NONE
@@ -474,16 +462,16 @@ NONE
 0
 0
 nullptr_type
-ADDR_014
+ADDR_009
 <Id to Class Map>
-ADDR_019
+ADDR_018
 PointerType
 <Visited Children>
-ADDR_020
+ADDR_019
 1
-ADDR_018
+ADDR_017
 <CXXConstructorDeclData>
-ADDR_020
+ADDR_019
 CXXConstructorDecl
 <TEST_DIR>/system_headers/system_header_threshold.h
 3
@@ -504,7 +492,7 @@ threshold_outer
 1
 External
 Default
-ADDR_017
+ADDR_016
 0
 0
 0
@@ -515,10 +503,10 @@ None
 0
 0
 nullptr_decl
-ADDR_020
+ADDR_019
 nullptr_decl
 0
-ADDR_013
+ADDR_010
 0
 0
 1
@@ -527,8 +515,8 @@ ADDR_013
 0
 0
 0
-ADDR_019
-ADDR_014
+ADDR_018
+ADDR_009
 1
 0
 0
@@ -538,13 +526,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_020
+ADDR_019
 CXXConstructorDecl
 <Visited Children>
-ADDR_021
+ADDR_020
 0
 <CXXConstructExprData>
-ADDR_021
+ADDR_020
 CXXConstructExpr
 <TEST_DIR>/system_header_threshold.cpp
 4
@@ -552,7 +540,7 @@ CXXConstructExpr
 <end>
 0
 0
-ADDR_015
+ADDR_014
 0
 0
 0
@@ -562,16 +550,16 @@ ADDR_015
 0
 Complete
 1
-ADDR_020
+ADDR_019
 <Id to Class Map>
-ADDR_021
+ADDR_020
 CXXConstructExpr
 <Visited Children>
-ADDR_006
+ADDR_005
 1
-ADDR_021
+ADDR_020
 <VarDeclData>
-ADDR_006
+ADDR_005
 VarDecl
 <TEST_DIR>/system_header_threshold.cpp
 4
@@ -594,7 +582,7 @@ threshold_record
 0
 External
 Default
-ADDR_015
+ADDR_014
 0
 None
 NONE
@@ -605,5 +593,5 @@ CALL_INIT
 0
 1
 <Id to Class Map>
-ADDR_006
+ADDR_005
 VarDecl

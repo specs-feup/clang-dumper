@@ -47,6 +47,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_001
 <Id to Class Map>
 ADDR_002
@@ -101,6 +103,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_003
 <Id to Class Map>
 ADDR_004
@@ -149,21 +153,21 @@ BuiltinType
 <Visited Children>
 ADDR_007
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_007
-ElaboratedType
+RecordType
 A
 NONE
 0
 0
 0
-ADDR_002
+nullptr_type
 None
 
-ADDR_002
+ADDR_001
 <Id to Class Map>
 ADDR_007
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_008
 0
@@ -180,35 +184,15 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_002
+ADDR_007
 <Id to Class Map>
 ADDR_008
 QualType
 <Visited Children>
 ADDR_009
 0
-<QualTypeData>
-ADDR_009
-QualType
-const A
-NONE
-0
-0
-0
-ADDR_002
-1
-CONST
-NONE
-0
-ADDR_007
-<Id to Class Map>
-ADDR_009
-QualType
-<Visited Children>
-ADDR_010
-0
 <ReferenceTypeData>
-ADDR_010
+ADDR_009
 LValueReferenceType
 const A &
 NONE
@@ -216,15 +200,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_009
+ADDR_008
 <Id to Class Map>
-ADDR_010
+ADDR_009
 LValueReferenceType
 <Visited Children>
-ADDR_011
+ADDR_010
 0
 <FunctionProtoTypeData>
-ADDR_011
+ADDR_010
 FunctionProtoType
 void (const A &)
 NONE
@@ -243,24 +227,24 @@ C
 ADDR_006
 1
 1
-ADDR_010
+ADDR_009
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_011
+ADDR_010
 FunctionProtoType
 <Top Level Types>
-ADDR_011
-<Top Level Types>
 ADDR_010
+<Top Level Types>
+ADDR_009
 <Visited Children>
-ADDR_012
+ADDR_011
 0
 <ParmVarDeclData>
-ADDR_012
+ADDR_011
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 6
@@ -283,7 +267,7 @@ x
 0
 None
 Default
-ADDR_010
+ADDR_009
 0
 None
 NONE
@@ -295,13 +279,13 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_012
+ADDR_011
 ParmVarDecl
 <Visited Children>
-ADDR_013
+ADDR_012
 0
 <StmtData>
-ADDR_013
+ADDR_012
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 6
@@ -312,13 +296,13 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_013
+ADDR_012
 CompoundStmt
 <Visited Children>
-ADDR_014
+ADDR_013
 0
 <PointerTypeData>
-ADDR_014
+ADDR_013
 PointerType
 B *
 NONE
@@ -328,15 +312,15 @@ NONE
 nullptr_type
 ADDR_004
 <Id to Class Map>
-ADDR_014
+ADDR_013
 PointerType
 <Visited Children>
-ADDR_015
+ADDR_014
 2
+ADDR_011
 ADDR_012
-ADDR_013
 <CXXConstructorDeclData>
-ADDR_015
+ADDR_014
 CXXConstructorDecl
 <TEST_DIR>/clava_issue29.cpp
 6
@@ -359,7 +343,7 @@ B
 1
 External
 Default
-ADDR_011
+ADDR_010
 0
 0
 0
@@ -370,7 +354,7 @@ None
 0
 0
 nullptr_decl
-ADDR_015
+ADDR_014
 nullptr_decl
 0
 ADDR_003
@@ -382,7 +366,7 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
@@ -393,31 +377,31 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_015
+ADDR_014
 CXXConstructorDecl
 <Visited Children>
-ADDR_016
+ADDR_015
 0
-<ElaboratedTypeData>
-ADDR_016
-ElaboratedType
+<TagTypeData>
+ADDR_015
+RecordType
 B
 NONE
 0
 0
 0
-ADDR_004
+nullptr_type
 None
 
-ADDR_004
+ADDR_003
 <Id to Class Map>
-ADDR_016
-ElaboratedType
+ADDR_015
+RecordType
 <Visited Children>
-ADDR_017
+ADDR_016
 0
 <ReferenceTypeData>
-ADDR_017
+ADDR_016
 LValueReferenceType
 B &
 NONE
@@ -425,15 +409,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_016
+ADDR_015
 <Id to Class Map>
-ADDR_017
+ADDR_016
 LValueReferenceType
 <Visited Children>
-ADDR_018
+ADDR_017
 0
 <FunctionProtoTypeData>
-ADDR_018
+ADDR_017
 FunctionProtoType
 B &(const A &)
 NONE
@@ -449,27 +433,27 @@ nullptr_type
 0
 0
 C
-ADDR_017
+ADDR_016
 1
 1
-ADDR_010
+ADDR_009
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_018
+ADDR_017
 FunctionProtoType
 <Top Level Types>
-ADDR_018
+ADDR_017
 <Top Level Types>
-ADDR_010
+ADDR_009
 <Visited Children>
-ADDR_019
+ADDR_018
 0
 <ParmVarDeclData>
-ADDR_019
+ADDR_018
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -492,7 +476,7 @@ x
 0
 None
 Default
-ADDR_010
+ADDR_009
 0
 None
 NONE
@@ -504,15 +488,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_019
+ADDR_018
 ParmVarDecl
 <Top Level Types>
-ADDR_014
+ADDR_013
 <Visited Children>
-ADDR_020
+ADDR_019
 0
 <ExprData>
-ADDR_020
+ADDR_019
 CXXThisExpr
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -520,21 +504,21 @@ CXXThisExpr
 <end>
 0
 0
-ADDR_014
+ADDR_013
 0
 0
 0
 <Id to Class Map>
-ADDR_020
+ADDR_019
 CXXThisExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_021
-1
 ADDR_020
+1
+ADDR_019
 <UnaryOperatorData>
-ADDR_021
+ADDR_020
 UnaryOperator
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -551,14 +535,14 @@ ADDR_004
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_021
+ADDR_020
 UnaryOperator
 <Visited Children>
-ADDR_022
-1
 ADDR_021
+1
+ADDR_020
 <StmtData>
-ADDR_022
+ADDR_021
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -569,14 +553,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_022
+ADDR_021
 ReturnStmt
 <Visited Children>
-ADDR_023
-1
 ADDR_022
+1
+ADDR_021
 <StmtData>
-ADDR_023
+ADDR_022
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -587,15 +571,15 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_023
+ADDR_022
 CompoundStmt
 <Visited Children>
-ADDR_024
-2
-ADDR_019
 ADDR_023
+2
+ADDR_018
+ADDR_022
 <CXXMethodDeclData>
-ADDR_024
+ADDR_023
 CXXMethodDecl
 <TEST_DIR>/clava_issue29.cpp
 8
@@ -618,7 +602,7 @@ operator=
 1
 External
 Default
-ADDR_018
+ADDR_017
 0
 0
 0
@@ -629,7 +613,7 @@ None
 0
 0
 nullptr_decl
-ADDR_024
+ADDR_023
 nullptr_decl
 0
 ADDR_003
@@ -641,18 +625,18 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
 <Id to Class Map>
-ADDR_024
+ADDR_023
 CXXMethodDecl
 <Visited Children>
-ADDR_025
+ADDR_024
 0
 <BuiltinTypeData>
-ADDR_025
+ADDR_024
 BuiltinType
 int
 NONE
@@ -663,13 +647,13 @@ nullptr_type
 Int
 int
 <Id to Class Map>
-ADDR_025
+ADDR_024
 BuiltinType
 <Visited Children>
-ADDR_026
+ADDR_025
 0
 <FunctionProtoTypeData>
-ADDR_026
+ADDR_025
 FunctionProtoType
 B (int)
 NONE
@@ -685,27 +669,27 @@ nullptr_type
 0
 0
 C
-ADDR_016
+ADDR_015
 1
 1
-ADDR_025
+ADDR_024
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_026
+ADDR_025
 FunctionProtoType
 <Top Level Types>
-ADDR_026
-<Top Level Types>
 ADDR_025
+<Top Level Types>
+ADDR_024
 <Visited Children>
-ADDR_027
+ADDR_026
 0
 <ParmVarDeclData>
-ADDR_027
+ADDR_026
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -726,7 +710,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_025
+ADDR_024
 0
 None
 NONE
@@ -738,15 +722,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_027
+ADDR_026
 ParmVarDecl
 <Top Level Types>
-ADDR_014
+ADDR_013
 <Visited Children>
-ADDR_028
+ADDR_027
 0
 <ExprData>
-ADDR_028
+ADDR_027
 CXXThisExpr
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -754,21 +738,21 @@ CXXThisExpr
 <end>
 0
 0
-ADDR_014
+ADDR_013
 0
 0
 0
 <Id to Class Map>
-ADDR_028
+ADDR_027
 CXXThisExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_029
-1
 ADDR_028
+1
+ADDR_027
 <UnaryOperatorData>
-ADDR_029
+ADDR_028
 UnaryOperator
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -785,8 +769,26 @@ ADDR_004
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_029
+ADDR_028
 UnaryOperator
+<Visited Children>
+ADDR_029
+0
+<TagTypeData>
+ADDR_029
+RecordType
+B
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_003
+<Id to Class Map>
+ADDR_029
+RecordType
 <Visited Children>
 ADDR_030
 0
@@ -803,38 +805,18 @@ nullptr_type
 CONST
 NONE
 0
-ADDR_004
+ADDR_029
 <Id to Class Map>
 ADDR_030
 QualType
-<Visited Children>
-ADDR_031
-0
-<QualTypeData>
-ADDR_031
-QualType
-const B
-NONE
-0
-0
-0
-ADDR_004
-1
-CONST
-NONE
-0
-ADDR_016
-<Id to Class Map>
-ADDR_031
-QualType
 <Top Level Types>
-ADDR_031
+ADDR_030
 <Visited Children>
-ADDR_032
+ADDR_031
 1
-ADDR_029
+ADDR_028
 <ExprData>
-ADDR_032
+ADDR_031
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -844,20 +826,20 @@ ImplicitCastExpr
 31
 0
 0
-ADDR_031
+ADDR_030
 1
 0
 0
 <Id to Class Map>
-ADDR_032
+ADDR_031
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_015
 <Visited Children>
-ADDR_033
+ADDR_032
 0
 <ReferenceTypeData>
-ADDR_033
+ADDR_032
 LValueReferenceType
 const B &
 NONE
@@ -865,15 +847,15 @@ NONE
 0
 0
 nullptr_type
-ADDR_031
+ADDR_030
 <Id to Class Map>
-ADDR_033
+ADDR_032
 LValueReferenceType
 <Visited Children>
-ADDR_034
+ADDR_033
 0
 <FunctionProtoTypeData>
-ADDR_034
+ADDR_033
 FunctionProtoType
 void (const B &) noexcept
 NONE
@@ -892,24 +874,24 @@ C
 ADDR_006
 1
 1
-ADDR_033
+ADDR_032
 0
 0
 None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_034
+ADDR_033
 FunctionProtoType
 <Top Level Types>
-ADDR_034
-<Top Level Types>
 ADDR_033
+<Top Level Types>
+ADDR_032
 <Visited Children>
-ADDR_035
+ADDR_034
 0
 <ParmVarDeclData>
-ADDR_035
+ADDR_034
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 3
@@ -930,7 +912,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_033
+ADDR_032
 0
 None
 NONE
@@ -942,13 +924,13 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_035
+ADDR_034
 ParmVarDecl
 <Visited Children>
-ADDR_036
+ADDR_035
 0
 <StmtData>
-ADDR_036
+ADDR_035
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 3
@@ -957,15 +939,15 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_036
+ADDR_035
 CompoundStmt
 <Visited Children>
-ADDR_037
-2
-ADDR_035
 ADDR_036
+2
+ADDR_034
+ADDR_035
 <CXXConstructorDeclData>
-ADDR_037
+ADDR_036
 CXXConstructorDecl
 <TEST_DIR>/clava_issue29.cpp
 3
@@ -986,7 +968,7 @@ B
 1
 External
 Default
-ADDR_034
+ADDR_033
 0
 1
 0
@@ -997,7 +979,7 @@ None
 0
 0
 nullptr_decl
-ADDR_037
+ADDR_036
 nullptr_decl
 0
 ADDR_003
@@ -1009,7 +991,7 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
@@ -1020,14 +1002,14 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_037
+ADDR_036
 CXXConstructorDecl
 <Visited Children>
-ADDR_038
+ADDR_037
 1
-ADDR_032
+ADDR_031
 <CXXConstructExprData>
-ADDR_038
+ADDR_037
 CXXConstructExpr
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -1037,7 +1019,7 @@ CXXConstructExpr
 31
 0
 0
-ADDR_016
+ADDR_015
 0
 0
 0
@@ -1047,16 +1029,16 @@ ADDR_016
 0
 Complete
 1
-ADDR_037
+ADDR_036
 <Id to Class Map>
-ADDR_038
+ADDR_037
 CXXConstructExpr
 <Visited Children>
-ADDR_039
-1
 ADDR_038
+1
+ADDR_037
 <StmtData>
-ADDR_039
+ADDR_038
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -1067,14 +1049,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_039
+ADDR_038
 ReturnStmt
 <Visited Children>
-ADDR_040
-1
 ADDR_039
+1
+ADDR_038
 <StmtData>
-ADDR_040
+ADDR_039
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -1085,15 +1067,15 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_040
+ADDR_039
 CompoundStmt
 <Visited Children>
-ADDR_041
-2
-ADDR_027
 ADDR_040
+2
+ADDR_026
+ADDR_039
 <CXXMethodDeclData>
-ADDR_041
+ADDR_040
 CXXMethodDecl
 <TEST_DIR>/clava_issue29.cpp
 10
@@ -1116,7 +1098,7 @@ operator++
 1
 External
 Default
-ADDR_026
+ADDR_025
 0
 0
 0
@@ -1127,7 +1109,7 @@ None
 0
 0
 nullptr_decl
-ADDR_041
+ADDR_040
 nullptr_decl
 0
 ADDR_003
@@ -1139,22 +1121,22 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
 <Id to Class Map>
-ADDR_041
+ADDR_040
 CXXMethodDecl
 <Top Level Types>
-ADDR_026
-<Top Level Types>
 ADDR_025
+<Top Level Types>
+ADDR_024
 <Visited Children>
-ADDR_042
+ADDR_041
 0
 <ParmVarDeclData>
-ADDR_042
+ADDR_041
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1175,7 +1157,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_025
+ADDR_024
 0
 None
 NONE
@@ -1187,15 +1169,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_042
+ADDR_041
 ParmVarDecl
 <Top Level Types>
-ADDR_014
+ADDR_013
 <Visited Children>
-ADDR_043
+ADDR_042
 0
 <ExprData>
-ADDR_043
+ADDR_042
 CXXThisExpr
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1203,21 +1185,21 @@ CXXThisExpr
 <end>
 0
 0
-ADDR_014
+ADDR_013
 0
 0
 0
 <Id to Class Map>
-ADDR_043
+ADDR_042
 CXXThisExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_044
-1
 ADDR_043
+1
+ADDR_042
 <UnaryOperatorData>
-ADDR_044
+ADDR_043
 UnaryOperator
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1234,16 +1216,16 @@ ADDR_004
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_044
+ADDR_043
 UnaryOperator
 <Top Level Types>
-ADDR_031
+ADDR_030
 <Visited Children>
-ADDR_045
-1
 ADDR_044
+1
+ADDR_043
 <ExprData>
-ADDR_045
+ADDR_044
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1253,21 +1235,21 @@ ImplicitCastExpr
 31
 0
 0
-ADDR_031
+ADDR_030
 1
 0
 0
 <Id to Class Map>
-ADDR_045
+ADDR_044
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_015
 <Visited Children>
-ADDR_046
-1
 ADDR_045
+1
+ADDR_044
 <CXXConstructExprData>
-ADDR_046
+ADDR_045
 CXXConstructExpr
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1277,7 +1259,7 @@ CXXConstructExpr
 31
 0
 0
-ADDR_016
+ADDR_015
 0
 0
 0
@@ -1287,16 +1269,16 @@ ADDR_016
 0
 Complete
 1
-ADDR_037
+ADDR_036
 <Id to Class Map>
-ADDR_046
+ADDR_045
 CXXConstructExpr
 <Visited Children>
-ADDR_047
-1
 ADDR_046
+1
+ADDR_045
 <StmtData>
-ADDR_047
+ADDR_046
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1307,14 +1289,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_047
+ADDR_046
 ReturnStmt
 <Visited Children>
-ADDR_048
-1
 ADDR_047
+1
+ADDR_046
 <StmtData>
-ADDR_048
+ADDR_047
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1325,15 +1307,15 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_048
+ADDR_047
 CompoundStmt
 <Visited Children>
-ADDR_049
-2
-ADDR_042
 ADDR_048
+2
+ADDR_041
+ADDR_047
 <CXXMethodDeclData>
-ADDR_049
+ADDR_048
 CXXMethodDecl
 <TEST_DIR>/clava_issue29.cpp
 11
@@ -1356,7 +1338,7 @@ operator--
 1
 External
 Default
-ADDR_026
+ADDR_025
 0
 0
 0
@@ -1367,7 +1349,7 @@ None
 0
 0
 nullptr_decl
-ADDR_049
+ADDR_048
 nullptr_decl
 0
 ADDR_003
@@ -1379,18 +1361,18 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
 <Id to Class Map>
-ADDR_049
+ADDR_048
 CXXMethodDecl
 <Visited Children>
-ADDR_050
+ADDR_049
 0
 <FunctionProtoTypeData>
-ADDR_050
+ADDR_049
 FunctionProtoType
 A ()
 NONE
@@ -1415,17 +1397,17 @@ None
 None
 0
 <Id to Class Map>
-ADDR_050
+ADDR_049
 FunctionProtoType
 <Top Level Types>
-ADDR_050
+ADDR_049
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_051
+ADDR_050
 0
 <FunctionProtoTypeData>
-ADDR_051
+ADDR_050
 FunctionProtoType
 void () noexcept
 NONE
@@ -1450,15 +1432,15 @@ None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_051
+ADDR_050
 FunctionProtoType
 <Top Level Types>
-ADDR_051
+ADDR_050
 <Visited Children>
-ADDR_052
+ADDR_051
 0
 <PointerTypeData>
-ADDR_052
+ADDR_051
 PointerType
 A *
 NONE
@@ -1468,13 +1450,13 @@ NONE
 nullptr_type
 ADDR_002
 <Id to Class Map>
-ADDR_052
+ADDR_051
 PointerType
 <Visited Children>
-ADDR_053
+ADDR_052
 0
 <CXXConstructorDeclData>
-ADDR_053
+ADDR_052
 CXXConstructorDecl
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -1495,7 +1477,7 @@ A
 1
 External
 Default
-ADDR_051
+ADDR_050
 0
 1
 0
@@ -1506,7 +1488,7 @@ None
 0
 0
 nullptr_decl
-ADDR_053
+ADDR_052
 nullptr_decl
 0
 ADDR_001
@@ -1518,7 +1500,7 @@ ADDR_001
 0
 0
 0
-ADDR_052
+ADDR_051
 ADDR_002
 0
 0
@@ -1529,13 +1511,13 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_053
+ADDR_052
 CXXConstructorDecl
 <Visited Children>
-ADDR_054
+ADDR_053
 0
 <CXXTemporaryObjectExprData>
-ADDR_054
+ADDR_053
 CXXTemporaryObjectExpr
 <TEST_DIR>/clava_issue29.cpp
 13
@@ -1555,16 +1537,16 @@ ADDR_007
 0
 Complete
 1
-ADDR_053
+ADDR_052
 <Id to Class Map>
-ADDR_054
+ADDR_053
 CXXTemporaryObjectExpr
 <Visited Children>
-ADDR_055
-1
 ADDR_054
+1
+ADDR_053
 <StmtData>
-ADDR_055
+ADDR_054
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 13
@@ -1575,14 +1557,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_055
+ADDR_054
 ReturnStmt
 <Visited Children>
-ADDR_056
-1
 ADDR_055
+1
+ADDR_054
 <StmtData>
-ADDR_056
+ADDR_055
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 13
@@ -1593,14 +1575,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_056
+ADDR_055
 CompoundStmt
 <Visited Children>
-ADDR_057
-1
 ADDR_056
+1
+ADDR_055
 <CXXConversionDeclData>
-ADDR_057
+ADDR_056
 CXXConversionDecl
 <TEST_DIR>/clava_issue29.cpp
 13
@@ -1623,7 +1605,7 @@ operator A
 1
 External
 Default
-ADDR_050
+ADDR_049
 0
 0
 0
@@ -1634,7 +1616,7 @@ None
 0
 0
 nullptr_decl
-ADDR_057
+ADDR_056
 nullptr_decl
 0
 ADDR_003
@@ -1646,7 +1628,7 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
@@ -1654,13 +1636,13 @@ ADDR_004
 0
 ADDR_007
 <Id to Class Map>
-ADDR_057
+ADDR_056
 CXXConversionDecl
 <Visited Children>
-ADDR_058
+ADDR_057
 0
 <BuiltinTypeData>
-ADDR_058
+ADDR_057
 BuiltinType
 bool
 NONE
@@ -1671,13 +1653,13 @@ nullptr_type
 Bool
 bool
 <Id to Class Map>
-ADDR_058
+ADDR_057
 BuiltinType
 <Visited Children>
-ADDR_059
+ADDR_058
 0
 <FunctionProtoTypeData>
-ADDR_059
+ADDR_058
 FunctionProtoType
 bool ()
 NONE
@@ -1693,7 +1675,7 @@ nullptr_type
 0
 0
 C
-ADDR_058
+ADDR_057
 0
 0
 0
@@ -1702,17 +1684,17 @@ None
 None
 0
 <Id to Class Map>
-ADDR_059
+ADDR_058
 FunctionProtoType
 <Top Level Types>
-ADDR_059
-<Top Level Types>
 ADDR_058
+<Top Level Types>
+ADDR_057
 <Visited Children>
-ADDR_060
+ADDR_059
 0
 <CXXBoolLiteralExprData>
-ADDR_060
+ADDR_059
 CXXBoolLiteralExpr
 <TEST_DIR>/clava_issue29.cpp
 15
@@ -1720,7 +1702,7 @@ CXXBoolLiteralExpr
 <end>
 0
 0
-ADDR_058
+ADDR_057
 0
 0
 0
@@ -1729,14 +1711,14 @@ true
 %CLAVA_SOURCE_END%
 1
 <Id to Class Map>
-ADDR_060
+ADDR_059
 CXXBoolLiteralExpr
 <Visited Children>
-ADDR_061
-1
 ADDR_060
+1
+ADDR_059
 <StmtData>
-ADDR_061
+ADDR_060
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 15
@@ -1747,14 +1729,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_061
+ADDR_060
 ReturnStmt
 <Visited Children>
-ADDR_062
-1
 ADDR_061
+1
+ADDR_060
 <StmtData>
-ADDR_062
+ADDR_061
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 15
@@ -1765,14 +1747,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_062
+ADDR_061
 CompoundStmt
 <Visited Children>
-ADDR_063
-1
 ADDR_062
+1
+ADDR_061
 <CXXConversionDeclData>
-ADDR_063
+ADDR_062
 CXXConversionDecl
 <TEST_DIR>/clava_issue29.cpp
 15
@@ -1795,7 +1777,7 @@ operator bool
 1
 External
 Default
-ADDR_059
+ADDR_058
 0
 0
 0
@@ -1806,7 +1788,7 @@ None
 0
 0
 nullptr_decl
-ADDR_063
+ADDR_062
 nullptr_decl
 0
 ADDR_003
@@ -1818,26 +1800,26 @@ ADDR_003
 0
 0
 0
-ADDR_014
+ADDR_013
 ADDR_004
 1
 0
 0
 0
-ADDR_058
+ADDR_057
 <Id to Class Map>
-ADDR_063
+ADDR_062
 CXXConversionDecl
 <Visited Children>
 ADDR_003
 7
 ADDR_005
-ADDR_015
-ADDR_024
-ADDR_041
-ADDR_049
-ADDR_057
-ADDR_063
+ADDR_014
+ADDR_023
+ADDR_040
+ADDR_048
+ADDR_056
+ADDR_062
 <CXXRecordDeclData>
 ADDR_003
 CXXRecordDecl
@@ -1872,12 +1854,12 @@ ADDR_003
 ADDR_003
 CXXRecordDecl
 <Top Level Nodes>
-ADDR_064
+ADDR_063
 <Visited Children>
-ADDR_065
+ADDR_064
 0
 <FunctionProtoTypeData>
-ADDR_065
+ADDR_064
 FunctionProtoType
 int ()
 NONE
@@ -1893,7 +1875,7 @@ nullptr_type
 0
 0
 C
-ADDR_025
+ADDR_024
 0
 0
 0
@@ -1902,19 +1884,19 @@ None
 None
 0
 <Id to Class Map>
-ADDR_065
+ADDR_064
 FunctionProtoType
 <Top Level Types>
-ADDR_065
+ADDR_064
 <Top Level Types>
 ADDR_007
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_066
+ADDR_065
 0
 <CXXConstructExprData>
-ADDR_066
+ADDR_065
 CXXConstructExpr
 <TEST_DIR>/clava_issue29.cpp
 20
@@ -1932,16 +1914,16 @@ ADDR_007
 0
 Complete
 1
-ADDR_053
+ADDR_052
 <Id to Class Map>
-ADDR_066
+ADDR_065
 CXXConstructExpr
 <Visited Children>
-ADDR_067
-1
 ADDR_066
+1
+ADDR_065
 <VarDeclData>
-ADDR_067
+ADDR_066
 VarDecl
 <TEST_DIR>/clava_issue29.cpp
 20
@@ -1975,14 +1957,14 @@ CALL_INIT
 0
 0
 <Id to Class Map>
-ADDR_067
+ADDR_066
 VarDecl
 <Visited Children>
-ADDR_068
-1
 ADDR_067
+1
+ADDR_066
 <StmtData>
-ADDR_068
+ADDR_067
 DeclStmt
 <TEST_DIR>/clava_issue29.cpp
 20
@@ -1993,17 +1975,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_068
+ADDR_067
 DeclStmt
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_069
+ADDR_068
 0
 <DeclRefExprData>
-ADDR_069
+ADDR_068
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2017,18 +1999,18 @@ ADDR_007
 0
 
 0
-ADDR_067
+ADDR_066
 <Id to Class Map>
-ADDR_069
+ADDR_068
 DeclRefExpr
 <Top Level Types>
-ADDR_009
+ADDR_008
 <Visited Children>
-ADDR_070
-1
 ADDR_069
+1
+ADDR_068
 <ExprData>
-ADDR_070
+ADDR_069
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2036,21 +2018,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_009
+ADDR_008
 1
 0
 0
 <Id to Class Map>
-ADDR_070
+ADDR_069
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_071
-1
 ADDR_070
+1
+ADDR_069
 <CXXConstructExprData>
-ADDR_071
+ADDR_070
 CXXConstructExpr
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2058,7 +2040,7 @@ CXXConstructExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 0
 0
 0
@@ -2068,18 +2050,18 @@ ADDR_016
 0
 Complete
 1
-ADDR_015
+ADDR_014
 <Id to Class Map>
-ADDR_071
+ADDR_070
 CXXConstructExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_072
-1
 ADDR_071
+1
+ADDR_070
 <ExprData>
-ADDR_072
+ADDR_071
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2087,19 +2069,19 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 0
 0
 0
 <Id to Class Map>
-ADDR_072
+ADDR_071
 ImplicitCastExpr
 <Visited Children>
-ADDR_073
-1
 ADDR_072
+1
+ADDR_071
 <VarDeclData>
-ADDR_073
+ADDR_072
 VarDecl
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2122,7 +2104,7 @@ bar
 0
 None
 Default
-ADDR_016
+ADDR_029
 0
 None
 NONE
@@ -2133,14 +2115,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_073
+ADDR_072
 VarDecl
 <Visited Children>
-ADDR_074
-1
 ADDR_073
+1
+ADDR_072
 <StmtData>
-ADDR_074
+ADDR_073
 DeclStmt
 <TEST_DIR>/clava_issue29.cpp
 21
@@ -2151,15 +2133,15 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_074
+ADDR_073
 DeclStmt
 <Top Level Types>
-ADDR_018
+ADDR_017
 <Visited Children>
-ADDR_075
+ADDR_074
 0
 <DeclRefExprData>
-ADDR_075
+ADDR_074
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2167,21 +2149,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_018
+ADDR_017
 1
 0
 0
 
 0
-ADDR_024
+ADDR_023
 <Id to Class Map>
-ADDR_075
+ADDR_074
 DeclRefExpr
 <Visited Children>
-ADDR_076
+ADDR_075
 0
 <PointerTypeData>
-ADDR_076
+ADDR_075
 PointerType
 B &(*)(const A &)
 NONE
@@ -2189,18 +2171,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_018
+ADDR_017
 <Id to Class Map>
-ADDR_076
+ADDR_075
 PointerType
 <Top Level Types>
-ADDR_076
-<Visited Children>
-ADDR_077
-1
 ADDR_075
+<Visited Children>
+ADDR_076
+1
+ADDR_074
 <ExprData>
-ADDR_077
+ADDR_076
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2208,20 +2190,20 @@ ImplicitCastExpr
 <end>
 0
 0
+ADDR_075
+0
+0
+0
+<Id to Class Map>
 ADDR_076
-0
-0
-0
-<Id to Class Map>
-ADDR_077
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_078
+ADDR_077
 0
 <DeclRefExprData>
-ADDR_078
+ADDR_077
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2229,23 +2211,23 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 1
 0
 0
 
 0
-ADDR_073
+ADDR_072
 <Id to Class Map>
-ADDR_078
+ADDR_077
 DeclRefExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_079
+ADDR_078
 0
 <DeclRefExprData>
-ADDR_079
+ADDR_078
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2259,18 +2241,18 @@ ADDR_007
 0
 
 0
-ADDR_067
+ADDR_066
 <Id to Class Map>
-ADDR_079
+ADDR_078
 DeclRefExpr
 <Top Level Types>
-ADDR_009
+ADDR_008
 <Visited Children>
-ADDR_080
-1
 ADDR_079
+1
+ADDR_078
 <ExprData>
-ADDR_080
+ADDR_079
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2278,23 +2260,23 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_009
+ADDR_008
 1
 0
 0
 <Id to Class Map>
-ADDR_080
+ADDR_079
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_015
 <Visited Children>
-ADDR_081
-3
-ADDR_077
-ADDR_078
 ADDR_080
+3
+ADDR_076
+ADDR_077
+ADDR_079
 <CallExprData>
-ADDR_081
+ADDR_080
 CXXOperatorCallExpr
 <TEST_DIR>/clava_issue29.cpp
 22
@@ -2304,21 +2286,21 @@ CXXOperatorCallExpr
 9
 0
 0
-ADDR_016
+ADDR_015
 1
 0
 0
-ADDR_024
+ADDR_023
 <Id to Class Map>
-ADDR_081
+ADDR_080
 CXXOperatorCallExpr
 <Top Level Types>
-ADDR_026
+ADDR_025
 <Visited Children>
-ADDR_082
+ADDR_081
 0
 <DeclRefExprData>
-ADDR_082
+ADDR_081
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 23
@@ -2326,21 +2308,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_026
+ADDR_025
 1
 0
 0
 
 0
-ADDR_041
+ADDR_040
 <Id to Class Map>
-ADDR_082
+ADDR_081
 DeclRefExpr
 <Visited Children>
-ADDR_083
+ADDR_082
 0
 <PointerTypeData>
-ADDR_083
+ADDR_082
 PointerType
 B (*)(int)
 NONE
@@ -2348,18 +2330,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_026
+ADDR_025
 <Id to Class Map>
-ADDR_083
+ADDR_082
 PointerType
 <Top Level Types>
-ADDR_083
-<Visited Children>
-ADDR_084
-1
 ADDR_082
+<Visited Children>
+ADDR_083
+1
+ADDR_081
 <ExprData>
-ADDR_084
+ADDR_083
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 23
@@ -2367,20 +2349,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_083
+ADDR_082
 0
 0
 0
 <Id to Class Map>
-ADDR_084
+ADDR_083
 ImplicitCastExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_085
+ADDR_084
 0
 <DeclRefExprData>
-ADDR_085
+ADDR_084
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 23
@@ -2388,28 +2370,28 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 1
 0
 0
 
 0
-ADDR_073
+ADDR_072
 <Id to Class Map>
-ADDR_085
+ADDR_084
 DeclRefExpr
 <Top Level Types>
-ADDR_025
+ADDR_024
 <Visited Children>
-ADDR_086
+ADDR_085
 0
 <IntegerLiteralData>
-ADDR_086
+ADDR_085
 IntegerLiteral
 <invalid>
 0
 0
-ADDR_025
+ADDR_024
 0
 0
 0
@@ -2418,18 +2400,18 @@ ADDR_025
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_086
+ADDR_085
 IntegerLiteral
 <Top Level Types>
-ADDR_016
+ADDR_015
 <Visited Children>
-ADDR_087
+ADDR_086
 3
+ADDR_083
 ADDR_084
 ADDR_085
-ADDR_086
 <CallExprData>
-ADDR_087
+ADDR_086
 CXXOperatorCallExpr
 <TEST_DIR>/clava_issue29.cpp
 23
@@ -2439,96 +2421,96 @@ CXXOperatorCallExpr
 6
 0
 0
-ADDR_016
+ADDR_015
 0
 0
 0
-ADDR_041
+ADDR_040
 <Id to Class Map>
-ADDR_087
+ADDR_086
 CXXOperatorCallExpr
-<Top Level Types>
-ADDR_026
-<Visited Children>
-ADDR_088
-0
-<DeclRefExprData>
-ADDR_088
-DeclRefExpr
-<TEST_DIR>/clava_issue29.cpp
-24
-6
-<end>
-0
-0
-ADDR_026
-1
-0
-0
-
-0
-ADDR_049
-<Id to Class Map>
-ADDR_088
-DeclRefExpr
-<Top Level Types>
-ADDR_083
-<Visited Children>
-ADDR_089
-1
-ADDR_088
-<ExprData>
-ADDR_089
-ImplicitCastExpr
-<TEST_DIR>/clava_issue29.cpp
-24
-6
-<end>
-0
-0
-ADDR_083
-0
-0
-0
-<Id to Class Map>
-ADDR_089
-ImplicitCastExpr
-<Top Level Types>
-ADDR_016
-<Visited Children>
-ADDR_090
-0
-<DeclRefExprData>
-ADDR_090
-DeclRefExpr
-<TEST_DIR>/clava_issue29.cpp
-24
-3
-<end>
-0
-0
-ADDR_016
-1
-0
-0
-
-0
-ADDR_073
-<Id to Class Map>
-ADDR_090
-DeclRefExpr
 <Top Level Types>
 ADDR_025
 <Visited Children>
-ADDR_091
+ADDR_087
+0
+<DeclRefExprData>
+ADDR_087
+DeclRefExpr
+<TEST_DIR>/clava_issue29.cpp
+24
+6
+<end>
+0
+0
+ADDR_025
+1
+0
+0
+
+0
+ADDR_048
+<Id to Class Map>
+ADDR_087
+DeclRefExpr
+<Top Level Types>
+ADDR_082
+<Visited Children>
+ADDR_088
+1
+ADDR_087
+<ExprData>
+ADDR_088
+ImplicitCastExpr
+<TEST_DIR>/clava_issue29.cpp
+24
+6
+<end>
+0
+0
+ADDR_082
+0
+0
+0
+<Id to Class Map>
+ADDR_088
+ImplicitCastExpr
+<Top Level Types>
+ADDR_029
+<Visited Children>
+ADDR_089
+0
+<DeclRefExprData>
+ADDR_089
+DeclRefExpr
+<TEST_DIR>/clava_issue29.cpp
+24
+3
+<end>
+0
+0
+ADDR_029
+1
+0
+0
+
+0
+ADDR_072
+<Id to Class Map>
+ADDR_089
+DeclRefExpr
+<Top Level Types>
+ADDR_024
+<Visited Children>
+ADDR_090
 0
 <IntegerLiteralData>
-ADDR_091
+ADDR_090
 IntegerLiteral
 <invalid>
 0
 0
-ADDR_025
+ADDR_024
 0
 0
 0
@@ -2537,18 +2519,18 @@ ADDR_025
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_091
+ADDR_090
 IntegerLiteral
 <Top Level Types>
-ADDR_016
+ADDR_015
 <Visited Children>
-ADDR_092
+ADDR_091
 3
+ADDR_088
 ADDR_089
 ADDR_090
-ADDR_091
 <CallExprData>
-ADDR_092
+ADDR_091
 CXXOperatorCallExpr
 <TEST_DIR>/clava_issue29.cpp
 24
@@ -2558,21 +2540,21 @@ CXXOperatorCallExpr
 6
 0
 0
-ADDR_016
+ADDR_015
 0
 0
 0
-ADDR_049
+ADDR_048
 <Id to Class Map>
-ADDR_092
+ADDR_091
 CXXOperatorCallExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_093
+ADDR_092
 0
 <DeclRefExprData>
-ADDR_093
+ADDR_092
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 25
@@ -2580,21 +2562,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 1
 0
 0
 
 0
-ADDR_073
+ADDR_072
 <Id to Class Map>
-ADDR_093
+ADDR_092
 DeclRefExpr
 <Visited Children>
-ADDR_094
+ADDR_093
 0
 <BuiltinTypeData>
-ADDR_094
+ADDR_093
 BuiltinType
 <bound member function type>
 NONE
@@ -2605,16 +2587,16 @@ nullptr_type
 BoundMember
 <bound member function type>
 <Id to Class Map>
-ADDR_094
+ADDR_093
 BuiltinType
 <Top Level Types>
-ADDR_094
-<Visited Children>
-ADDR_095
-1
 ADDR_093
+<Visited Children>
+ADDR_094
+1
+ADDR_092
 <MemberExprData>
-ADDR_095
+ADDR_094
 MemberExpr
 <TEST_DIR>/clava_issue29.cpp
 25
@@ -2622,50 +2604,50 @@ MemberExpr
 <end>
 0
 0
-ADDR_094
+ADDR_093
 0
 0
 0
 0
 operator bool
-ADDR_063
-ADDR_063
+ADDR_062
+ADDR_062
 PUBLIC
 <Id to Class Map>
-ADDR_095
+ADDR_094
 MemberExpr
 <Top Level Types>
-ADDR_058
+ADDR_057
+<Visited Children>
+ADDR_095
+1
+ADDR_094
+<CXXMemberCallExprData>
+ADDR_095
+CXXMemberCallExpr
+<TEST_DIR>/clava_issue29.cpp
+25
+6
+<end>
+0
+0
+ADDR_057
+0
+0
+0
+ADDR_062
+ADDR_062
+<Id to Class Map>
+ADDR_095
+CXXMemberCallExpr
+<Top Level Types>
+ADDR_057
 <Visited Children>
 ADDR_096
 1
 ADDR_095
-<CXXMemberCallExprData>
-ADDR_096
-CXXMemberCallExpr
-<TEST_DIR>/clava_issue29.cpp
-25
-6
-<end>
-0
-0
-ADDR_058
-0
-0
-0
-ADDR_063
-ADDR_063
-<Id to Class Map>
-ADDR_096
-CXXMemberCallExpr
-<Top Level Types>
-ADDR_058
-<Visited Children>
-ADDR_097
-1
-ADDR_096
 <ExprData>
-ADDR_097
+ADDR_096
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 25
@@ -2673,18 +2655,18 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_058
+ADDR_057
 0
 0
 0
 <Id to Class Map>
-ADDR_097
+ADDR_096
 ImplicitCastExpr
 <Visited Children>
-ADDR_098
+ADDR_097
 0
 <ReferenceTypeData>
-ADDR_098
+ADDR_097
 LValueReferenceType
 A &
 NONE
@@ -2694,13 +2676,13 @@ NONE
 nullptr_type
 ADDR_007
 <Id to Class Map>
-ADDR_098
+ADDR_097
 LValueReferenceType
 <Visited Children>
-ADDR_099
+ADDR_098
 0
 <ReferenceTypeData>
-ADDR_099
+ADDR_098
 RValueReferenceType
 A &&
 NONE
@@ -2710,13 +2692,13 @@ NONE
 nullptr_type
 ADDR_007
 <Id to Class Map>
-ADDR_099
+ADDR_098
 RValueReferenceType
 <Visited Children>
-ADDR_100
+ADDR_099
 0
 <FunctionProtoTypeData>
-ADDR_100
+ADDR_099
 FunctionProtoType
 A &(A &&) noexcept
 NONE
@@ -2732,29 +2714,29 @@ nullptr_type
 0
 0
 C
+ADDR_097
+1
+1
 ADDR_098
-1
-1
-ADDR_099
 0
 0
 None
 BasicNoexcept
 0
 <Id to Class Map>
-ADDR_100
+ADDR_099
 FunctionProtoType
 <Top Level Types>
-ADDR_100
-<Top Level Types>
-ADDR_100
+ADDR_099
 <Top Level Types>
 ADDR_099
+<Top Level Types>
+ADDR_098
 <Visited Children>
-ADDR_101
+ADDR_100
 0
 <ParmVarDeclData>
-ADDR_101
+ADDR_100
 ParmVarDecl
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -2775,7 +2757,7 @@ ParmVarDecl
 0
 None
 Default
-ADDR_099
+ADDR_098
 0
 None
 NONE
@@ -2787,15 +2769,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_101
+ADDR_100
 ParmVarDecl
 <Top Level Types>
-ADDR_052
+ADDR_051
 <Visited Children>
-ADDR_102
+ADDR_101
 0
 <ExprData>
-ADDR_102
+ADDR_101
 CXXThisExpr
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -2803,21 +2785,21 @@ CXXThisExpr
 <end>
 0
 0
-ADDR_052
+ADDR_051
 0
 0
 0
 <Id to Class Map>
-ADDR_102
+ADDR_101
 CXXThisExpr
 <Top Level Types>
 ADDR_002
 <Visited Children>
-ADDR_103
-1
 ADDR_102
+1
+ADDR_101
 <UnaryOperatorData>
-ADDR_103
+ADDR_102
 UnaryOperator
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -2832,30 +2814,30 @@ ADDR_002
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_103
+ADDR_102
 UnaryOperator
 <Visited Children>
+ADDR_103
+1
+ADDR_102
+<StmtData>
+ADDR_103
+ReturnStmt
+<TEST_DIR>/clava_issue29.cpp
+1
+7
+<end>
+0
+0
+<Id to Class Map>
+ADDR_103
+ReturnStmt
+<Visited Children>
 ADDR_104
 1
 ADDR_103
 <StmtData>
 ADDR_104
-ReturnStmt
-<TEST_DIR>/clava_issue29.cpp
-1
-7
-<end>
-0
-0
-<Id to Class Map>
-ADDR_104
-ReturnStmt
-<Visited Children>
-ADDR_105
-1
-ADDR_104
-<StmtData>
-ADDR_105
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -2864,15 +2846,15 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_105
+ADDR_104
 CompoundStmt
 <Visited Children>
-ADDR_106
+ADDR_105
 2
-ADDR_101
-ADDR_105
+ADDR_100
+ADDR_104
 <CXXMethodDeclData>
-ADDR_106
+ADDR_105
 CXXMethodDecl
 <TEST_DIR>/clava_issue29.cpp
 1
@@ -2893,7 +2875,7 @@ operator=
 1
 External
 Default
-ADDR_100
+ADDR_099
 0
 1
 0
@@ -2904,7 +2886,7 @@ None
 0
 0
 nullptr_decl
-ADDR_106
+ADDR_105
 nullptr_decl
 0
 ADDR_001
@@ -2916,18 +2898,18 @@ ADDR_001
 0
 0
 1
-ADDR_052
+ADDR_051
 ADDR_002
 1
 0
 <Id to Class Map>
-ADDR_106
+ADDR_105
 CXXMethodDecl
 <Visited Children>
-ADDR_107
+ADDR_106
 0
 <DeclRefExprData>
-ADDR_107
+ADDR_106
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -2935,21 +2917,21 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_100
+ADDR_099
 1
 0
 0
 
 0
-ADDR_106
+ADDR_105
 <Id to Class Map>
-ADDR_107
+ADDR_106
 DeclRefExpr
 <Visited Children>
-ADDR_108
+ADDR_107
 0
 <PointerTypeData>
-ADDR_108
+ADDR_107
 PointerType
 A &(*)(A &&) noexcept
 NONE
@@ -2957,18 +2939,18 @@ NONE
 0
 0
 nullptr_type
-ADDR_100
+ADDR_099
 <Id to Class Map>
-ADDR_108
+ADDR_107
 PointerType
 <Top Level Types>
-ADDR_108
-<Visited Children>
-ADDR_109
-1
 ADDR_107
+<Visited Children>
+ADDR_108
+1
+ADDR_106
 <ExprData>
-ADDR_109
+ADDR_108
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -2976,20 +2958,20 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_108
+ADDR_107
 0
 0
 0
 <Id to Class Map>
-ADDR_109
+ADDR_108
 ImplicitCastExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_110
+ADDR_109
 0
 <DeclRefExprData>
-ADDR_110
+ADDR_109
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3003,17 +2985,17 @@ ADDR_007
 0
 
 0
-ADDR_067
+ADDR_066
 <Id to Class Map>
-ADDR_110
+ADDR_109
 DeclRefExpr
 <Top Level Types>
-ADDR_016
+ADDR_029
 <Visited Children>
-ADDR_111
+ADDR_110
 0
 <DeclRefExprData>
-ADDR_111
+ADDR_110
 DeclRefExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3021,24 +3003,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_016
+ADDR_029
 1
 0
 0
 
 0
-ADDR_073
+ADDR_072
 <Id to Class Map>
-ADDR_111
+ADDR_110
 DeclRefExpr
 <Top Level Types>
-ADDR_094
+ADDR_093
 <Visited Children>
-ADDR_112
-1
 ADDR_111
+1
+ADDR_110
 <MemberExprData>
-ADDR_112
+ADDR_111
 MemberExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3046,50 +3028,50 @@ MemberExpr
 <end>
 0
 0
-ADDR_094
+ADDR_093
 0
 0
 0
 0
 operator A
-ADDR_057
-ADDR_057
+ADDR_056
+ADDR_056
 PUBLIC
 <Id to Class Map>
-ADDR_112
+ADDR_111
 MemberExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
+ADDR_112
+1
+ADDR_111
+<CXXMemberCallExprData>
+ADDR_112
+CXXMemberCallExpr
+<TEST_DIR>/clava_issue29.cpp
+26
+12
+<end>
+0
+0
+ADDR_007
+0
+0
+0
+ADDR_056
+ADDR_056
+<Id to Class Map>
+ADDR_112
+CXXMemberCallExpr
+<Top Level Types>
+ADDR_007
+<Visited Children>
 ADDR_113
 1
 ADDR_112
-<CXXMemberCallExprData>
-ADDR_113
-CXXMemberCallExpr
-<TEST_DIR>/clava_issue29.cpp
-26
-12
-<end>
-0
-0
-ADDR_007
-0
-0
-0
-ADDR_057
-ADDR_057
-<Id to Class Map>
-ADDR_113
-CXXMemberCallExpr
-<Top Level Types>
-ADDR_007
-<Visited Children>
-ADDR_114
-1
-ADDR_113
 <ExprData>
-ADDR_114
+ADDR_113
 ImplicitCastExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3102,16 +3084,16 @@ ADDR_007
 0
 0
 <Id to Class Map>
-ADDR_114
+ADDR_113
 ImplicitCastExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_115
-1
 ADDR_114
+1
+ADDR_113
 <MaterializeTemporaryExprData>
-ADDR_115
+ADDR_114
 MaterializeTemporaryExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3125,18 +3107,18 @@ ADDR_007
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_115
+ADDR_114
 MaterializeTemporaryExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_116
-3
-ADDR_109
-ADDR_110
 ADDR_115
+3
+ADDR_108
+ADDR_109
+ADDR_114
 <CallExprData>
-ADDR_116
+ADDR_115
 CXXOperatorCallExpr
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3150,18 +3132,18 @@ ADDR_007
 1
 0
 0
-ADDR_106
+ADDR_105
 <Id to Class Map>
-ADDR_116
+ADDR_115
 CXXOperatorCallExpr
 <Top Level Types>
 ADDR_007
 <Visited Children>
-ADDR_117
-1
 ADDR_116
+1
+ADDR_115
 <ExprData>
-ADDR_117
+ADDR_116
 ExprWithCleanups
 <TEST_DIR>/clava_issue29.cpp
 26
@@ -3176,14 +3158,14 @@ ADDR_007
 0
 0
 <Id to Class Map>
-ADDR_117
+ADDR_116
 ExprWithCleanups
 <Visited Children>
-ADDR_118
-1
 ADDR_117
+1
+ADDR_116
 <StmtData>
-ADDR_118
+ADDR_117
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 25
@@ -3194,17 +3176,17 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_118
+ADDR_117
 CompoundStmt
 <Visited Children>
-ADDR_119
+ADDR_118
 4
 nullptr_decl
-ADDR_097
-ADDR_118
+ADDR_096
+ADDR_117
 nullptr_stmt
 <StmtData>
-ADDR_119
+ADDR_118
 IfStmt
 <TEST_DIR>/clava_issue29.cpp
 25
@@ -3215,15 +3197,15 @@ IfStmt
 0
 0
 <Id to Class Map>
-ADDR_119
+ADDR_118
 IfStmt
 <Top Level Types>
-ADDR_025
+ADDR_024
 <Visited Children>
-ADDR_120
+ADDR_119
 0
 <IntegerLiteralData>
-ADDR_120
+ADDR_119
 IntegerLiteral
 <TEST_DIR>/clava_issue29.cpp
 29
@@ -3231,7 +3213,7 @@ IntegerLiteral
 <end>
 0
 0
-ADDR_025
+ADDR_024
 0
 0
 0
@@ -3240,14 +3222,14 @@ ADDR_025
 %CLAVA_SOURCE_END%
 0
 <Id to Class Map>
-ADDR_120
+ADDR_119
 IntegerLiteral
 <Visited Children>
-ADDR_121
-1
 ADDR_120
+1
+ADDR_119
 <StmtData>
-ADDR_121
+ADDR_120
 ReturnStmt
 <TEST_DIR>/clava_issue29.cpp
 29
@@ -3258,20 +3240,20 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_121
+ADDR_120
 ReturnStmt
 <Visited Children>
-ADDR_122
-7
-ADDR_068
-ADDR_074
-ADDR_081
-ADDR_087
-ADDR_092
-ADDR_119
 ADDR_121
+7
+ADDR_067
+ADDR_073
+ADDR_080
+ADDR_086
+ADDR_091
+ADDR_118
+ADDR_120
 <StmtData>
-ADDR_122
+ADDR_121
 CompoundStmt
 <TEST_DIR>/clava_issue29.cpp
 19
@@ -3282,14 +3264,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_122
+ADDR_121
 CompoundStmt
 <Visited Children>
-ADDR_064
+ADDR_063
 1
-ADDR_122
+ADDR_121
 <FunctionDeclData>
-ADDR_064
+ADDR_063
 FunctionDecl
 <TEST_DIR>/clava_issue29.cpp
 18
@@ -3312,7 +3294,7 @@ main
 0
 External
 Default
-ADDR_065
+ADDR_064
 0
 0
 0
@@ -3323,9 +3305,9 @@ None
 0
 0
 nullptr_decl
-ADDR_064
+ADDR_063
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_064
+ADDR_063
 FunctionDecl

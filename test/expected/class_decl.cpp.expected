@@ -47,6 +47,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_001
 <Id to Class Map>
 ADDR_002
@@ -1130,6 +1132,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_038
 <Id to Class Map>
 ADDR_039
@@ -1559,6 +1563,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_054
 <Id to Class Map>
 ADDR_055
@@ -1650,21 +1656,21 @@ IntegerLiteral
 <Visited Children>
 ADDR_060
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_060
-ElaboratedType
+RecordType
 SimpleClass
 NONE
 0
 0
 0
-ADDR_002
+nullptr_type
 None
 
-ADDR_002
+ADDR_001
 <Id to Class Map>
 ADDR_060
-ElaboratedType
+RecordType
 <Top Level Types>
 ADDR_060
 <Visited Children>
@@ -1698,10 +1704,28 @@ ADDR_061
 CXXConstructExpr
 <Visited Children>
 ADDR_062
+0
+<TagTypeData>
+ADDR_062
+RecordType
+SimpleClass
+NONE
+0
+0
+0
+nullptr_type
+None
+
+ADDR_001
+<Id to Class Map>
+ADDR_062
+RecordType
+<Visited Children>
+ADDR_063
 1
 ADDR_057
 <CXXConstructorDeclData>
-ADDR_062
+ADDR_063
 CXXConstructorDecl
 <TEST_DIR>/class_decl.cpp
 37
@@ -1735,7 +1759,7 @@ None
 0
 0
 nullptr_decl
-ADDR_062
+ADDR_063
 nullptr_decl
 0
 ADDR_054
@@ -1753,7 +1777,7 @@ ADDR_055
 0
 1
 BASE_INITIALIZER
-ADDR_060
+ADDR_062
 ADDR_061
 0
 1
@@ -1763,15 +1787,15 @@ ResolvedFalse
 nullptr_expr
 0
 <Id to Class Map>
-ADDR_062
+ADDR_063
 CXXConstructorDecl
 <Top Level Types>
 ADDR_018
 <Visited Children>
-ADDR_063
+ADDR_064
 0
 <QualTypeData>
-ADDR_063
+ADDR_064
 QualType
 const Derived
 NONE
@@ -1785,13 +1809,13 @@ NONE
 0
 ADDR_055
 <Id to Class Map>
-ADDR_063
+ADDR_064
 QualType
 <Visited Children>
-ADDR_064
+ADDR_065
 0
 <PointerTypeData>
-ADDR_064
+ADDR_065
 PointerType
 const Derived *
 NONE
@@ -1799,17 +1823,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_063
-<Id to Class Map>
 ADDR_064
+<Id to Class Map>
+ADDR_065
 PointerType
 <Top Level Types>
-ADDR_064
-<Visited Children>
 ADDR_065
+<Visited Children>
+ADDR_066
 0
 <ExprData>
-ADDR_065
+ADDR_066
 CXXThisExpr
 <TEST_DIR>/class_decl.cpp
 40
@@ -1817,21 +1841,21 @@ CXXThisExpr
 <end>
 0
 0
-ADDR_064
+ADDR_065
 0
 0
 0
 <Id to Class Map>
-ADDR_065
+ADDR_066
 CXXThisExpr
 <Top Level Types>
 ADDR_020
 <Visited Children>
-ADDR_066
+ADDR_067
 1
-ADDR_065
-<ExprData>
 ADDR_066
+<ExprData>
+ADDR_067
 ImplicitCastExpr
 <TEST_DIR>/class_decl.cpp
 40
@@ -1844,13 +1868,13 @@ ADDR_020
 0
 0
 <Id to Class Map>
-ADDR_066
+ADDR_067
 ImplicitCastExpr
 <Visited Children>
-ADDR_067
+ADDR_068
 0
 <BuiltinTypeData>
-ADDR_067
+ADDR_068
 BuiltinType
 <bound member function type>
 NONE
@@ -1861,16 +1885,16 @@ nullptr_type
 BoundMember
 <bound member function type>
 <Id to Class Map>
-ADDR_067
+ADDR_068
 BuiltinType
 <Top Level Types>
-ADDR_067
+ADDR_068
 <Visited Children>
-ADDR_068
+ADDR_069
 1
-ADDR_066
+ADDR_067
 <MemberExprData>
-ADDR_068
+ADDR_069
 MemberExpr
 <TEST_DIR>/class_decl.cpp
 40
@@ -1878,7 +1902,7 @@ MemberExpr
 <end>
 0
 0
-ADDR_067
+ADDR_068
 0
 0
 0
@@ -1888,16 +1912,16 @@ ADDR_027
 ADDR_027
 PUBLIC
 <Id to Class Map>
-ADDR_068
+ADDR_069
 MemberExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_069
+ADDR_070
 1
-ADDR_068
-<CXXMemberCallExprData>
 ADDR_069
+<CXXMemberCallExprData>
+ADDR_070
 CXXMemberCallExpr
 <TEST_DIR>/class_decl.cpp
 40
@@ -1914,15 +1938,15 @@ ADDR_004
 ADDR_027
 ADDR_027
 <Id to Class Map>
-ADDR_069
+ADDR_070
 CXXMemberCallExpr
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_070
+ADDR_071
 0
 <IntegerLiteralData>
-ADDR_070
+ADDR_071
 IntegerLiteral
 <TEST_DIR>/class_decl.cpp
 40
@@ -1939,17 +1963,17 @@ ADDR_004
 %CLAVA_SOURCE_END%
 2
 <Id to Class Map>
-ADDR_070
+ADDR_071
 IntegerLiteral
 <Top Level Types>
 ADDR_004
 <Visited Children>
-ADDR_071
+ADDR_072
 2
-ADDR_069
 ADDR_070
-<BinaryOperatorData>
 ADDR_071
+<BinaryOperatorData>
+ADDR_072
 BinaryOperator
 <TEST_DIR>/class_decl.cpp
 40
@@ -1965,14 +1989,14 @@ ADDR_004
 0
 Mul
 <Id to Class Map>
-ADDR_071
+ADDR_072
 BinaryOperator
 <Visited Children>
-ADDR_072
+ADDR_073
 1
-ADDR_071
-<StmtData>
 ADDR_072
+<StmtData>
+ADDR_073
 ReturnStmt
 <TEST_DIR>/class_decl.cpp
 40
@@ -1983,14 +2007,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_072
+ADDR_073
 ReturnStmt
 <Visited Children>
-ADDR_073
+ADDR_074
 1
-ADDR_072
-<StmtData>
 ADDR_073
+<StmtData>
+ADDR_074
 CompoundStmt
 <TEST_DIR>/class_decl.cpp
 39
@@ -2001,14 +2025,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_073
+ADDR_074
 CompoundStmt
 <Visited Children>
-ADDR_074
+ADDR_075
 1
-ADDR_073
-<CXXMethodDeclData>
 ADDR_074
+<CXXMethodDeclData>
+ADDR_075
 CXXMethodDecl
 <TEST_DIR>/class_decl.cpp
 39
@@ -2042,7 +2066,7 @@ None
 0
 0
 nullptr_decl
-ADDR_074
+ADDR_075
 nullptr_decl
 0
 ADDR_054
@@ -2054,19 +2078,19 @@ ADDR_054
 0
 0
 0
+ADDR_065
 ADDR_064
-ADDR_063
 1
 0
 <Id to Class Map>
-ADDR_074
+ADDR_075
 CXXMethodDecl
 <Visited Children>
 ADDR_054
 3
 ADDR_056
-ADDR_062
-ADDR_074
+ADDR_063
+ADDR_075
 <CXXRecordDeclData>
 ADDR_054
 CXXRecordDecl

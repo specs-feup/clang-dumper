@@ -35,9 +35,9 @@ NEW_INIT_STYLE_MAP = {
 # Note: paths are relative to the LLVM include directory
 
 HEADERS: list[HeaderConfig] = [
-    # clang/AST/Type.h
+    # clang/AST/TypeBase.h
     HeaderConfig(
-        path="clang/AST/Type.h",
+        path="clang/AST/TypeBase.h",
         enums=[
             EnumConfig(
                 name="Kind",
@@ -229,13 +229,14 @@ HEADERS: list[HeaderConfig] = [
         ],
     ),
     
-    # clang/AST/NestedNameSpecifier.h
+    # clang/AST/NestedNameSpecifierBase.h
     HeaderConfig(
-        path="clang/AST/NestedNameSpecifier.h",
+        path="clang/AST/NestedNameSpecifierBase.h",
         enums=[
             EnumConfig(
-                name="SpecifierKind",
+                name="Kind",
                 cpp_var_name="NESTED_NAMED_SPECIFIER",
+                class_name="NestedNameSpecifier",
             ),
         ],
     ),

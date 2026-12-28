@@ -47,6 +47,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_001
 <Id to Class Map>
 ADDR_002
@@ -273,6 +275,8 @@ NONE
 0
 0
 nullptr_type
+None
+
 ADDR_012
 <Id to Class Map>
 ADDR_011
@@ -362,21 +366,21 @@ CXXRecordDecl
 <Visited Children>
 ADDR_014
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_014
-ElaboratedType
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_011
+nullptr_type
 Struct
 
-ADDR_011
+ADDR_012
 <Id to Class Map>
 ADDR_014
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_015
 0
@@ -469,21 +473,21 @@ DeclStmt
 <Visited Children>
 ADDR_018
 0
-<ElaboratedTypeData>
+<TagTypeData>
 ADDR_018
-ElaboratedType
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_011
+nullptr_type
 Struct
 
-ADDR_011
+ADDR_012
 <Id to Class Map>
 ADDR_018
-ElaboratedType
+RecordType
 <Visited Children>
 ADDR_019
 0
@@ -680,14 +684,29 @@ unsigned long
 <Id to Class Map>
 ADDR_026
 BuiltinType
-<Top Level Types>
-ADDR_026
 <Visited Children>
 ADDR_027
+0
+<TypeData>
+ADDR_027
+PredefinedSugarType
+__size_t
+NONE
+0
+0
+0
+ADDR_026
+<Id to Class Map>
+ADDR_027
+PredefinedSugarType
+<Top Level Types>
+ADDR_027
+<Visited Children>
+ADDR_028
 1
 ADDR_025
 <UnaryExprOrTypeTraitExprData>
-ADDR_027
+ADDR_028
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 121
@@ -697,7 +716,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -708,16 +727,16 @@ nullptr_type
 sizeof *p0
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_027
+ADDR_028
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_028
+ADDR_029
 1
-ADDR_027
-<ExprData>
 ADDR_028
+<ExprData>
+ADDR_029
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 121
@@ -732,14 +751,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_028
+ADDR_029
 ImplicitCastExpr
 <Visited Children>
-ADDR_029
+ADDR_030
 1
-ADDR_028
-<VarDeclData>
 ADDR_029
+<VarDeclData>
+ADDR_030
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 121
@@ -773,14 +792,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_029
+ADDR_030
 VarDecl
 <Visited Children>
-ADDR_030
+ADDR_031
 1
-ADDR_029
-<StmtData>
 ADDR_030
+<StmtData>
+ADDR_031
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 121
@@ -791,17 +810,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_030
+ADDR_031
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
 ADDR_019
 <Visited Children>
-ADDR_031
+ADDR_032
 0
 <DeclRefExprData>
-ADDR_031
+ADDR_032
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -817,16 +836,16 @@ ADDR_019
 0
 ADDR_020
 <Id to Class Map>
-ADDR_031
+ADDR_032
 DeclRefExpr
 <Top Level Types>
 ADDR_019
 <Visited Children>
-ADDR_032
+ADDR_033
 1
-ADDR_031
-<ExprData>
 ADDR_032
+<ExprData>
+ADDR_033
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -839,16 +858,16 @@ ADDR_019
 0
 0
 <Id to Class Map>
-ADDR_032
+ADDR_033
 ImplicitCastExpr
 <Top Level Types>
 ADDR_018
 <Visited Children>
-ADDR_033
+ADDR_034
 1
-ADDR_032
-<UnaryOperatorData>
 ADDR_033
+<UnaryOperatorData>
+ADDR_034
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -865,16 +884,16 @@ ADDR_018
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_033
+ADDR_034
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_034
+ADDR_035
 1
-ADDR_033
-<UnaryExprOrTypeTraitExprData>
 ADDR_034
+<UnaryExprOrTypeTraitExprData>
+ADDR_035
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -884,7 +903,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -895,16 +914,16 @@ nullptr_type
 sizeof *p1
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_034
+ADDR_035
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_035
+ADDR_036
 1
-ADDR_034
-<ExprData>
 ADDR_035
+<ExprData>
+ADDR_036
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -919,14 +938,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_035
+ADDR_036
 ImplicitCastExpr
 <Visited Children>
-ADDR_036
+ADDR_037
 1
-ADDR_035
-<VarDeclData>
 ADDR_036
+<VarDeclData>
+ADDR_037
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -960,14 +979,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_036
+ADDR_037
 VarDecl
 <Visited Children>
-ADDR_037
+ADDR_038
 1
-ADDR_036
-<StmtData>
 ADDR_037
+<StmtData>
+ADDR_038
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 123
@@ -978,17 +997,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_037
+ADDR_038
 DeclStmt
 <Visited Children>
-ADDR_038
+ADDR_039
 4
 ADDR_017
 ADDR_021
-ADDR_030
-ADDR_037
-<StmtData>
+ADDR_031
 ADDR_038
+<StmtData>
+ADDR_039
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 103
@@ -999,12 +1018,12 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_038
+ADDR_039
 CompoundStmt
 <Visited Children>
 ADDR_003
 1
-ADDR_038
+ADDR_039
 <FunctionDeclData>
 ADDR_003
 FunctionDecl
@@ -1050,16 +1069,16 @@ FunctionDecl
   136 |   KW __attribute__((deprecated(""))) T BASES { int i; } *p1;
       |                     ^
 <Top Level Nodes>
-ADDR_039
+ADDR_040
 <Top Level Types>
 ADDR_005
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_040
+ADDR_041
 0
 <IntegerLiteralData>
-ADDR_040
+ADDR_041
 IntegerLiteral
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1076,16 +1095,16 @@ ADDR_006
 %CLAVA_SOURCE_END%
 16
 <Id to Class Map>
-ADDR_040
+ADDR_041
 IntegerLiteral
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_041
+ADDR_042
 1
-ADDR_040
-<ExprData>
 ADDR_041
+<ExprData>
+ADDR_042
 ConstantExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1098,14 +1117,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_041
+ADDR_042
 ConstantExpr
 <Visited Children>
-ADDR_042
+ADDR_043
 1
-ADDR_041
-<AlignedAttrData>
 ADDR_042
+<AlignedAttrData>
+ADDR_043
 AlignedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1122,35 +1141,7 @@ Aligned
 0
 aligned
 1
-ADDR_041
-<Id to Class Map>
 ADDR_042
-AlignedAttr
-<Top Level Attributes>
-ADDR_042
-<Visited Children>
-ADDR_043
-1
-ADDR_041
-<AlignedAttrData>
-ADDR_043
-AlignedAttr
-<TEST_DIR>/ast-print-record-decl.cpp
-129
-21
-<TEST_DIR>/ast-print-record-decl.cpp
-129
-31
-0
-0
-Aligned
-0
-1
-0
-0
-aligned
-1
-ADDR_041
 <Id to Class Map>
 ADDR_043
 AlignedAttr
@@ -1158,9 +1149,37 @@ AlignedAttr
 ADDR_043
 <Visited Children>
 ADDR_044
+1
+ADDR_042
+<AlignedAttrData>
+ADDR_044
+AlignedAttr
+<TEST_DIR>/ast-print-record-decl.cpp
+129
+21
+<TEST_DIR>/ast-print-record-decl.cpp
+129
+31
+0
+0
+Aligned
+0
+1
+0
+0
+aligned
+1
+ADDR_042
+<Id to Class Map>
+ADDR_044
+AlignedAttr
+<Top Level Attributes>
+ADDR_044
+<Visited Children>
+ADDR_045
 0
 <AttributeData>
-ADDR_044
+ADDR_045
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 136
@@ -1176,19 +1195,19 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_044
+ADDR_045
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_044
+ADDR_045
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_045
+ADDR_046
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_045
+ADDR_046
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 136
@@ -1215,14 +1234,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_045
+ADDR_046
 FieldDecl
 <Visited Children>
-ADDR_046
+ADDR_047
 1
-ADDR_045
-<CXXRecordDeclData>
 ADDR_046
+<CXXRecordDeclData>
+ADDR_047
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 136
@@ -1244,8 +1263,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_043
 ADDR_044
+ADDR_045
 
 T
 0
@@ -1253,20 +1272,20 @@ T
 0
 None
 Default
-ADDR_047
+ADDR_048
 Struct
 1
 0
 0
-ADDR_046
+ADDR_047
 <Id to Class Map>
-ADDR_046
+ADDR_047
 CXXRecordDecl
 <Visited Children>
-ADDR_047
+ADDR_048
 0
 <TagTypeData>
-ADDR_047
+ADDR_048
 RecordType
 T
 NONE
@@ -1274,15 +1293,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_046
-<Id to Class Map>
+None
+
 ADDR_047
+<Id to Class Map>
+ADDR_048
 RecordType
 <Visited Children>
-ADDR_048
+ADDR_049
 0
 <CXXRecordDeclData>
-ADDR_048
+ADDR_049
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1304,7 +1325,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_042
+ADDR_043
 
 T
 0
@@ -1312,38 +1333,38 @@ T
 0
 None
 Default
-ADDR_047
+ADDR_048
 Struct
 0
 0
 0
-ADDR_046
+ADDR_047
 <Id to Class Map>
-ADDR_048
+ADDR_049
 CXXRecordDecl
 <Visited Children>
-ADDR_049
+ADDR_050
 0
-<ElaboratedTypeData>
-ADDR_049
-ElaboratedType
+<TagTypeData>
+ADDR_050
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_047
+nullptr_type
 Struct
 
 ADDR_047
 <Id to Class Map>
-ADDR_049
-ElaboratedType
-<Visited Children>
 ADDR_050
+RecordType
+<Visited Children>
+ADDR_051
 0
 <PointerTypeData>
-ADDR_050
+ADDR_051
 PointerType
 struct T *
 NONE
@@ -1351,17 +1372,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_049
-<Id to Class Map>
 ADDR_050
+<Id to Class Map>
+ADDR_051
 PointerType
 <Top Level Types>
-ADDR_050
-<Visited Children>
 ADDR_051
+<Visited Children>
+ADDR_052
 0
 <VarDeclData>
-ADDR_051
+ADDR_052
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1390,7 +1411,7 @@ p0
 0
 None
 Default
-ADDR_050
+ADDR_051
 0
 None
 NONE
@@ -1401,15 +1422,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_051
+ADDR_052
 VarDecl
 <Visited Children>
-ADDR_052
+ADDR_053
 2
-ADDR_048
-ADDR_051
-<StmtData>
+ADDR_049
 ADDR_052
+<StmtData>
+ADDR_053
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 129
@@ -1426,31 +1447,31 @@ DeclStmt
 40
 0
 <Id to Class Map>
-ADDR_052
+ADDR_053
 DeclStmt
 <Visited Children>
-ADDR_053
+ADDR_054
 0
-<ElaboratedTypeData>
-ADDR_053
-ElaboratedType
+<TagTypeData>
+ADDR_054
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_047
+nullptr_type
 Struct
 
 ADDR_047
 <Id to Class Map>
-ADDR_053
-ElaboratedType
-<Visited Children>
 ADDR_054
+RecordType
+<Visited Children>
+ADDR_055
 0
 <PointerTypeData>
-ADDR_054
+ADDR_055
 PointerType
 struct T *
 NONE
@@ -1458,17 +1479,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_053
-<Id to Class Map>
 ADDR_054
+<Id to Class Map>
+ADDR_055
 PointerType
 <Top Level Types>
-ADDR_054
-<Visited Children>
 ADDR_055
+<Visited Children>
+ADDR_056
 0
 <VarDeclData>
-ADDR_055
+ADDR_056
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 136
@@ -1497,7 +1518,7 @@ p1
 0
 None
 Default
-ADDR_054
+ADDR_055
 0
 None
 NONE
@@ -1508,15 +1529,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_055
+ADDR_056
 VarDecl
 <Visited Children>
-ADDR_056
+ADDR_057
 2
-ADDR_046
-ADDR_055
-<StmtData>
+ADDR_047
 ADDR_056
+<StmtData>
+ADDR_057
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 136
@@ -1533,17 +1554,17 @@ DeclStmt
 60
 0
 <Id to Class Map>
-ADDR_056
+ADDR_057
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_050
+ADDR_051
 <Visited Children>
-ADDR_057
+ADDR_058
 0
 <DeclRefExprData>
-ADDR_057
+ADDR_058
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1551,24 +1572,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_050
+ADDR_051
 1
 0
 0
 
 0
-ADDR_051
+ADDR_052
 <Id to Class Map>
-ADDR_057
+ADDR_058
 DeclRefExpr
 <Top Level Types>
-ADDR_050
+ADDR_051
 <Visited Children>
-ADDR_058
+ADDR_059
 1
-ADDR_057
-<ExprData>
 ADDR_058
+<ExprData>
+ADDR_059
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1576,21 +1597,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_050
+ADDR_051
 0
 0
 0
 <Id to Class Map>
-ADDR_058
+ADDR_059
 ImplicitCastExpr
 <Top Level Types>
-ADDR_049
+ADDR_050
 <Visited Children>
-ADDR_059
+ADDR_060
 1
-ADDR_058
-<UnaryOperatorData>
 ADDR_059
+<UnaryOperatorData>
+ADDR_060
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1600,23 +1621,23 @@ UnaryOperator
 21
 0
 0
-ADDR_049
+ADDR_050
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_059
+ADDR_060
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_060
+ADDR_061
 1
-ADDR_059
-<UnaryExprOrTypeTraitExprData>
 ADDR_060
+<UnaryExprOrTypeTraitExprData>
+ADDR_061
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1626,7 +1647,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -1637,16 +1658,16 @@ nullptr_type
 sizeof *p0
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_060
+ADDR_061
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_061
+ADDR_062
 1
-ADDR_060
-<ExprData>
 ADDR_061
+<ExprData>
+ADDR_062
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1661,14 +1682,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_061
+ADDR_062
 ImplicitCastExpr
 <Visited Children>
-ADDR_062
+ADDR_063
 1
-ADDR_061
-<VarDeclData>
 ADDR_062
+<VarDeclData>
+ADDR_063
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1702,14 +1723,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_062
+ADDR_063
 VarDecl
 <Visited Children>
-ADDR_063
+ADDR_064
 1
-ADDR_062
-<StmtData>
 ADDR_063
+<StmtData>
+ADDR_064
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 139
@@ -1720,17 +1741,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_063
+ADDR_064
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_054
+ADDR_055
 <Visited Children>
-ADDR_064
+ADDR_065
 0
 <DeclRefExprData>
-ADDR_064
+ADDR_065
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1738,24 +1759,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_054
+ADDR_055
 1
 0
 0
 
 0
-ADDR_055
+ADDR_056
 <Id to Class Map>
-ADDR_064
+ADDR_065
 DeclRefExpr
 <Top Level Types>
-ADDR_054
+ADDR_055
 <Visited Children>
-ADDR_065
+ADDR_066
 1
-ADDR_064
-<ExprData>
 ADDR_065
+<ExprData>
+ADDR_066
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1763,21 +1784,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_054
+ADDR_055
 0
 0
 0
 <Id to Class Map>
-ADDR_065
+ADDR_066
 ImplicitCastExpr
 <Top Level Types>
-ADDR_053
+ADDR_054
 <Visited Children>
-ADDR_066
+ADDR_067
 1
-ADDR_065
-<UnaryOperatorData>
 ADDR_066
+<UnaryOperatorData>
+ADDR_067
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1787,23 +1808,23 @@ UnaryOperator
 21
 0
 0
-ADDR_053
+ADDR_054
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_066
+ADDR_067
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_067
+ADDR_068
 1
-ADDR_066
-<UnaryExprOrTypeTraitExprData>
 ADDR_067
+<UnaryExprOrTypeTraitExprData>
+ADDR_068
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1813,7 +1834,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -1824,16 +1845,16 @@ nullptr_type
 sizeof *p1
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_067
+ADDR_068
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_068
+ADDR_069
 1
-ADDR_067
-<ExprData>
 ADDR_068
+<ExprData>
+ADDR_069
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1848,14 +1869,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_068
+ADDR_069
 ImplicitCastExpr
 <Visited Children>
-ADDR_069
+ADDR_070
 1
-ADDR_068
-<VarDeclData>
 ADDR_069
+<VarDeclData>
+ADDR_070
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1889,14 +1910,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_069
+ADDR_070
 VarDecl
 <Visited Children>
-ADDR_070
+ADDR_071
 1
-ADDR_069
-<StmtData>
 ADDR_070
+<StmtData>
+ADDR_071
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 141
@@ -1907,17 +1928,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_070
+ADDR_071
 DeclStmt
 <Visited Children>
-ADDR_071
+ADDR_072
 4
-ADDR_052
-ADDR_056
-ADDR_063
-ADDR_070
-<StmtData>
+ADDR_053
+ADDR_057
+ADDR_064
 ADDR_071
+<StmtData>
+ADDR_072
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 127
@@ -1928,14 +1949,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_071
+ADDR_072
 CompoundStmt
 <Visited Children>
-ADDR_039
+ADDR_040
 1
-ADDR_071
+ADDR_072
 <FunctionDeclData>
-ADDR_039
+ADDR_040
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 127
@@ -1969,11 +1990,11 @@ None
 0
 0
 nullptr_decl
-ADDR_039
+ADDR_040
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_039
+ADDR_040
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp:149:21: note: 'T' has been explicitly marked deprecated here
   149 |   KW __attribute__((deprecated(""))) T *p0;
@@ -1985,14 +2006,14 @@ FunctionDecl
   149 |   KW __attribute__((deprecated(""))) T *p0;
       |                     ^
 <Top Level Nodes>
-ADDR_072
+ADDR_073
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_073
+ADDR_074
 0
 <AttributeData>
-ADDR_073
+ADDR_074
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 149
@@ -2008,15 +2029,15 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_073
+ADDR_074
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_073
-<Visited Children>
 ADDR_074
+<Visited Children>
+ADDR_075
 0
 <AttributeData>
-ADDR_074
+ADDR_075
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 149
@@ -2032,17 +2053,17 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_074
+ADDR_075
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_074
+ADDR_075
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_075
+ADDR_076
 0
 <IntegerLiteralData>
-ADDR_075
+ADDR_076
 IntegerLiteral
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2059,16 +2080,16 @@ ADDR_006
 %CLAVA_SOURCE_END%
 16
 <Id to Class Map>
-ADDR_075
+ADDR_076
 IntegerLiteral
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_076
+ADDR_077
 1
-ADDR_075
-<ExprData>
 ADDR_076
+<ExprData>
+ADDR_077
 ConstantExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2081,14 +2102,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_076
+ADDR_077
 ConstantExpr
 <Visited Children>
-ADDR_077
+ADDR_078
 1
-ADDR_076
-<AlignedAttrData>
 ADDR_077
+<AlignedAttrData>
+ADDR_078
 AlignedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2105,21 +2126,21 @@ Aligned
 0
 aligned
 1
-ADDR_076
-<Id to Class Map>
 ADDR_077
+<Id to Class Map>
+ADDR_078
 AlignedAttr
 <Top Level Attributes>
-ADDR_077
+ADDR_078
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_078
+ADDR_079
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_078
+ADDR_079
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2146,14 +2167,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_078
+ADDR_079
 FieldDecl
 <Visited Children>
-ADDR_079
+ADDR_080
 1
-ADDR_078
-<CXXRecordDeclData>
 ADDR_079
+<CXXRecordDeclData>
+ADDR_080
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2175,8 +2196,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_074
-ADDR_077
+ADDR_075
+ADDR_078
 
 T
 0
@@ -2184,20 +2205,20 @@ T
 0
 None
 Default
-ADDR_080
+ADDR_081
 Struct
 1
 0
 0
-ADDR_079
+ADDR_080
 <Id to Class Map>
-ADDR_079
+ADDR_080
 CXXRecordDecl
 <Visited Children>
-ADDR_080
+ADDR_081
 0
 <TagTypeData>
-ADDR_080
+ADDR_081
 RecordType
 T
 NONE
@@ -2205,15 +2226,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_079
-<Id to Class Map>
+None
+
 ADDR_080
+<Id to Class Map>
+ADDR_081
 RecordType
 <Visited Children>
-ADDR_081
+ADDR_082
 0
 <CXXRecordDeclData>
-ADDR_081
+ADDR_082
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 149
@@ -2235,7 +2258,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_073
+ADDR_074
 
 T
 0
@@ -2243,38 +2266,38 @@ T
 0
 None
 Default
-ADDR_080
+ADDR_081
 Struct
 0
 0
 0
-ADDR_079
+ADDR_080
 <Id to Class Map>
-ADDR_081
+ADDR_082
 CXXRecordDecl
 <Visited Children>
-ADDR_082
+ADDR_083
 0
-<ElaboratedTypeData>
-ADDR_082
-ElaboratedType
+<TagTypeData>
+ADDR_083
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_080
+nullptr_type
 Struct
 
 ADDR_080
 <Id to Class Map>
-ADDR_082
-ElaboratedType
-<Visited Children>
 ADDR_083
+RecordType
+<Visited Children>
+ADDR_084
 0
 <PointerTypeData>
-ADDR_083
+ADDR_084
 PointerType
 struct T *
 NONE
@@ -2282,17 +2305,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_082
-<Id to Class Map>
 ADDR_083
+<Id to Class Map>
+ADDR_084
 PointerType
 <Top Level Types>
-ADDR_083
-<Visited Children>
 ADDR_084
+<Visited Children>
+ADDR_085
 0
 <VarDeclData>
-ADDR_084
+ADDR_085
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 149
@@ -2321,7 +2344,7 @@ p0
 0
 None
 Default
-ADDR_083
+ADDR_084
 0
 None
 NONE
@@ -2332,15 +2355,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_084
+ADDR_085
 VarDecl
 <Visited Children>
-ADDR_085
+ADDR_086
 2
-ADDR_081
-ADDR_084
-<StmtData>
+ADDR_082
 ADDR_085
+<StmtData>
+ADDR_086
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 149
@@ -2357,31 +2380,31 @@ DeclStmt
 43
 0
 <Id to Class Map>
-ADDR_085
+ADDR_086
 DeclStmt
 <Visited Children>
-ADDR_086
+ADDR_087
 0
-<ElaboratedTypeData>
-ADDR_086
-ElaboratedType
+<TagTypeData>
+ADDR_087
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_080
+nullptr_type
 Struct
 
 ADDR_080
 <Id to Class Map>
-ADDR_086
-ElaboratedType
-<Visited Children>
 ADDR_087
+RecordType
+<Visited Children>
+ADDR_088
 0
 <PointerTypeData>
-ADDR_087
+ADDR_088
 PointerType
 struct T *
 NONE
@@ -2389,17 +2412,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_086
-<Id to Class Map>
 ADDR_087
+<Id to Class Map>
+ADDR_088
 PointerType
 <Top Level Types>
-ADDR_087
-<Visited Children>
 ADDR_088
+<Visited Children>
+ADDR_089
 0
 <VarDeclData>
-ADDR_088
+ADDR_089
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2428,7 +2451,7 @@ p1
 0
 None
 Default
-ADDR_087
+ADDR_088
 0
 None
 NONE
@@ -2439,15 +2462,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_088
+ADDR_089
 VarDecl
 <Visited Children>
-ADDR_089
+ADDR_090
 2
-ADDR_079
-ADDR_088
-<StmtData>
+ADDR_080
 ADDR_089
+<StmtData>
+ADDR_090
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 154
@@ -2464,31 +2487,31 @@ DeclStmt
 57
 0
 <Id to Class Map>
-ADDR_089
+ADDR_090
 DeclStmt
 <Visited Children>
-ADDR_090
+ADDR_091
 0
-<ElaboratedTypeData>
-ADDR_090
-ElaboratedType
+<TagTypeData>
+ADDR_091
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_080
+nullptr_type
 Struct
 
 ADDR_080
 <Id to Class Map>
-ADDR_090
-ElaboratedType
-<Visited Children>
 ADDR_091
+RecordType
+<Visited Children>
+ADDR_092
 0
 <PointerTypeData>
-ADDR_091
+ADDR_092
 PointerType
 struct T *
 NONE
@@ -2496,17 +2519,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_090
-<Id to Class Map>
 ADDR_091
+<Id to Class Map>
+ADDR_092
 PointerType
 <Top Level Types>
-ADDR_091
-<Visited Children>
 ADDR_092
+<Visited Children>
+ADDR_093
 0
 <VarDeclData>
-ADDR_092
+ADDR_093
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 157
@@ -2535,7 +2558,7 @@ p2
 0
 None
 Default
-ADDR_091
+ADDR_092
 0
 None
 NONE
@@ -2546,14 +2569,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_092
+ADDR_093
 VarDecl
 <Visited Children>
-ADDR_093
+ADDR_094
 1
-ADDR_092
-<StmtData>
 ADDR_093
+<StmtData>
+ADDR_094
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 157
@@ -2570,17 +2593,17 @@ DeclStmt
 11
 0
 <Id to Class Map>
-ADDR_093
+ADDR_094
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_083
+ADDR_084
 <Visited Children>
-ADDR_094
+ADDR_095
 0
 <DeclRefExprData>
-ADDR_094
+ADDR_095
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2588,24 +2611,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_083
+ADDR_084
 1
 0
 0
 
 0
-ADDR_084
+ADDR_085
 <Id to Class Map>
-ADDR_094
+ADDR_095
 DeclRefExpr
 <Top Level Types>
-ADDR_083
+ADDR_084
 <Visited Children>
-ADDR_095
+ADDR_096
 1
-ADDR_094
-<ExprData>
 ADDR_095
+<ExprData>
+ADDR_096
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2613,21 +2636,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_083
+ADDR_084
 0
 0
 0
 <Id to Class Map>
-ADDR_095
+ADDR_096
 ImplicitCastExpr
 <Top Level Types>
-ADDR_082
+ADDR_083
 <Visited Children>
-ADDR_096
+ADDR_097
 1
-ADDR_095
-<UnaryOperatorData>
 ADDR_096
+<UnaryOperatorData>
+ADDR_097
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2637,23 +2660,23 @@ UnaryOperator
 21
 0
 0
-ADDR_082
+ADDR_083
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_096
+ADDR_097
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_097
+ADDR_098
 1
-ADDR_096
-<UnaryExprOrTypeTraitExprData>
 ADDR_097
+<UnaryExprOrTypeTraitExprData>
+ADDR_098
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2663,7 +2686,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -2674,16 +2697,16 @@ nullptr_type
 sizeof *p0
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_097
+ADDR_098
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_098
+ADDR_099
 1
-ADDR_097
-<ExprData>
 ADDR_098
+<ExprData>
+ADDR_099
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2698,14 +2721,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_098
+ADDR_099
 ImplicitCastExpr
 <Visited Children>
-ADDR_099
+ADDR_100
 1
-ADDR_098
-<VarDeclData>
 ADDR_099
+<VarDeclData>
+ADDR_100
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2739,14 +2762,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_099
+ADDR_100
 VarDecl
 <Visited Children>
-ADDR_100
+ADDR_101
 1
-ADDR_099
-<StmtData>
 ADDR_100
+<StmtData>
+ADDR_101
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 160
@@ -2757,17 +2780,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_100
+ADDR_101
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_087
+ADDR_088
 <Visited Children>
-ADDR_101
+ADDR_102
 0
 <DeclRefExprData>
-ADDR_101
+ADDR_102
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2775,24 +2798,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_087
+ADDR_088
 1
 0
 0
 
 0
-ADDR_088
+ADDR_089
 <Id to Class Map>
-ADDR_101
+ADDR_102
 DeclRefExpr
 <Top Level Types>
-ADDR_087
+ADDR_088
 <Visited Children>
-ADDR_102
+ADDR_103
 1
-ADDR_101
-<ExprData>
 ADDR_102
+<ExprData>
+ADDR_103
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2800,21 +2823,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_087
+ADDR_088
 0
 0
 0
 <Id to Class Map>
-ADDR_102
+ADDR_103
 ImplicitCastExpr
 <Top Level Types>
-ADDR_086
+ADDR_087
 <Visited Children>
-ADDR_103
+ADDR_104
 1
-ADDR_102
-<UnaryOperatorData>
 ADDR_103
+<UnaryOperatorData>
+ADDR_104
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2824,23 +2847,23 @@ UnaryOperator
 21
 0
 0
-ADDR_086
+ADDR_087
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_103
+ADDR_104
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_104
+ADDR_105
 1
-ADDR_103
-<UnaryExprOrTypeTraitExprData>
 ADDR_104
+<UnaryExprOrTypeTraitExprData>
+ADDR_105
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2850,7 +2873,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -2861,16 +2884,16 @@ nullptr_type
 sizeof *p1
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_104
+ADDR_105
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_105
+ADDR_106
 1
-ADDR_104
-<ExprData>
 ADDR_105
+<ExprData>
+ADDR_106
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2885,14 +2908,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_105
+ADDR_106
 ImplicitCastExpr
 <Visited Children>
-ADDR_106
+ADDR_107
 1
-ADDR_105
-<VarDeclData>
 ADDR_106
+<VarDeclData>
+ADDR_107
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2926,14 +2949,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_106
+ADDR_107
 VarDecl
 <Visited Children>
-ADDR_107
+ADDR_108
 1
-ADDR_106
-<StmtData>
 ADDR_107
+<StmtData>
+ADDR_108
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 162
@@ -2944,17 +2967,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_107
+ADDR_108
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_091
+ADDR_092
 <Visited Children>
-ADDR_108
+ADDR_109
 0
 <DeclRefExprData>
-ADDR_108
+ADDR_109
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -2962,24 +2985,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_091
+ADDR_092
 1
 0
 0
 
 0
-ADDR_092
+ADDR_093
 <Id to Class Map>
-ADDR_108
+ADDR_109
 DeclRefExpr
 <Top Level Types>
-ADDR_091
+ADDR_092
 <Visited Children>
-ADDR_109
+ADDR_110
 1
-ADDR_108
-<ExprData>
 ADDR_109
+<ExprData>
+ADDR_110
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -2987,21 +3010,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_091
+ADDR_092
 0
 0
 0
 <Id to Class Map>
-ADDR_109
+ADDR_110
 ImplicitCastExpr
 <Top Level Types>
-ADDR_090
+ADDR_091
 <Visited Children>
-ADDR_110
+ADDR_111
 1
-ADDR_109
-<UnaryOperatorData>
 ADDR_110
+<UnaryOperatorData>
+ADDR_111
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -3011,23 +3034,23 @@ UnaryOperator
 21
 0
 0
-ADDR_090
+ADDR_091
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_110
+ADDR_111
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_111
+ADDR_112
 1
-ADDR_110
-<UnaryExprOrTypeTraitExprData>
 ADDR_111
+<UnaryExprOrTypeTraitExprData>
+ADDR_112
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -3037,7 +3060,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -3048,16 +3071,16 @@ nullptr_type
 sizeof *p2
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_111
+ADDR_112
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_112
+ADDR_113
 1
-ADDR_111
-<ExprData>
 ADDR_112
+<ExprData>
+ADDR_113
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -3072,14 +3095,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_112
+ADDR_113
 ImplicitCastExpr
 <Visited Children>
-ADDR_113
+ADDR_114
 1
-ADDR_112
-<VarDeclData>
 ADDR_113
+<VarDeclData>
+ADDR_114
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -3113,14 +3136,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_113
+ADDR_114
 VarDecl
 <Visited Children>
-ADDR_114
+ADDR_115
 1
-ADDR_113
-<StmtData>
 ADDR_114
+<StmtData>
+ADDR_115
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 164
@@ -3131,19 +3154,19 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_114
+ADDR_115
 DeclStmt
 <Visited Children>
-ADDR_115
+ADDR_116
 6
-ADDR_085
-ADDR_089
-ADDR_093
-ADDR_100
-ADDR_107
-ADDR_114
-<StmtData>
+ADDR_086
+ADDR_090
+ADDR_094
+ADDR_101
+ADDR_108
 ADDR_115
+<StmtData>
+ADDR_116
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 145
@@ -3154,14 +3177,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_115
+ADDR_116
 CompoundStmt
 <Visited Children>
-ADDR_072
+ADDR_073
 1
-ADDR_115
+ADDR_116
 <FunctionDeclData>
-ADDR_072
+ADDR_073
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 145
@@ -3195,11 +3218,11 @@ None
 0
 0
 nullptr_decl
-ADDR_072
+ADDR_073
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_072
+ADDR_073
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp:172:21: note: 'T' has been explicitly marked deprecated here
   172 |   KW __attribute__((deprecated(""))) T *p0;
@@ -3208,14 +3231,14 @@ FunctionDecl
   172 |   KW __attribute__((deprecated(""))) T *p0;
       |                     ^
 <Top Level Nodes>
-ADDR_116
+ADDR_117
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_117
+ADDR_118
 0
 <AttributeData>
-ADDR_117
+ADDR_118
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 172
@@ -3231,15 +3254,15 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_117
+ADDR_118
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_117
-<Visited Children>
 ADDR_118
+<Visited Children>
+ADDR_119
 0
 <AttributeData>
-ADDR_118
+ADDR_119
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 172
@@ -3255,17 +3278,17 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_118
+ADDR_119
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_118
+ADDR_119
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_119
+ADDR_120
 0
 <IntegerLiteralData>
-ADDR_119
+ADDR_120
 IntegerLiteral
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3282,16 +3305,16 @@ ADDR_006
 %CLAVA_SOURCE_END%
 64
 <Id to Class Map>
-ADDR_119
+ADDR_120
 IntegerLiteral
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_120
+ADDR_121
 1
-ADDR_119
-<ExprData>
 ADDR_120
+<ExprData>
+ADDR_121
 ConstantExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3304,14 +3327,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_120
+ADDR_121
 ConstantExpr
 <Visited Children>
-ADDR_121
+ADDR_122
 1
-ADDR_120
-<AlignedAttrData>
 ADDR_121
+<AlignedAttrData>
+ADDR_122
 AlignedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3328,21 +3351,21 @@ Aligned
 0
 aligned
 1
-ADDR_120
-<Id to Class Map>
 ADDR_121
+<Id to Class Map>
+ADDR_122
 AlignedAttr
 <Top Level Attributes>
-ADDR_121
+ADDR_122
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_122
+ADDR_123
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_122
+ADDR_123
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 181
@@ -3369,31 +3392,31 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_122
+ADDR_123
 FieldDecl
 <Visited Children>
-ADDR_123
+ADDR_124
 0
-<ElaboratedTypeData>
-ADDR_123
-ElaboratedType
+<TagTypeData>
+ADDR_124
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_124
+nullptr_type
 Struct
 
-ADDR_124
-<Id to Class Map>
-ADDR_123
-ElaboratedType
-<Visited Children>
 ADDR_125
+<Id to Class Map>
+ADDR_124
+RecordType
+<Visited Children>
+ADDR_126
 0
 <PointerTypeData>
-ADDR_125
+ADDR_126
 PointerType
 struct T *
 NONE
@@ -3401,19 +3424,19 @@ NONE
 0
 0
 nullptr_type
-ADDR_123
+ADDR_124
 <Id to Class Map>
-ADDR_125
+ADDR_126
 PointerType
 <Top Level Types>
-ADDR_125
-<Visited Children>
 ADDR_126
+<Visited Children>
+ADDR_127
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_126
+ADDR_127
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 182
@@ -3442,100 +3465,35 @@ p2
 1
 None
 Default
-ADDR_125
+ADDR_126
 0
 0
 <Id to Class Map>
-ADDR_126
+ADDR_127
 FieldDecl
 <Visited Children>
-ADDR_127
-0
-<AttributeData>
-ADDR_127
-MayAliasAttr
-<TEST_DIR>/ast-print-record-decl.cpp
-187
-23
-<end>
-0
-0
-MayAlias
-0
-0
-0
-0
-<Id to Class Map>
-ADDR_127
-MayAliasAttr
-<Top Level Attributes>
-ADDR_127
-<Visited Children>
 ADDR_128
 0
-<CXXRecordDeclData>
+<TagTypeData>
 ADDR_128
-CXXRecordDecl
-<TEST_DIR>/ast-print-record-decl.cpp
-187
-5
-<TEST_DIR>/ast-print-record-decl.cpp
-187
-35
-1
-<built-in>
-<INTERNAL_BUFFER_LINE>
-12
-<TEST_DIR>/ast-print-record-decl.cpp
-187
-35
-0
-0
-0
-0
-0
-0
-1
-ADDR_127
-defSelfRef()::T
-T
-0
-1
-0
-None
-Default
-ADDR_124
-Struct
-0
-0
-0
-nullptr_decl
-<Id to Class Map>
-ADDR_128
-CXXRecordDecl
-<Visited Children>
-ADDR_129
-0
-<ElaboratedTypeData>
-ADDR_129
-ElaboratedType
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_124
+nullptr_type
 Struct
 
-ADDR_124
+ADDR_125
 <Id to Class Map>
-ADDR_129
-ElaboratedType
+ADDR_128
+RecordType
 <Visited Children>
-ADDR_130
+ADDR_129
 0
 <PointerTypeData>
-ADDR_130
+ADDR_129
 PointerType
 struct T *
 NONE
@@ -3543,19 +3501,19 @@ NONE
 0
 0
 nullptr_type
-ADDR_129
+ADDR_128
 <Id to Class Map>
-ADDR_130
+ADDR_129
 PointerType
 <Top Level Types>
-ADDR_130
+ADDR_129
 <Visited Children>
-ADDR_131
+ADDR_130
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_131
+ADDR_130
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 187
@@ -3584,21 +3542,21 @@ p3
 1
 None
 Default
-ADDR_130
+ADDR_129
 0
 0
 <Id to Class Map>
-ADDR_131
+ADDR_130
 FieldDecl
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_132
+ADDR_131
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_132
+ADDR_131
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 188
@@ -3627,22 +3585,21 @@ p4
 1
 None
 Default
-ADDR_125
+ADDR_126
 0
 0
 <Id to Class Map>
-ADDR_132
+ADDR_131
 FieldDecl
 <Visited Children>
-ADDR_133
-5
-ADDR_122
-ADDR_126
-ADDR_128
+ADDR_125
+4
+ADDR_123
+ADDR_127
+ADDR_130
 ADDR_131
-ADDR_132
 <CXXRecordDeclData>
-ADDR_133
+ADDR_125
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3664,8 +3621,8 @@ CXXRecordDecl
 0
 0
 2
-ADDR_118
-ADDR_121
+ADDR_119
+ADDR_122
 
 T
 0
@@ -3673,20 +3630,20 @@ T
 0
 None
 Default
-ADDR_124
+ADDR_132
 Struct
 1
 0
 0
-ADDR_133
+ADDR_125
 <Id to Class Map>
-ADDR_133
+ADDR_125
 CXXRecordDecl
 <Visited Children>
-ADDR_124
+ADDR_132
 0
 <TagTypeData>
-ADDR_124
+ADDR_132
 RecordType
 T
 NONE
@@ -3694,15 +3651,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_133
+None
+
+ADDR_125
 <Id to Class Map>
-ADDR_124
+ADDR_132
 RecordType
 <Visited Children>
-ADDR_134
+ADDR_133
 0
 <CXXRecordDeclData>
-ADDR_134
+ADDR_133
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 172
@@ -3724,7 +3683,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_117
+ADDR_118
 
 T
 0
@@ -3732,38 +3691,38 @@ T
 0
 None
 Default
-ADDR_124
+ADDR_132
 Struct
 0
 0
 0
-ADDR_133
+ADDR_125
 <Id to Class Map>
-ADDR_134
+ADDR_133
 CXXRecordDecl
 <Visited Children>
-ADDR_135
+ADDR_134
 0
-<ElaboratedTypeData>
-ADDR_135
-ElaboratedType
+<TagTypeData>
+ADDR_134
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_124
+nullptr_type
 Struct
 
-ADDR_124
+ADDR_125
 <Id to Class Map>
-ADDR_135
-ElaboratedType
+ADDR_134
+RecordType
 <Visited Children>
-ADDR_136
+ADDR_135
 0
 <PointerTypeData>
-ADDR_136
+ADDR_135
 PointerType
 struct T *
 NONE
@@ -3771,17 +3730,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_135
+ADDR_134
 <Id to Class Map>
-ADDR_136
+ADDR_135
 PointerType
 <Top Level Types>
-ADDR_136
+ADDR_135
 <Visited Children>
-ADDR_137
+ADDR_136
 0
 <VarDeclData>
-ADDR_137
+ADDR_136
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 172
@@ -3810,7 +3769,7 @@ p0
 0
 None
 Default
-ADDR_136
+ADDR_135
 0
 None
 NONE
@@ -3821,15 +3780,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_137
+ADDR_136
 VarDecl
 <Visited Children>
-ADDR_138
-2
-ADDR_134
 ADDR_137
+2
+ADDR_133
+ADDR_136
 <StmtData>
-ADDR_138
+ADDR_137
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 172
@@ -3846,31 +3805,31 @@ DeclStmt
 43
 0
 <Id to Class Map>
-ADDR_138
+ADDR_137
 DeclStmt
 <Visited Children>
-ADDR_139
+ADDR_138
 0
-<ElaboratedTypeData>
-ADDR_139
-ElaboratedType
+<TagTypeData>
+ADDR_138
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_124
+nullptr_type
 Struct
 
-ADDR_124
+ADDR_125
 <Id to Class Map>
-ADDR_139
-ElaboratedType
+ADDR_138
+RecordType
 <Visited Children>
-ADDR_140
+ADDR_139
 0
 <PointerTypeData>
-ADDR_140
+ADDR_139
 PointerType
 struct T *
 NONE
@@ -3878,17 +3837,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_139
+ADDR_138
 <Id to Class Map>
-ADDR_140
+ADDR_139
 PointerType
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_141
+ADDR_140
 0
 <VarDeclData>
-ADDR_141
+ADDR_140
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3917,7 +3876,7 @@ p1
 0
 None
 Default
-ADDR_140
+ADDR_139
 0
 None
 NONE
@@ -3928,15 +3887,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_141
+ADDR_140
 VarDecl
 <Visited Children>
-ADDR_142
-2
-ADDR_133
 ADDR_141
+2
+ADDR_125
+ADDR_140
 <StmtData>
-ADDR_142
+ADDR_141
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 180
@@ -3953,17 +3912,17 @@ DeclStmt
 8
 0
 <Id to Class Map>
-ADDR_142
+ADDR_141
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_136
+ADDR_135
 <Visited Children>
-ADDR_143
+ADDR_142
 0
 <DeclRefExprData>
-ADDR_143
+ADDR_142
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -3971,24 +3930,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_136
+ADDR_135
 1
 0
 0
 
 0
-ADDR_137
+ADDR_136
 <Id to Class Map>
-ADDR_143
+ADDR_142
 DeclRefExpr
 <Top Level Types>
-ADDR_136
+ADDR_135
 <Visited Children>
-ADDR_144
-1
 ADDR_143
+1
+ADDR_142
 <ExprData>
-ADDR_144
+ADDR_143
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -3996,21 +3955,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_136
+ADDR_135
 0
 0
 0
 <Id to Class Map>
-ADDR_144
+ADDR_143
 ImplicitCastExpr
 <Top Level Types>
-ADDR_135
+ADDR_134
 <Visited Children>
-ADDR_145
-1
 ADDR_144
+1
+ADDR_143
 <UnaryOperatorData>
-ADDR_145
+ADDR_144
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -4020,23 +3979,23 @@ UnaryOperator
 21
 0
 0
-ADDR_135
+ADDR_134
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_145
+ADDR_144
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_146
-1
 ADDR_145
+1
+ADDR_144
 <UnaryExprOrTypeTraitExprData>
-ADDR_146
+ADDR_145
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -4046,7 +4005,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -4057,16 +4016,16 @@ nullptr_type
 sizeof *p0
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_146
+ADDR_145
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_147
-1
 ADDR_146
+1
+ADDR_145
 <ExprData>
-ADDR_147
+ADDR_146
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -4081,14 +4040,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_147
+ADDR_146
 ImplicitCastExpr
 <Visited Children>
-ADDR_148
-1
 ADDR_147
+1
+ADDR_146
 <VarDeclData>
-ADDR_148
+ADDR_147
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -4122,14 +4081,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_148
+ADDR_147
 VarDecl
 <Visited Children>
-ADDR_149
-1
 ADDR_148
+1
+ADDR_147
 <StmtData>
-ADDR_149
+ADDR_148
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 192
@@ -4140,17 +4099,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_149
+ADDR_148
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_150
+ADDR_149
 0
 <DeclRefExprData>
-ADDR_150
+ADDR_149
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4158,24 +4117,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 1
 0
 0
 
 0
-ADDR_141
+ADDR_140
 <Id to Class Map>
-ADDR_150
+ADDR_149
 DeclRefExpr
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_151
-1
 ADDR_150
+1
+ADDR_149
 <ExprData>
-ADDR_151
+ADDR_150
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4183,21 +4142,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 0
 0
 0
 <Id to Class Map>
-ADDR_151
+ADDR_150
 ImplicitCastExpr
 <Top Level Types>
-ADDR_139
+ADDR_138
 <Visited Children>
-ADDR_152
-1
 ADDR_151
+1
+ADDR_150
 <UnaryOperatorData>
-ADDR_152
+ADDR_151
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4207,23 +4166,23 @@ UnaryOperator
 21
 0
 0
-ADDR_139
+ADDR_138
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_152
+ADDR_151
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_153
-1
 ADDR_152
+1
+ADDR_151
 <UnaryExprOrTypeTraitExprData>
-ADDR_153
+ADDR_152
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4233,7 +4192,7 @@ UnaryExprOrTypeTraitExpr
 21
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -4244,16 +4203,16 @@ nullptr_type
 sizeof *p1
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_153
+ADDR_152
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_154
-1
 ADDR_153
+1
+ADDR_152
 <ExprData>
-ADDR_154
+ADDR_153
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4268,14 +4227,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_154
+ADDR_153
 ImplicitCastExpr
 <Visited Children>
-ADDR_155
-1
 ADDR_154
+1
+ADDR_153
 <VarDeclData>
-ADDR_155
+ADDR_154
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4309,14 +4268,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_155
+ADDR_154
 VarDecl
 <Visited Children>
-ADDR_156
-1
 ADDR_155
+1
+ADDR_154
 <StmtData>
-ADDR_156
+ADDR_155
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 194
@@ -4327,17 +4286,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_156
+ADDR_155
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_136
+ADDR_135
 <Visited Children>
-ADDR_157
+ADDR_156
 0
 <DeclRefExprData>
-ADDR_157
+ADDR_156
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4345,24 +4304,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_136
+ADDR_135
 1
 0
 0
 
 0
-ADDR_137
+ADDR_136
 <Id to Class Map>
-ADDR_157
+ADDR_156
 DeclRefExpr
 <Top Level Types>
-ADDR_136
+ADDR_135
 <Visited Children>
-ADDR_158
-1
 ADDR_157
+1
+ADDR_156
 <ExprData>
-ADDR_158
+ADDR_157
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4370,21 +4329,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_136
+ADDR_135
 0
 0
 0
 <Id to Class Map>
-ADDR_158
+ADDR_157
 ImplicitCastExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_159
-1
 ADDR_158
+1
+ADDR_157
 <MemberExprData>
-ADDR_159
+ADDR_158
 MemberExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4394,26 +4353,26 @@ MemberExpr
 25
 0
 0
-ADDR_125
+ADDR_126
 1
 0
 0
 1
 p2
-ADDR_126
-ADDR_126
+ADDR_127
+ADDR_127
 PUBLIC
 <Id to Class Map>
-ADDR_159
+ADDR_158
 MemberExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_160
-1
 ADDR_159
+1
+ADDR_158
 <ExprData>
-ADDR_160
+ADDR_159
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4423,21 +4382,21 @@ ImplicitCastExpr
 25
 0
 0
-ADDR_125
+ADDR_126
 0
 0
 0
 <Id to Class Map>
-ADDR_160
+ADDR_159
 ImplicitCastExpr
 <Top Level Types>
-ADDR_123
+ADDR_124
 <Visited Children>
-ADDR_161
-1
 ADDR_160
+1
+ADDR_159
 <UnaryOperatorData>
-ADDR_161
+ADDR_160
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4447,23 +4406,23 @@ UnaryOperator
 25
 0
 0
-ADDR_123
+ADDR_124
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_161
+ADDR_160
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_162
-1
 ADDR_161
+1
+ADDR_160
 <UnaryExprOrTypeTraitExprData>
-ADDR_162
+ADDR_161
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4473,7 +4432,7 @@ UnaryExprOrTypeTraitExpr
 25
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -4484,16 +4443,16 @@ nullptr_type
 sizeof *p0->p2
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_162
+ADDR_161
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_163
-1
 ADDR_162
+1
+ADDR_161
 <ExprData>
-ADDR_163
+ADDR_162
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4508,14 +4467,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_163
+ADDR_162
 ImplicitCastExpr
 <Visited Children>
-ADDR_164
-1
 ADDR_163
+1
+ADDR_162
 <VarDeclData>
-ADDR_164
+ADDR_163
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4549,14 +4508,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_164
+ADDR_163
 VarDecl
 <Visited Children>
-ADDR_165
-1
 ADDR_164
+1
+ADDR_163
 <StmtData>
-ADDR_165
+ADDR_164
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 196
@@ -4567,17 +4526,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_165
+ADDR_164
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_166
+ADDR_165
 0
 <DeclRefExprData>
-ADDR_166
+ADDR_165
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4585,24 +4544,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 1
 0
 0
 
 0
-ADDR_141
+ADDR_140
 <Id to Class Map>
-ADDR_166
+ADDR_165
 DeclRefExpr
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_167
-1
 ADDR_166
+1
+ADDR_165
 <ExprData>
-ADDR_167
+ADDR_166
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4610,21 +4569,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 0
 0
 0
 <Id to Class Map>
-ADDR_167
+ADDR_166
 ImplicitCastExpr
 <Top Level Types>
-ADDR_130
+ADDR_129
 <Visited Children>
-ADDR_168
-1
 ADDR_167
+1
+ADDR_166
 <MemberExprData>
-ADDR_168
+ADDR_167
 MemberExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4634,26 +4593,26 @@ MemberExpr
 25
 0
 0
-ADDR_130
+ADDR_129
 1
 0
 0
 1
 p3
-ADDR_131
-ADDR_131
+ADDR_130
+ADDR_130
 PUBLIC
 <Id to Class Map>
-ADDR_168
+ADDR_167
 MemberExpr
 <Top Level Types>
-ADDR_130
+ADDR_129
 <Visited Children>
-ADDR_169
-1
 ADDR_168
+1
+ADDR_167
 <ExprData>
-ADDR_169
+ADDR_168
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4663,21 +4622,21 @@ ImplicitCastExpr
 25
 0
 0
-ADDR_130
+ADDR_129
 0
 0
 0
 <Id to Class Map>
-ADDR_169
+ADDR_168
 ImplicitCastExpr
 <Top Level Types>
-ADDR_129
+ADDR_128
 <Visited Children>
-ADDR_170
-1
 ADDR_169
+1
+ADDR_168
 <UnaryOperatorData>
-ADDR_170
+ADDR_169
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4687,23 +4646,23 @@ UnaryOperator
 25
 0
 0
-ADDR_129
+ADDR_128
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_170
+ADDR_169
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_171
-1
 ADDR_170
+1
+ADDR_169
 <UnaryExprOrTypeTraitExprData>
-ADDR_171
+ADDR_170
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4713,7 +4672,7 @@ UnaryExprOrTypeTraitExpr
 25
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -4724,16 +4683,16 @@ nullptr_type
 sizeof *p1->p3
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_171
+ADDR_170
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_172
-1
 ADDR_171
+1
+ADDR_170
 <ExprData>
-ADDR_172
+ADDR_171
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4748,14 +4707,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_172
+ADDR_171
 ImplicitCastExpr
 <Visited Children>
-ADDR_173
-1
 ADDR_172
+1
+ADDR_171
 <VarDeclData>
-ADDR_173
+ADDR_172
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4789,14 +4748,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_173
+ADDR_172
 VarDecl
 <Visited Children>
-ADDR_174
-1
 ADDR_173
+1
+ADDR_172
 <StmtData>
-ADDR_174
+ADDR_173
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 198
@@ -4807,17 +4766,17 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_174
+ADDR_173
 DeclStmt
 <Top Level Types>
 ADDR_022
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_175
+ADDR_174
 0
 <DeclRefExprData>
-ADDR_175
+ADDR_174
 DeclRefExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4825,24 +4784,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 1
 0
 0
 
 0
-ADDR_141
+ADDR_140
 <Id to Class Map>
-ADDR_175
+ADDR_174
 DeclRefExpr
 <Top Level Types>
-ADDR_140
+ADDR_139
 <Visited Children>
-ADDR_176
-1
 ADDR_175
+1
+ADDR_174
 <ExprData>
-ADDR_176
+ADDR_175
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4850,21 +4809,21 @@ ImplicitCastExpr
 <end>
 0
 0
-ADDR_140
+ADDR_139
 0
 0
 0
 <Id to Class Map>
-ADDR_176
+ADDR_175
 ImplicitCastExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_177
-1
 ADDR_176
+1
+ADDR_175
 <MemberExprData>
-ADDR_177
+ADDR_176
 MemberExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4874,26 +4833,26 @@ MemberExpr
 25
 0
 0
-ADDR_125
+ADDR_126
 1
 0
 0
 1
 p4
-ADDR_132
-ADDR_132
+ADDR_131
+ADDR_131
 PUBLIC
 <Id to Class Map>
-ADDR_177
+ADDR_176
 MemberExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_178
-1
 ADDR_177
+1
+ADDR_176
 <ExprData>
-ADDR_178
+ADDR_177
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4903,21 +4862,21 @@ ImplicitCastExpr
 25
 0
 0
-ADDR_125
+ADDR_126
 0
 0
 0
 <Id to Class Map>
-ADDR_178
+ADDR_177
 ImplicitCastExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_179
-1
 ADDR_178
+1
+ADDR_177
 <MemberExprData>
-ADDR_179
+ADDR_178
 MemberExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4927,26 +4886,26 @@ MemberExpr
 29
 0
 0
-ADDR_125
+ADDR_126
 1
 0
 0
 1
 p2
-ADDR_126
-ADDR_126
+ADDR_127
+ADDR_127
 PUBLIC
 <Id to Class Map>
-ADDR_179
+ADDR_178
 MemberExpr
 <Top Level Types>
-ADDR_125
+ADDR_126
 <Visited Children>
-ADDR_180
-1
 ADDR_179
+1
+ADDR_178
 <ExprData>
-ADDR_180
+ADDR_179
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4956,21 +4915,21 @@ ImplicitCastExpr
 29
 0
 0
-ADDR_125
+ADDR_126
 0
 0
 0
 <Id to Class Map>
-ADDR_180
+ADDR_179
 ImplicitCastExpr
 <Top Level Types>
-ADDR_123
+ADDR_124
 <Visited Children>
-ADDR_181
-1
 ADDR_180
+1
+ADDR_179
 <UnaryOperatorData>
-ADDR_181
+ADDR_180
 UnaryOperator
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -4980,23 +4939,23 @@ UnaryOperator
 29
 0
 0
-ADDR_123
+ADDR_124
 1
 0
 0
 Deref
 PREFIX
 <Id to Class Map>
-ADDR_181
+ADDR_180
 UnaryOperator
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_182
-1
 ADDR_181
+1
+ADDR_180
 <UnaryExprOrTypeTraitExprData>
-ADDR_182
+ADDR_181
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -5006,7 +4965,7 @@ UnaryExprOrTypeTraitExpr
 29
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
@@ -5017,16 +4976,16 @@ nullptr_type
 sizeof *p1->p4->p2
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_182
+ADDR_181
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_183
-1
 ADDR_182
+1
+ADDR_181
 <ExprData>
-ADDR_183
+ADDR_182
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -5041,14 +5000,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_183
+ADDR_182
 ImplicitCastExpr
 <Visited Children>
-ADDR_184
-1
 ADDR_183
+1
+ADDR_182
 <VarDeclData>
-ADDR_184
+ADDR_183
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -5082,14 +5041,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_184
+ADDR_183
 VarDecl
 <Visited Children>
-ADDR_185
-1
 ADDR_184
+1
+ADDR_183
 <StmtData>
-ADDR_185
+ADDR_184
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 200
@@ -5100,20 +5059,20 @@ DeclStmt
 0
 0
 <Id to Class Map>
-ADDR_185
+ADDR_184
 DeclStmt
 <Visited Children>
-ADDR_186
-7
-ADDR_138
-ADDR_142
-ADDR_149
-ADDR_156
-ADDR_165
-ADDR_174
 ADDR_185
+7
+ADDR_137
+ADDR_141
+ADDR_148
+ADDR_155
+ADDR_164
+ADDR_173
+ADDR_184
 <StmtData>
-ADDR_186
+ADDR_185
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 168
@@ -5124,14 +5083,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_186
+ADDR_185
 CompoundStmt
 <Visited Children>
-ADDR_116
+ADDR_117
 1
-ADDR_186
+ADDR_185
 <FunctionDeclData>
-ADDR_116
+ADDR_117
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 168
@@ -5165,11 +5124,11 @@ None
 0
 0
 nullptr_decl
-ADDR_116
+ADDR_117
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_116
+ADDR_117
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp:217:21: note: 'T' has been explicitly marked deprecated here
   217 |   KW __attribute__((deprecated(""))) T *p3;
@@ -5178,14 +5137,14 @@ FunctionDecl
   217 |   KW __attribute__((deprecated(""))) T *p3;
       |                     ^
 <Top Level Nodes>
-ADDR_187
+ADDR_186
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_188
+ADDR_187
 0
 <TagTypeData>
-ADDR_188
+ADDR_187
 RecordType
 T
 NONE
@@ -5193,15 +5152,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_189
-<Id to Class Map>
+None
+
 ADDR_188
+<Id to Class Map>
+ADDR_187
 RecordType
 <Visited Children>
-ADDR_189
+ADDR_188
 0
 <CXXRecordDeclData>
-ADDR_189
+ADDR_188
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 206
@@ -5230,38 +5191,38 @@ T
 0
 None
 Default
-ADDR_188
+ADDR_187
 Struct
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_189
+ADDR_188
 CXXRecordDecl
 <Visited Children>
-ADDR_190
+ADDR_189
 0
-<ElaboratedTypeData>
-ADDR_190
-ElaboratedType
+<TagTypeData>
+ADDR_189
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_188
+nullptr_type
 Struct
 
 ADDR_188
 <Id to Class Map>
-ADDR_190
-ElaboratedType
+ADDR_189
+RecordType
 <Visited Children>
-ADDR_191
+ADDR_190
 0
 <PointerTypeData>
-ADDR_191
+ADDR_190
 PointerType
 struct T *
 NONE
@@ -5269,17 +5230,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_190
+ADDR_189
 <Id to Class Map>
-ADDR_191
+ADDR_190
 PointerType
 <Top Level Types>
-ADDR_191
+ADDR_190
 <Visited Children>
-ADDR_192
+ADDR_191
 0
 <VarDeclData>
-ADDR_192
+ADDR_191
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 206
@@ -5308,7 +5269,7 @@ p0
 0
 None
 Default
-ADDR_191
+ADDR_190
 0
 None
 NONE
@@ -5319,15 +5280,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_192
+ADDR_191
 VarDecl
 <Visited Children>
-ADDR_193
-2
-ADDR_189
 ADDR_192
+2
+ADDR_188
+ADDR_191
 <StmtData>
-ADDR_193
+ADDR_192
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 206
@@ -5344,13 +5305,13 @@ DeclStmt
 11
 0
 <Id to Class Map>
-ADDR_193
+ADDR_192
 DeclStmt
 <Visited Children>
-ADDR_194
+ADDR_193
 0
 <AttributeData>
-ADDR_194
+ADDR_193
 MayAliasAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 209
@@ -5364,15 +5325,15 @@ MayAlias
 0
 0
 <Id to Class Map>
-ADDR_194
+ADDR_193
 MayAliasAttr
 <Top Level Attributes>
-ADDR_194
+ADDR_193
 <Visited Children>
-ADDR_195
+ADDR_194
 0
 <CXXRecordDeclData>
-ADDR_195
+ADDR_194
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 209
@@ -5394,7 +5355,7 @@ CXXRecordDecl
 0
 0
 1
-ADDR_194
+ADDR_193
 
 T
 0
@@ -5402,38 +5363,38 @@ T
 0
 None
 Default
-ADDR_188
+ADDR_187
 Struct
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_195
+ADDR_194
 CXXRecordDecl
 <Visited Children>
-ADDR_196
+ADDR_195
 0
-<ElaboratedTypeData>
-ADDR_196
-ElaboratedType
+<TagTypeData>
+ADDR_195
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_188
+nullptr_type
 Struct
 
-ADDR_188
+ADDR_194
 <Id to Class Map>
-ADDR_196
-ElaboratedType
+ADDR_195
+RecordType
 <Visited Children>
-ADDR_197
+ADDR_196
 0
 <PointerTypeData>
-ADDR_197
+ADDR_196
 PointerType
 struct T *
 NONE
@@ -5441,17 +5402,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_196
+ADDR_195
 <Id to Class Map>
-ADDR_197
+ADDR_196
 PointerType
 <Top Level Types>
-ADDR_197
+ADDR_196
 <Visited Children>
-ADDR_198
+ADDR_197
 0
 <VarDeclData>
-ADDR_198
+ADDR_197
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 209
@@ -5480,7 +5441,7 @@ p1
 0
 None
 Default
-ADDR_197
+ADDR_196
 0
 None
 NONE
@@ -5491,15 +5452,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_198
+ADDR_197
 VarDecl
 <Visited Children>
-ADDR_199
-2
-ADDR_195
 ADDR_198
+2
+ADDR_194
+ADDR_197
 <StmtData>
-ADDR_199
+ADDR_198
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 209
@@ -5516,31 +5477,31 @@ DeclStmt
 38
 0
 <Id to Class Map>
-ADDR_199
+ADDR_198
 DeclStmt
 <Visited Children>
-ADDR_200
+ADDR_199
 0
-<ElaboratedTypeData>
-ADDR_200
-ElaboratedType
+<TagTypeData>
+ADDR_199
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_188
+nullptr_type
 Struct
 
-ADDR_188
+ADDR_194
 <Id to Class Map>
-ADDR_200
-ElaboratedType
+ADDR_199
+RecordType
 <Visited Children>
-ADDR_201
+ADDR_200
 0
 <PointerTypeData>
-ADDR_201
+ADDR_200
 PointerType
 struct T *
 NONE
@@ -5548,17 +5509,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_200
+ADDR_199
 <Id to Class Map>
-ADDR_201
+ADDR_200
 PointerType
 <Top Level Types>
-ADDR_201
+ADDR_200
 <Visited Children>
-ADDR_202
+ADDR_201
 0
 <VarDeclData>
-ADDR_202
+ADDR_201
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 212
@@ -5587,7 +5548,7 @@ p2
 0
 None
 Default
-ADDR_201
+ADDR_200
 0
 None
 NONE
@@ -5598,14 +5559,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_202
+ADDR_201
 VarDecl
 <Visited Children>
-ADDR_203
-1
 ADDR_202
+1
+ADDR_201
 <StmtData>
-ADDR_203
+ADDR_202
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 212
@@ -5622,13 +5583,13 @@ DeclStmt
 11
 0
 <Id to Class Map>
-ADDR_203
+ADDR_202
 DeclStmt
 <Visited Children>
-ADDR_204
+ADDR_203
 0
 <AttributeData>
-ADDR_204
+ADDR_203
 MayAliasAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 209
@@ -5642,15 +5603,15 @@ MayAlias
 0
 0
 <Id to Class Map>
-ADDR_204
+ADDR_203
 MayAliasAttr
 <Top Level Attributes>
-ADDR_204
+ADDR_203
 <Visited Children>
-ADDR_205
+ADDR_204
 0
 <AttributeData>
-ADDR_205
+ADDR_204
 DeprecatedAttr
 <TEST_DIR>/ast-print-record-decl.cpp
 217
@@ -5666,15 +5627,15 @@ Deprecated
 0
 0
 <Id to Class Map>
-ADDR_205
+ADDR_204
 DeprecatedAttr
 <Top Level Attributes>
-ADDR_205
+ADDR_204
 <Visited Children>
-ADDR_206
+ADDR_205
 0
 <CXXRecordDeclData>
-ADDR_206
+ADDR_205
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 217
@@ -5696,8 +5657,8 @@ CXXRecordDecl
 0
 0
 2
+ADDR_203
 ADDR_204
-ADDR_205
 
 T
 0
@@ -5705,38 +5666,38 @@ T
 0
 None
 Default
-ADDR_188
+ADDR_187
 Struct
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_206
+ADDR_205
 CXXRecordDecl
 <Visited Children>
-ADDR_207
+ADDR_206
 0
-<ElaboratedTypeData>
-ADDR_207
-ElaboratedType
+<TagTypeData>
+ADDR_206
+RecordType
 struct T
 NONE
 0
 0
 0
-ADDR_188
+nullptr_type
 Struct
 
-ADDR_188
+ADDR_205
 <Id to Class Map>
-ADDR_207
-ElaboratedType
+ADDR_206
+RecordType
 <Visited Children>
-ADDR_208
+ADDR_207
 0
 <PointerTypeData>
-ADDR_208
+ADDR_207
 PointerType
 struct T *
 NONE
@@ -5744,17 +5705,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_207
+ADDR_206
 <Id to Class Map>
-ADDR_208
+ADDR_207
 PointerType
 <Top Level Types>
-ADDR_208
+ADDR_207
 <Visited Children>
-ADDR_209
+ADDR_208
 0
 <VarDeclData>
-ADDR_209
+ADDR_208
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 217
@@ -5783,7 +5744,7 @@ p3
 0
 None
 Default
-ADDR_208
+ADDR_207
 0
 None
 NONE
@@ -5794,15 +5755,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_209
+ADDR_208
 VarDecl
 <Visited Children>
-ADDR_210
-2
-ADDR_206
 ADDR_209
+2
+ADDR_205
+ADDR_208
 <StmtData>
-ADDR_210
+ADDR_209
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 217
@@ -5819,15 +5780,49 @@ DeclStmt
 43
 0
 <Id to Class Map>
-ADDR_210
+ADDR_209
 DeclStmt
-<Top Level Types>
-ADDR_201
+<Visited Children>
+ADDR_210
+0
+<TagTypeData>
+ADDR_210
+RecordType
+struct T
+NONE
+0
+0
+0
+nullptr_type
+Struct
+
+ADDR_205
+<Id to Class Map>
+ADDR_210
+RecordType
 <Visited Children>
 ADDR_211
 0
-<VarDeclData>
+<PointerTypeData>
 ADDR_211
+PointerType
+struct T *
+NONE
+0
+0
+0
+nullptr_type
+ADDR_210
+<Id to Class Map>
+ADDR_211
+PointerType
+<Top Level Types>
+ADDR_211
+<Visited Children>
+ADDR_212
+0
+<VarDeclData>
+ADDR_212
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 220
@@ -5856,7 +5851,7 @@ p4
 0
 None
 Default
-ADDR_201
+ADDR_211
 0
 None
 NONE
@@ -5867,14 +5862,14 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_211
+ADDR_212
 VarDecl
 <Visited Children>
-ADDR_212
+ADDR_213
 1
-ADDR_211
-<StmtData>
 ADDR_212
+<StmtData>
+ADDR_213
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 220
@@ -5891,18 +5886,18 @@ DeclStmt
 11
 0
 <Id to Class Map>
-ADDR_212
+ADDR_213
 DeclStmt
 <Visited Children>
-ADDR_213
+ADDR_214
 5
-ADDR_193
-ADDR_199
-ADDR_203
-ADDR_210
-ADDR_212
-<StmtData>
+ADDR_192
+ADDR_198
+ADDR_202
+ADDR_209
 ADDR_213
+<StmtData>
+ADDR_214
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 204
@@ -5913,14 +5908,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_213
+ADDR_214
 CompoundStmt
 <Visited Children>
-ADDR_187
+ADDR_186
 1
-ADDR_213
+ADDR_214
 <FunctionDeclData>
-ADDR_187
+ADDR_186
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 204
@@ -5954,21 +5949,21 @@ None
 0
 0
 nullptr_decl
-ADDR_187
+ADDR_186
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_187
+ADDR_186
 FunctionDecl
 <Top Level Nodes>
-ADDR_214
+ADDR_215
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_215
+ADDR_216
 0
 <TagTypeData>
-ADDR_215
+ADDR_216
 RecordType
 T1
 NONE
@@ -5976,19 +5971,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_216
+None
+
+ADDR_217
 <Id to Class Map>
-ADDR_215
+ADDR_216
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_217
+ADDR_218
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_217
+ADDR_218
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 231
@@ -6015,14 +6012,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_217
+ADDR_218
 FieldDecl
 <Visited Children>
-ADDR_216
-1
 ADDR_217
+1
+ADDR_218
 <CXXRecordDeclData>
-ADDR_216
+ADDR_217
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 231
@@ -6051,21 +6048,21 @@ T1
 0
 None
 Default
-ADDR_215
+ADDR_216
 Struct
 1
 0
 0
-ADDR_216
+ADDR_217
 <Id to Class Map>
-ADDR_216
+ADDR_217
 CXXRecordDecl
 <Visited Children>
-ADDR_218
+ADDR_219
 1
-ADDR_216
+ADDR_217
 <StmtData>
-ADDR_218
+ADDR_219
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 231
@@ -6082,13 +6079,13 @@ DeclStmt
 19
 0
 <Id to Class Map>
-ADDR_218
+ADDR_219
 DeclStmt
 <Visited Children>
-ADDR_219
+ADDR_220
 0
 <TagTypeData>
-ADDR_219
+ADDR_220
 RecordType
 T2
 NONE
@@ -6096,37 +6093,39 @@ NONE
 0
 0
 nullptr_type
-ADDR_220
+None
+
+ADDR_221
 <Id to Class Map>
-ADDR_219
+ADDR_220
 RecordType
 <Visited Children>
-ADDR_221
+ADDR_222
 0
-<ElaboratedTypeData>
-ADDR_221
-ElaboratedType
+<TagTypeData>
+ADDR_222
+RecordType
 struct T1
 NONE
 0
 0
 0
-ADDR_215
+nullptr_type
 Struct
 
-ADDR_215
+ADDR_217
 <Id to Class Map>
-ADDR_221
-ElaboratedType
-<Top Level Types>
-ADDR_221
-<Visited Children>
 ADDR_222
+RecordType
+<Top Level Types>
+ADDR_222
+<Visited Children>
+ADDR_223
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_222
+ADDR_223
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 235
@@ -6155,18 +6154,18 @@ i
 1
 None
 Default
-ADDR_221
+ADDR_222
 0
 0
 <Id to Class Map>
-ADDR_222
+ADDR_223
 FieldDecl
 <Visited Children>
-ADDR_220
+ADDR_221
 1
-ADDR_222
+ADDR_223
 <CXXRecordDeclData>
-ADDR_220
+ADDR_221
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 235
@@ -6195,21 +6194,21 @@ T2
 0
 None
 Default
-ADDR_219
+ADDR_220
 Struct
 1
 0
 0
-ADDR_220
+ADDR_221
 <Id to Class Map>
-ADDR_220
+ADDR_221
 CXXRecordDecl
 <Visited Children>
-ADDR_223
+ADDR_224
 1
-ADDR_220
+ADDR_221
 <StmtData>
-ADDR_223
+ADDR_224
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 235
@@ -6226,15 +6225,15 @@ DeclStmt
 21
 0
 <Id to Class Map>
-ADDR_223
+ADDR_224
 DeclStmt
 <Visited Children>
-ADDR_224
+ADDR_225
 2
-ADDR_218
-ADDR_223
-<StmtData>
+ADDR_219
 ADDR_224
+<StmtData>
+ADDR_225
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 227
@@ -6245,14 +6244,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_224
+ADDR_225
 CompoundStmt
 <Visited Children>
-ADDR_214
+ADDR_215
 1
-ADDR_224
+ADDR_225
 <FunctionDeclData>
-ADDR_214
+ADDR_215
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 227
@@ -6286,21 +6285,21 @@ None
 0
 0
 nullptr_decl
-ADDR_214
+ADDR_215
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_214
+ADDR_215
 FunctionDecl
 <Top Level Nodes>
-ADDR_225
+ADDR_226
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_226
+ADDR_227
 0
 <TagTypeData>
-ADDR_226
+ADDR_227
 RecordType
 T1
 NONE
@@ -6308,19 +6307,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_227
+None
+
+ADDR_228
 <Id to Class Map>
-ADDR_226
+ADDR_227
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_228
+ADDR_229
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_228
+ADDR_229
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 243
@@ -6347,14 +6348,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_228
+ADDR_229
 FieldDecl
 <Visited Children>
-ADDR_227
-1
 ADDR_228
+1
+ADDR_229
 <CXXRecordDeclData>
-ADDR_227
+ADDR_228
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 243
@@ -6383,21 +6384,21 @@ T1
 0
 None
 Default
-ADDR_226
+ADDR_227
 Struct
 1
 0
 0
-ADDR_227
+ADDR_228
 <Id to Class Map>
-ADDR_227
+ADDR_228
 CXXRecordDecl
 <Visited Children>
-ADDR_229
+ADDR_230
 1
-ADDR_227
+ADDR_228
 <StmtData>
-ADDR_229
+ADDR_230
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 243
@@ -6414,13 +6415,13 @@ DeclStmt
 19
 0
 <Id to Class Map>
-ADDR_229
+ADDR_230
 DeclStmt
 <Visited Children>
-ADDR_230
+ADDR_231
 0
 <TagTypeData>
-ADDR_230
+ADDR_231
 RecordType
 T2
 NONE
@@ -6428,19 +6429,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_231
+None
+
+ADDR_232
 <Id to Class Map>
-ADDR_230
+ADDR_231
 RecordType
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_232
+ADDR_233
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_232
+ADDR_233
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6467,14 +6470,14 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_232
+ADDR_233
 FieldDecl
 <Visited Children>
-ADDR_231
-1
 ADDR_232
+1
+ADDR_233
 <CXXRecordDeclData>
-ADDR_231
+ADDR_232
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6503,60 +6506,60 @@ T2
 0
 None
 Default
-ADDR_230
+ADDR_231
 Struct
 1
 0
 0
-ADDR_231
+ADDR_232
 <Id to Class Map>
-ADDR_231
+ADDR_232
 CXXRecordDecl
 <Visited Children>
-ADDR_233
+ADDR_234
 0
-<ElaboratedTypeData>
-ADDR_233
-ElaboratedType
+<TagTypeData>
+ADDR_234
+RecordType
 struct T2
 NONE
 0
 0
 0
-ADDR_230
+nullptr_type
 Struct
 
-ADDR_230
+ADDR_232
 <Id to Class Map>
-ADDR_233
-ElaboratedType
+ADDR_234
+RecordType
 <Top Level Types>
-ADDR_233
+ADDR_234
 <Top Level Types>
-ADDR_026
+ADDR_027
 <Visited Children>
-ADDR_234
+ADDR_235
 0
-<ElaboratedTypeData>
-ADDR_234
-ElaboratedType
+<TagTypeData>
+ADDR_235
+RecordType
 struct T1
 NONE
 0
 0
 0
-ADDR_226
+nullptr_type
 Struct
 
-ADDR_226
+ADDR_228
 <Id to Class Map>
-ADDR_234
-ElaboratedType
-<Visited Children>
 ADDR_235
+RecordType
+<Visited Children>
+ADDR_236
 0
 <UnaryExprOrTypeTraitExprData>
-ADDR_235
+ADDR_236
 UnaryExprOrTypeTraitExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6566,27 +6569,27 @@ UnaryExprOrTypeTraitExpr
 39
 0
 0
-ADDR_026
+ADDR_027
 0
 0
 0
 SizeOf
 1
-ADDR_234
+ADDR_235
 %CLAVA_SOURCE_BEGIN%
 sizeof(KW T1)
 %CLAVA_SOURCE_END%
 <Id to Class Map>
-ADDR_235
+ADDR_236
 UnaryExprOrTypeTraitExpr
 <Top Level Types>
 ADDR_022
 <Visited Children>
-ADDR_236
+ADDR_237
 1
-ADDR_235
-<ExprData>
 ADDR_236
+<ExprData>
+ADDR_237
 ImplicitCastExpr
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6601,39 +6604,12 @@ ADDR_022
 0
 0
 <Id to Class Map>
-ADDR_236
+ADDR_237
 ImplicitCastExpr
 <Top Level Types>
-ADDR_233
+ADDR_234
 <Top Level Types>
-ADDR_233
-<Visited Children>
-ADDR_237
-1
-ADDR_235
-<InitListExprData>
-ADDR_237
-InitListExpr
-<TEST_DIR>/ast-print-record-decl.cpp
-247
-26
-<TEST_DIR>/ast-print-record-decl.cpp
-247
-40
-0
-0
-ADDR_233
-0
-0
-0
-nullptr_expr
-1
-0
-nullptr_expr
-ADDR_238
-<Id to Class Map>
-ADDR_237
-InitListExpr
+ADDR_234
 <Visited Children>
 ADDR_238
 1
@@ -6649,24 +6625,51 @@ InitListExpr
 40
 0
 0
-ADDR_233
+ADDR_234
 0
 0
 0
 nullptr_expr
 1
 0
-ADDR_237
 nullptr_expr
+ADDR_239
 <Id to Class Map>
 ADDR_238
 InitListExpr
 <Visited Children>
 ADDR_239
 1
-ADDR_238
-<VarDeclData>
+ADDR_237
+<InitListExprData>
 ADDR_239
+InitListExpr
+<TEST_DIR>/ast-print-record-decl.cpp
+247
+26
+<TEST_DIR>/ast-print-record-decl.cpp
+247
+40
+0
+0
+ADDR_234
+0
+0
+0
+nullptr_expr
+1
+0
+ADDR_238
+nullptr_expr
+<Id to Class Map>
+ADDR_239
+InitListExpr
+<Visited Children>
+ADDR_240
+1
+ADDR_239
+<VarDeclData>
+ADDR_240
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6695,7 +6698,7 @@ t2
 0
 None
 Default
-ADDR_233
+ADDR_234
 0
 None
 NONE
@@ -6706,15 +6709,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_239
+ADDR_240
 VarDecl
 <Visited Children>
-ADDR_240
+ADDR_241
 2
-ADDR_231
-ADDR_239
-<StmtData>
+ADDR_232
 ADDR_240
+<StmtData>
+ADDR_241
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 247
@@ -6731,15 +6734,15 @@ DeclStmt
 41
 0
 <Id to Class Map>
-ADDR_240
+ADDR_241
 DeclStmt
 <Visited Children>
-ADDR_241
+ADDR_242
 2
-ADDR_229
-ADDR_240
-<StmtData>
+ADDR_230
 ADDR_241
+<StmtData>
+ADDR_242
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 239
@@ -6750,14 +6753,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_241
+ADDR_242
 CompoundStmt
 <Visited Children>
-ADDR_225
+ADDR_226
 1
-ADDR_241
+ADDR_242
 <FunctionDeclData>
-ADDR_225
+ADDR_226
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 239
@@ -6791,21 +6794,21 @@ None
 0
 0
 nullptr_decl
-ADDR_225
+ADDR_226
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_225
+ADDR_226
 FunctionDecl
 <Top Level Nodes>
-ADDR_242
+ADDR_243
 <Top Level Types>
 ADDR_005
 <Visited Children>
-ADDR_243
+ADDR_244
 0
 <TagTypeData>
-ADDR_243
+ADDR_244
 RecordType
 T1
 NONE
@@ -6813,19 +6816,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_244
+None
+
+ADDR_245
 <Id to Class Map>
-ADDR_243
+ADDR_244
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_245
+ADDR_246
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_245
+ADDR_246
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 259
@@ -6852,14 +6857,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_245
+ADDR_246
 FieldDecl
 <Visited Children>
-ADDR_244
-1
 ADDR_245
+1
+ADDR_246
 <CXXRecordDeclData>
-ADDR_244
+ADDR_245
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 259
@@ -6888,21 +6893,21 @@ T1
 0
 None
 Default
-ADDR_243
+ADDR_244
 Struct
 1
 0
 0
-ADDR_244
+ADDR_245
 <Id to Class Map>
-ADDR_244
+ADDR_245
 CXXRecordDecl
 <Visited Children>
-ADDR_246
+ADDR_247
 1
-ADDR_244
+ADDR_245
 <StmtData>
-ADDR_246
+ADDR_247
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 259
@@ -6919,13 +6924,13 @@ DeclStmt
 19
 0
 <Id to Class Map>
-ADDR_246
+ADDR_247
 DeclStmt
 <Visited Children>
-ADDR_247
+ADDR_248
 0
 <TagTypeData>
-ADDR_247
+ADDR_248
 RecordType
 T2
 NONE
@@ -6933,15 +6938,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_248
+None
+
+ADDR_249
 <Id to Class Map>
-ADDR_247
+ADDR_248
 RecordType
 <Visited Children>
-ADDR_248
+ADDR_249
 0
 <CXXRecordDeclData>
-ADDR_248
+ADDR_249
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 262
@@ -6970,20 +6977,20 @@ T2
 0
 None
 Default
-ADDR_247
+ADDR_248
 Struct
 1
 0
 0
-ADDR_248
+ADDR_249
 <Id to Class Map>
-ADDR_248
+ADDR_249
 CXXRecordDecl
 <Visited Children>
-ADDR_249
+ADDR_250
 0
 <TypeData>
-ADDR_249
+ADDR_250
 MemberPointerType
 struct T2 T1::*
 NONE
@@ -6992,15 +6999,15 @@ NONE
 0
 nullptr_type
 <Id to Class Map>
-ADDR_249
+ADDR_250
 MemberPointerType
 <Top Level Types>
-ADDR_249
-<Visited Children>
 ADDR_250
+<Visited Children>
+ADDR_251
 0
 <VarDeclData>
-ADDR_250
+ADDR_251
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 262
@@ -7029,7 +7036,7 @@ p
 0
 None
 Default
-ADDR_249
+ADDR_250
 0
 None
 NONE
@@ -7040,15 +7047,15 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_250
+ADDR_251
 VarDecl
 <Visited Children>
-ADDR_251
+ADDR_252
 2
-ADDR_248
-ADDR_250
-<StmtData>
+ADDR_249
 ADDR_251
+<StmtData>
+ADDR_252
 DeclStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 262
@@ -7065,15 +7072,15 @@ DeclStmt
 18
 0
 <Id to Class Map>
-ADDR_251
+ADDR_252
 DeclStmt
 <Visited Children>
-ADDR_252
+ADDR_253
 2
-ADDR_246
-ADDR_251
-<StmtData>
+ADDR_247
 ADDR_252
+<StmtData>
+ADDR_253
 CompoundStmt
 <TEST_DIR>/ast-print-record-decl.cpp
 252
@@ -7084,14 +7091,14 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_252
+ADDR_253
 CompoundStmt
 <Visited Children>
-ADDR_242
+ADDR_243
 1
-ADDR_252
+ADDR_253
 <FunctionDeclData>
-ADDR_242
+ADDR_243
 FunctionDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 252
@@ -7125,21 +7132,21 @@ None
 0
 0
 nullptr_decl
-ADDR_242
+ADDR_243
 nullptr_decl
 0
 <Id to Class Map>
-ADDR_242
+ADDR_243
 FunctionDecl
 <Top Level Nodes>
-ADDR_253
-<Top Level Nodes>
 ADDR_254
-<Visited Children>
+<Top Level Nodes>
 ADDR_255
+<Visited Children>
+ADDR_256
 0
 <TagTypeData>
-ADDR_255
+ADDR_256
 RecordType
 DeclGroupAtFileScope
 NONE
@@ -7147,19 +7154,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_253
+None
+
+ADDR_254
 <Id to Class Map>
-ADDR_255
+ADDR_256
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_256
+ADDR_257
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_256
+ADDR_257
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 271
@@ -7186,14 +7195,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_256
+ADDR_257
 FieldDecl
 <Visited Children>
-ADDR_253
+ADDR_254
 1
-ADDR_256
+ADDR_257
 <CXXRecordDeclData>
-ADDR_253
+ADDR_254
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 271
@@ -7222,38 +7231,38 @@ DeclGroupAtFileScope
 0
 External
 Default
-ADDR_255
+ADDR_256
 Struct
 1
 0
 0
-ADDR_253
+ADDR_254
 <Id to Class Map>
-ADDR_253
+ADDR_254
 CXXRecordDecl
 <Visited Children>
-ADDR_257
+ADDR_258
 0
-<ElaboratedTypeData>
-ADDR_257
-ElaboratedType
+<TagTypeData>
+ADDR_258
+RecordType
 struct DeclGroupAtFileScope
 NONE
 0
 0
 0
-ADDR_255
+nullptr_type
 Struct
 
-ADDR_255
+ADDR_254
 <Id to Class Map>
-ADDR_257
-ElaboratedType
-<Visited Children>
 ADDR_258
+RecordType
+<Visited Children>
+ADDR_259
 0
 <PointerTypeData>
-ADDR_258
+ADDR_259
 PointerType
 struct DeclGroupAtFileScope *
 NONE
@@ -7261,17 +7270,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_257
-<Id to Class Map>
 ADDR_258
+<Id to Class Map>
+ADDR_259
 PointerType
 <Top Level Types>
-ADDR_258
+ADDR_259
 <Visited Children>
-ADDR_254
+ADDR_255
 0
 <VarDeclData>
-ADDR_254
+ADDR_255
 VarDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 271
@@ -7300,7 +7309,7 @@ DeclGroupAtFileScopePtr
 0
 External
 Default
-ADDR_258
+ADDR_259
 0
 None
 NONE
@@ -7311,15 +7320,15 @@ CINIT
 0
 1
 <Id to Class Map>
-ADDR_254
+ADDR_255
 VarDecl
 <Top Level Nodes>
-ADDR_259
-<Visited Children>
 ADDR_260
+<Visited Children>
+ADDR_261
 0
 <TagTypeData>
-ADDR_260
+ADDR_261
 RecordType
 DeclGroupInMemberList
 NONE
@@ -7327,15 +7336,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_259
-<Id to Class Map>
+None
+
 ADDR_260
+<Id to Class Map>
+ADDR_261
 RecordType
 <Visited Children>
-ADDR_261
+ADDR_262
 0
 <TagTypeData>
-ADDR_261
+ADDR_262
 RecordType
 DeclGroupInMemberList::T1
 NONE
@@ -7343,19 +7354,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_262
+None
+
+ADDR_263
 <Id to Class Map>
-ADDR_261
+ADDR_262
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_263
+ADDR_264
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_263
+ADDR_264
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 278
@@ -7382,14 +7395,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_263
+ADDR_264
 FieldDecl
 <Visited Children>
-ADDR_262
-1
 ADDR_263
+1
+ADDR_264
 <CXXRecordDeclData>
-ADDR_262
+ADDR_263
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 278
@@ -7412,42 +7425,42 @@ T1
 0
 External
 Default
-ADDR_261
+ADDR_262
 Struct
 1
 0
 0
-ADDR_262
+ADDR_263
 <Id to Class Map>
-ADDR_262
+ADDR_263
 CXXRecordDecl
 <Visited Children>
-ADDR_264
+ADDR_265
 0
-<ElaboratedTypeData>
-ADDR_264
-ElaboratedType
+<TagTypeData>
+ADDR_265
+RecordType
 struct T1
 NONE
 0
 0
 0
-ADDR_261
+nullptr_type
 Struct
 
-ADDR_261
+ADDR_263
 <Id to Class Map>
-ADDR_264
-ElaboratedType
-<Top Level Types>
-ADDR_264
-<Visited Children>
 ADDR_265
+RecordType
+<Top Level Types>
+ADDR_265
+<Visited Children>
+ADDR_266
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_265
+ADDR_266
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 278
@@ -7470,17 +7483,17 @@ t1
 1
 External
 Default
-ADDR_264
+ADDR_265
 0
 0
 <Id to Class Map>
-ADDR_265
+ADDR_266
 FieldDecl
 <Visited Children>
-ADDR_266
+ADDR_267
 0
 <TagTypeData>
-ADDR_266
+ADDR_267
 RecordType
 DeclGroupInMemberList::T2
 NONE
@@ -7488,19 +7501,21 @@ NONE
 0
 0
 nullptr_type
-ADDR_267
+None
+
+ADDR_268
 <Id to Class Map>
-ADDR_266
+ADDR_267
 RecordType
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_268
+ADDR_269
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_268
+ADDR_269
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 282
@@ -7527,14 +7542,14 @@ ADDR_006
 0
 0
 <Id to Class Map>
-ADDR_268
+ADDR_269
 FieldDecl
 <Visited Children>
-ADDR_267
-1
 ADDR_268
+1
+ADDR_269
 <CXXRecordDeclData>
-ADDR_267
+ADDR_268
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 282
@@ -7557,38 +7572,38 @@ T2
 0
 External
 Default
-ADDR_266
+ADDR_267
 Union
 1
 0
 0
-ADDR_267
+ADDR_268
 <Id to Class Map>
-ADDR_267
+ADDR_268
 CXXRecordDecl
 <Visited Children>
-ADDR_269
+ADDR_270
 0
-<ElaboratedTypeData>
-ADDR_269
-ElaboratedType
+<TagTypeData>
+ADDR_270
+RecordType
 union T2
 NONE
 0
 0
 0
-ADDR_266
+nullptr_type
 Union
 
-ADDR_266
+ADDR_268
 <Id to Class Map>
-ADDR_269
-ElaboratedType
-<Visited Children>
 ADDR_270
+RecordType
+<Visited Children>
+ADDR_271
 0
 <PointerTypeData>
-ADDR_270
+ADDR_271
 PointerType
 union T2 *
 NONE
@@ -7596,19 +7611,19 @@ NONE
 0
 0
 nullptr_type
-ADDR_269
-<Id to Class Map>
 ADDR_270
+<Id to Class Map>
+ADDR_271
 PointerType
 <Top Level Types>
-ADDR_270
-<Visited Children>
 ADDR_271
+<Visited Children>
+ADDR_272
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_271
+ADDR_272
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 282
@@ -7631,17 +7646,17 @@ t20
 1
 External
 Default
-ADDR_270
+ADDR_271
 0
 0
 <Id to Class Map>
-ADDR_271
+ADDR_272
 FieldDecl
 <Visited Children>
-ADDR_272
+ADDR_273
 0
 <ConstantArrayTypeData>
-ADDR_272
+ADDR_273
 ConstantArrayType
 union T2[2]
 NONE
@@ -7651,20 +7666,20 @@ NONE
 nullptr_type
 Normal
 0
-ADDR_269
+ADDR_270
 2
 <Id to Class Map>
-ADDR_272
+ADDR_273
 ConstantArrayType
 <Top Level Types>
-ADDR_272
-<Visited Children>
 ADDR_273
+<Visited Children>
+ADDR_274
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_273
+ADDR_274
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 282
@@ -7687,17 +7702,17 @@ t21
 1
 External
 Default
-ADDR_272
+ADDR_273
 0
 0
 <Id to Class Map>
-ADDR_273
+ADDR_274
 FieldDecl
 <Visited Children>
-ADDR_274
+ADDR_275
 0
 <TagTypeData>
-ADDR_274
+ADDR_275
 EnumType
 DeclGroupInMemberList::T3
 NONE
@@ -7705,18 +7720,20 @@ NONE
 0
 0
 nullptr_type
-ADDR_275
+None
+
+ADDR_276
 <Id to Class Map>
-ADDR_274
+ADDR_275
 EnumType
 <Top Level Types>
-ADDR_274
+ADDR_275
 <Visited Children>
-ADDR_276
+ADDR_277
 1
 nullptr_expr
 <ValueDeclData>
-ADDR_276
+ADDR_277
 EnumConstantDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 286
@@ -7737,16 +7754,16 @@ T30
 0
 External
 Default
-ADDR_274
+ADDR_275
 0
 <Id to Class Map>
-ADDR_276
+ADDR_277
 EnumConstantDecl
 <Visited Children>
-ADDR_277
+ADDR_278
 0
 <BuiltinTypeData>
-ADDR_277
+ADDR_278
 BuiltinType
 unsigned int
 NONE
@@ -7757,14 +7774,14 @@ nullptr_type
 UInt
 unsigned int
 <Id to Class Map>
-ADDR_277
+ADDR_278
 BuiltinType
 <Visited Children>
-ADDR_275
-1
 ADDR_276
+1
+ADDR_277
 <EnumDeclData>
-ADDR_275
+ADDR_276
 EnumDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 286
@@ -7787,41 +7804,41 @@ T3
 0
 External
 Default
-ADDR_274
+ADDR_275
 Enum
 1
 NO_SCOPE
-ADDR_277
+ADDR_278
 <Id to Class Map>
-ADDR_275
+ADDR_276
 EnumDecl
 <Visited Children>
-ADDR_278
+ADDR_279
 0
-<ElaboratedTypeData>
-ADDR_278
-ElaboratedType
+<TagTypeData>
+ADDR_279
+EnumType
 enum T3
 NONE
 0
 0
 0
-ADDR_274
+nullptr_type
 Enum
 
-ADDR_274
+ADDR_276
 <Id to Class Map>
-ADDR_278
-ElaboratedType
-<Top Level Types>
-ADDR_278
-<Visited Children>
 ADDR_279
+EnumType
+<Top Level Types>
+ADDR_279
+<Visited Children>
+ADDR_280
 2
 nullptr_expr
 nullptr_expr
 <FieldDeclData>
-ADDR_279
+ADDR_280
 FieldDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 286
@@ -7844,24 +7861,24 @@ t30
 1
 External
 Default
-ADDR_278
+ADDR_279
 0
 0
 <Id to Class Map>
-ADDR_279
+ADDR_280
 FieldDecl
 <Visited Children>
-ADDR_259
+ADDR_260
 7
-ADDR_262
-ADDR_265
-ADDR_267
-ADDR_271
-ADDR_273
-ADDR_275
-ADDR_279
+ADDR_263
+ADDR_266
+ADDR_268
+ADDR_272
+ADDR_274
+ADDR_276
+ADDR_280
 <CXXRecordDeclData>
-ADDR_259
+ADDR_260
 CXXRecordDecl
 <TEST_DIR>/ast-print-record-decl.cpp
 274
@@ -7890,22 +7907,22 @@ DeclGroupInMemberList
 0
 External
 Default
-ADDR_260
+ADDR_261
 Struct
 1
 0
 0
-ADDR_259
+ADDR_260
 <Id to Class Map>
-ADDR_259
+ADDR_260
 CXXRecordDecl
 <Top Level Types>
 ADDR_006
 <Visited Children>
-ADDR_280
+ADDR_281
 0
 <IntegerLiteralData>
-ADDR_280
+ADDR_281
 IntegerLiteral
 <TEST_DIR>/ast-print-record-decl.cpp
 282
@@ -7922,6 +7939,6 @@ ADDR_006
 %CLAVA_SOURCE_END%
 2
 <Id to Class Map>
-ADDR_280
+ADDR_281
 IntegerLiteral
 10 warnings generated.

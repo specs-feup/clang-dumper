@@ -34,6 +34,8 @@ const std::map<std::string, ClangAstDumper::DeclChildrenFn>
         DECL_CHILDREN_ENTRY(VarDecl, VisitVarDeclChildren),
         DECL_CHILDREN_ENTRY(ParmVarDecl, VisitVarDeclChildren),
         DECL_CHILDREN_ENTRY(TypeDecl, VisitTypeDeclChildren),
+        DECL_CHILDREN_ENTRY(UnresolvedUsingTypenameDecl,
+                            VisitTypeDeclChildren),
         DECL_CHILDREN_ENTRY(FieldDecl, VisitFieldDeclChildren),
         DECL_CHILDREN_ENTRY(ClassTemplateDecl, VisitTemplateDeclChildren),
         DECL_CHILDREN_ENTRY(FunctionTemplateDecl, VisitTemplateDeclChildren),
@@ -100,8 +102,7 @@ void ClangAstDumper::VisitTypeDeclChildren(const TypeDecl *D,
     VisitNamedDeclChildren(D, children);
 
     // Visit type
-    VisitTypeTop(D->getTypeForDecl());
-    dumpType(D->getTypeForDecl());
+    VisitTypeTop(Context->getTypeDeclType(D));
 }
 
 void ClangAstDumper::VisitTagDeclChildren(const TagDecl *D,
