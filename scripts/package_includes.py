@@ -87,7 +87,9 @@ def pack(stage, output):
     data = io.BytesIO()
     with tarfile.open(fileobj=data, mode="w") as archive:
         for path in sorted(stage.iterdir()):
-            archive.add(path, path.name)
+            # Some sources are read-only, which would make the unpacked files hard to replace.
+            archive.add(path, path.name, filter=lambda member: member.replace(
+                mode=member.mode & 0o755 | 0o644, deep=False))
     subprocess.run(["zstd", "-19", "-T0", "-qf", "-o", output], input=data.getvalue(), check=True)
     print(f"{output.name}: {output.stat().st_size:,} bytes, {data.tell():,} unpacked")
 
