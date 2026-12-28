@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Builds the LLVM/Clang libraries that the WebAssembly tool links and packs them in dist/.
-# Only needed when the LLVM or Emscripten version changes. See the README to publish the result.
+# Builds the LLVM/Clang libraries that the WebAssembly tool links; used by setup_sdk.sh:
+#   create_wasm_sdk.sh <directory>
 set -euo pipefail
 
+sdk="$(realpath "$1")"
 source "$(dirname "${BASH_SOURCE[0]}")/setup_emscripten.sh"
 
 work="${ROOT_DIR}/.deps/llvm-wasm-build"
-mkdir -p "${work}/src" "${ROOT_DIR}/dist"
+rm -rf "${work}"
+mkdir -p "${work}/src"
 source_name="llvm-project-${LLVM_RELEASE}.src"
 curl -fL --proto '=https' --retry 3 \
   "https://github.com/llvm/llvm-project/releases/download/llvmorg-${LLVM_RELEASE}/${source_name}.tar.xz" |
@@ -18,7 +20,7 @@ curl -fL --proto '=https' --retry 3 \
 # needs Ninja, and LLVM 18 misses a <cstdint> include for GCC 15.
 emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_INSTALL_PREFIX="${work}/${WASM_LLVM}" \
+  -DCMAKE_INSTALL_PREFIX="${sdk}" \
   -DCMAKE_C_FLAGS="-sSUPPORT_LONGJMP=wasm" \
   -DCMAKE_CXX_FLAGS="-sSUPPORT_LONGJMP=wasm" \
   -DCMAKE_C_FLAGS_RELEASE="-O2 -DNDEBUG" \
@@ -47,7 +49,7 @@ cmake --build "${work}/build"
 cmake --install "${work}/build"
 
 # License files of everything that ends up in the tool, for scripts/package_tool.py
-licenses="${work}/${WASM_LLVM}/share/licenses"
+licenses="${sdk}/share/licenses"
 emscripten="${EMSDK_DIR}/upstream/emscripten"
 find "${work}/src/llvm/LICENSE.TXT" "${work}/src/llvm/lib" "${emscripten}/LICENSE" "${emscripten}/system/lib" \
   -type f \( -name 'LICENSE*' -o -name 'COPYRIGHT*' \) | while read -r path; do
@@ -55,5 +57,5 @@ find "${work}/src/llvm/LICENSE.TXT" "${work}/src/llvm/lib" "${emscripten}/LICENS
 done
 
 # Unused setting with a path on this machine
-sed -i '/LLVM_DEFAULT_EXTERNAL_LIT/d' "${work}/${WASM_LLVM}/lib/cmake/llvm/LLVMConfig.cmake"
-tar -C "${work}" --owner=0 --group=0 --numeric-owner -cf - "${WASM_LLVM}" | zstd -19 -T0 -qfo "${ROOT_DIR}/dist/${WASM_LLVM}.tar.zst"
+sed -i '/LLVM_DEFAULT_EXTERNAL_LIT/d' "${sdk}/lib/cmake/llvm/LLVMConfig.cmake"
+rm -rf "${work}"

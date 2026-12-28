@@ -29,7 +29,7 @@ sudo apt install libpolly-${LLVM_VERSION}-dev libedit-dev libzstd-dev
 sudo apt install zstd
 
 # Required for Linux-hosted Windows cross builds
-sudo apt install curl dpkg lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools rsync tar zstd
+sudo apt install curl lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-tools zstd
 
 # Required for WebAssembly builds, along with Node.js 24 to run the tests
 sudo apt install curl git zstd
@@ -40,7 +40,6 @@ sudo apt install curl git zstd
 Windows builds are produced from Linux only. The Windows plugin is not built.
 
 ```sh
-scripts/setup_windows_cross_sdk.sh
 scripts/build_windows_cross.sh
 scripts/package_includes.sh windows arm64 dist/clang-dumper-windows-arm64-includes.tar.zst
 scripts/package_includes.sh windows x86_64 dist/clang-dumper-windows-x86_64-includes.tar.zst
@@ -56,28 +55,13 @@ build-win-x86_64/tool.exe
 The produced executables are statically linked against LLVM/Clang and the
 MinGW/LLVM runtime libraries. They should only import Windows system/UCRT DLLs.
 
-The MSYS2 package archives used by cross builds are pinned in
-`llvm-version.env` and retrieved from the
-[Windows builds SDKs](https://github.com/specs-feup/clang-dumper/releases/tag/windows-build-sdks)
-release. To add a new immutable SDK version, place its required archives in
-`.deps/msys2-sdk-downloads/`, update the package-version settings and
-`WINDOWS_SDK_ASSET` in `llvm-version.env`, then run:
-
-```sh
-scripts/create_windows_cross_sdk_bundle.sh
-```
-
-Copy the resulting SHA-256 into `WINDOWS_SDK_SHA256`, then publish with
-`scripts/publish_windows_cross_sdk_bundle.sh`. Existing asset names are never
-overwritten.
-
 ## WebAssembly Build
 
 ```sh
 scripts/build_wasm.sh
 ```
 
-This installs Emscripten, downloads the LLVM libraries built with it, and builds
+This installs Emscripten, gets the LLVM libraries built with it, and builds
 `build-wasm/clang-dumper.mjs` and `clang-dumper.wasm`. To test them, extract
 `clang-dumper-linux-x64-includes.tar.zst` to `test-includes` and run:
 
@@ -102,15 +86,20 @@ with `FS.mount`, as `test/run_wasm.mts` does. The code is parsed for
 [Emscripten's options](https://emscripten.org/docs/api_reference/module.html), for
 example to capture the output. If Clang crashes, `callMain` throws.
 
-The LLVM libraries are in the
-[WebAssembly build SDKs](https://github.com/specs-feup/clang-dumper/releases/tag/wasm-build-sdks)
-release. After changing `LLVM_RELEASE` or `EMSCRIPTEN_VERSION` in `llvm-version.env`,
-build and publish new ones:
+## Cross-Build SDKs
 
-```sh
-scripts/create_wasm_llvm_bundle.sh
-gh release upload wasm-build-sdks dist/llvm-*-emscripten-*.tar.zst
-```
+The Windows and WebAssembly builds link LLVM libraries for their target. The build scripts get
+them with `scripts/setup_sdk.sh`, from the
+[build SDKs](https://github.com/specs-feup/clang-dumper/releases/tag/build-sdks) release.
+
+To update an SDK, change its versions in `llvm-version.env` and open a pull request from a branch
+of this repository. CI creates and publishes the new SDK before the builds. The Windows ones take
+minutes and the WebAssembly one about an hour, because it compiles LLVM. To try it first, run the
+build script: it creates the SDK locally, which for WebAssembly also needs `ninja-build` and
+`xz-utils`.
+
+Never delete an SDK from the release. MSYS2 removes old packages, so a Windows SDK cannot be
+created again later.
 
 ## Include Packages
 
