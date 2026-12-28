@@ -7,6 +7,10 @@
 #include "llvm/Support/Signals.h"
 #include "llvm/Support/TargetSelect.h"
 
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 
 // Globally defined, or parser might not catch it
 static llvm::cl::OptionCategory MyToolCategory("my-tool options");
@@ -18,6 +22,13 @@ static llvm::cl::opt<int> UserSystemHeaderThresholdOption(
 int main(int argc, const char *argv[]) {
 
   llvm::InitLLVM X(argc, argv);
+
+#ifdef _WIN32
+  // The dump is written to stderr, which Windows opens in text mode: it adds a
+  // "\r" before each "\n". Source text copied from a file with "\r\n" line
+  // breaks would then have "\r\r\n", which readers take as two line breaks.
+  _setmode(_fileno(stderr), _O_BINARY);
+#endif
 
   // MS-style inline assembly needs the native target's MC layer and asm parser,
   // or it fails with "(no targets are registered)". Nothing else registers them.
