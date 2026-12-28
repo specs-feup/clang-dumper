@@ -8,29 +8,16 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
-import time
 from pathlib import Path
 
-# Zig 0.16.0
-ZIG_REPOSITORY = "https://codeberg.org/ziglang/zig"
-ZIG_COMMIT = "24fdd5b7a4c1c8b5deb5b56756b9dbc8e08c86a8"
-ZIG_DARWIN_HEADERS = "lib/libc/include/any-darwin-any"
-# Apple headers in that directory that are not packaged: they have no open source license
+# Homebrew package with the Darwin headers, also installed in .github/workflows/build.yml
+ZIG_PACKAGE = "zig@0.16"
+# Apple headers in it that we leave out: they have no open source license
 EXCLUDED_DARWIN_HEADERS = ("launch.h", "simd", "xpc")
 
 
 def output(*args):
     return subprocess.check_output(args, text=True).strip()
-
-
-def run_with_retries(command):
-    """Run a command that uses the network, trying again if the server has a temporary failure."""
-    for delay in (10, 30, 60):
-        if subprocess.run(command).returncode == 0:
-            return
-        print(f"Trying again in {delay} seconds", flush=True)
-        time.sleep(delay)
-    subprocess.run(command, check=True)
 
 
 def include_flags(root):
@@ -135,29 +122,19 @@ def linux(stage, version):
 
 def macos(stage):
     llvm = Path(os.environ["LLVM_PREFIX"])
-    libomp = Path(os.environ["LIBOMP_PREFIX"])
+    libomp, zig = (Path(output("brew", "--prefix", package)) for package in ("libomp", ZIG_PACKAGE))
     resources = Path(output(llvm / "bin/clang", "-print-resource-dir"))
     shutil.copytree(llvm / "include/c++/v1", stage / "libcxx")
     shutil.copytree(resources / "include", stage / "clang")
     shutil.copytree(libomp / "include", stage / "include")
     # Apple's SDK cannot be redistributed. Zig publishes the headers of its open source parts.
-    with tempfile.TemporaryDirectory() as directory:
-        zig = Path(directory)
-        git = ["git", "-C", zig]
-        subprocess.run(["git", "init", "-q", zig], check=True)
-        subprocess.run([*git, "sparse-checkout", "set", ZIG_DARWIN_HEADERS], check=True)
-        # The checkout downloads the headers that the filter left out of the fetch.
-        run_with_retries([*git, "fetch", "-q", "--depth=1", "--filter=blob:none", ZIG_REPOSITORY, ZIG_COMMIT])
-        run_with_retries([*git, "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"])
-        shutil.copytree(zig / ZIG_DARWIN_HEADERS, stage / "sdk",
-                        ignore=shutil.ignore_patterns(*EXCLUDED_DARWIN_HEADERS))
-        licenses = stage / "licenses"
-        licenses.mkdir()
-        shutil.copyfile(zig / "LICENSE", licenses / "zig")
-    (licenses / "common-licenses").mkdir()
-    shutil.copyfile(Path(__file__).parent.parent / "licenses/APSL-2.0.txt", licenses / "common-licenses/APSL-2.0.txt")
-    shutil.copyfile(llvm / "LICENSE.TXT", licenses / "llvm")
-    shutil.copyfile(libomp / "LICENSE.TXT", licenses / "libomp")
+    shutil.copytree(zig / "lib/zig/libc/include/any-darwin-any", stage / "sdk",
+                    ignore=shutil.ignore_patterns(*EXCLUDED_DARWIN_HEADERS))
+    # The Darwin headers refer to the APSL, but Zig does not include its text.
+    (stage / "licenses/common-licenses").mkdir(parents=True)
+    shutil.copy("licenses/APSL-2.0.txt", stage / "licenses/common-licenses")
+    for name, path in {"llvm": llvm / "LICENSE.TXT", "libomp": libomp / "LICENSE.TXT", "zig": zig / "LICENSE"}.items():
+        shutil.copyfile(path, stage / "licenses" / name)
     names = {
         llvm / "include/c++/v1": "libcxx",
         resources / "include": "clang",
