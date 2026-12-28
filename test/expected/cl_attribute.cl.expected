@@ -45,21 +45,21 @@ ADDR_002
 0
 <AttributeData>
 ADDR_002
-OpenCLKernelAttr
+DeviceKernelAttr
 <TEST_DIR>/cl_attribute.cl
 1
 1
 <end>
 0
 0
-OpenCLKernel
+DeviceKernel
 0
 0
 0
 0
 <Id to Class Map>
 ADDR_002
-OpenCLKernelAttr
+DeviceKernelAttr
 <Top Level Attributes>
 ADDR_002
 <Visited Children>
@@ -156,7 +156,7 @@ ADDR_008
 <FunctionProtoTypeData>
 ADDR_008
 FunctionProtoType
-void (__global float *__private)
+void (__global float *__private) __attribute__((device_kernel))
 NONE
 0
 0
@@ -169,7 +169,7 @@ nullptr_type
 0
 0
 0
-OpenCLKernel
+DeviceKernel
 ADDR_003
 1
 1
@@ -251,10 +251,10 @@ ADDR_011
 ADDR_011
 TypedefDecl
 <CLANG_INCLUDE>/opencl-c-base.h
-143
+144
 1
 <CLANG_INCLUDE>/opencl-c-base.h
-143
+144
 23
 0
 1

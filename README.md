@@ -19,6 +19,9 @@ Linux.
 ```sh
 source llvm-version.env
 
+# Ubuntu 24.04 does not have this LLVM version
+scripts/add_llvm_apt_repository.sh
+
 # Required for all targets
 sudo apt install python3 clang-${LLVM_VERSION} libclang-${LLVM_VERSION}-dev llvm-${LLVM_VERSION}-dev zlib1g-dev libxml2-dev
 

@@ -254,6 +254,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "variadic-promotion.c": T(),
     "variadic.c": T(requires={"x86"}),
     "while.cpp": T(),
+    "written_types.cpp": T(validate_node_closure=True),
 }
 
 # Placeholders for normalized paths

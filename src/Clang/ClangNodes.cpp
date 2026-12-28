@@ -340,14 +340,6 @@ const std::string clava::getSource(ASTContext *Context,
     return buildSourceText(sm, sourceRange) + "\n%CLAVA_SOURCE_END%";
 }
 
-std::string clava::removeRepeatedTemplate(std::string code) {
-    static constexpr llvm::StringLiteral REPEATED = "template template ";
-    for (size_t pos; (pos = code.find(REPEATED)) != std::string::npos;) {
-        code.erase(pos, REPEATED.size() / 2);
-    }
-    return code;
-}
-
 void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
 
     // Dump qualifier
@@ -355,7 +347,7 @@ void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
         std::string qualifierStr;
         llvm::raw_string_ostream qualifierStream(qualifierStr);
         qualifier->print(qualifierStream, Context->getPrintingPolicy());
-        clava::dump(clava::removeRepeatedTemplate(qualifierStream.str()));
+        clava::dump(qualifierStream.str());
     } else {
         clava::dump("");
     }
@@ -374,9 +366,6 @@ void clava::dump(NestedNameSpecifier *qualifier, int id) {
         clava::dump(getId(qualifier->getAsNamespaceAlias(), id));
         break;
     case clang::NestedNameSpecifier::TypeSpec:
-        clava::dump(getId(qualifier->getAsType(), id));
-        break;
-    case clang::NestedNameSpecifier::TypeSpecWithTemplate:
         clava::dump(getId(qualifier->getAsType(), id));
         break;
     case clang::NestedNameSpecifier::Global:
@@ -427,8 +416,7 @@ void clava::dump(const TemplateArgument &templateArg, int id,
         break;
     case TemplateArgument::ArgKind::TemplateExpansion:
         clava::dump(
-            std::optional<unsigned>(templateArg.getNumTemplateExpansions())
-                .has_value()
+            templateArg.getNumTemplateExpansions()
                 ? std::to_string(*templateArg.getNumTemplateExpansions())
                 : "");
         clava::dump(templateArg.getAsTemplateOrTemplatePattern(), id,
@@ -489,14 +477,12 @@ void clava::dump(const TemplateName &writtenName, int id,
         // qualifier and the identifier spelling (or overloaded operator).
         clava::dump(templateName.getAsDependentTemplateName()->getQualifier(),
                     Context);
-        if (templateName.getAsDependentTemplateName()->isIdentifier()) {
-            clava::dump(templateName.getAsDependentTemplateName()
-                            ->getIdentifier()
-                            ->getName());
+        if (const auto name =
+                templateName.getAsDependentTemplateName()->getName();
+            const IdentifierInfo *identifier = name.getIdentifier()) {
+            clava::dump(identifier->getName());
         } else {
-            clava::dump(
-                clang::getOperatorSpelling(
-                    templateName.getAsDependentTemplateName()->getOperator()));
+            clava::dump(clang::getOperatorSpelling(name.getOperator()));
         }
         break;
     default:
