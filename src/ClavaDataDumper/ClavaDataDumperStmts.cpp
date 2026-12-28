@@ -264,9 +264,8 @@ void clava::ClavaDataDumper::DumpInitListExprData(const InitListExpr *E) {
 
     clava::dump(clava::getId(E->getArrayFiller(), id));
 
-    clava::dump(const_cast<InitListExpr *>(E)
-                    ->isExplicit());       // isExplicit() could be const
-    clava::dump(E->isStringLiteralInit()); // isExplicit() could be const
+    clava::dump(E->isExplicit());
+    clava::dump(E->isStringLiteralInit());
     clava::dump(clava::getId(E->getSyntacticForm(), id));
     clava::dump(clava::getId(E->getSemanticForm(), id));
 }
