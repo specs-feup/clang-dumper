@@ -332,10 +332,31 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # Creates and publishes the SDKs that the build-sdks release does not have yet. Pull requests from
+  # forks have a read-only token, so they can only use existing ones.
+  sdks:
+    name: SDK ${{ matrix.sdk }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [windows-arm64, windows-x86_64, wasm]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Publish SDK if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/setup_sdk.sh ${{ matrix.sdk }} --publish
+
   windows-cross:
     name: Windows ${{ matrix.arch }}
     needs:
       - generate-enums
+      - sdks
     runs-on: ubuntu-24.04
     env:
       LLVM_VERSION: ${{ needs.generate-enums.outputs.llvm-version }}
@@ -370,14 +391,9 @@ jobs:
             llvm-${LLVM_VERSION} \
             llvm-${LLVM_VERSION}-tools \
             curl \
-            dpkg \
             python3 \
-            rsync \
             tar \
             zstd
-
-      - name: Setup Windows cross SDKs
-        run: scripts/setup_windows_cross_sdk.sh ${{ matrix.arch }}
 
       - name: Build Windows tool
         run: |
@@ -497,6 +513,7 @@ jobs:
     needs:
       - generate-enums
       - linux
+      - sdks
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout

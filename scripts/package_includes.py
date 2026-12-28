@@ -145,8 +145,7 @@ def macos(stage):
 
 
 def windows(stage, arch, version, compiler):
-    repo = "clangarm64" if arch == "arm64" else "clang64"
-    sdk = Path(f".deps/msys2-{repo}-{version}") / repo
+    sdk = Path(".deps/windows-arm64-sdk/clangarm64" if arch == "arm64" else ".deps/windows-x86_64-sdk/clang64")
     headers = sdk / "include"
     files = [sdk.parent / name for name in (sdk.parent / "runtime-headers.txt").read_text().splitlines()]
     copy_files(files, headers, stage / "mingw")

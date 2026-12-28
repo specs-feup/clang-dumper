@@ -34,7 +34,7 @@ build_target() {
     -DCROSS_PREFIX="${cross_prefix}" \
     -DMINGW_SYSROOT="${sdk_root}" \
     -DLLVM_WINDOWS_ROOT="${sdk_root}" \
-    -DHOST_LLD_DIR="${ROOT_DIR}/.deps/host-tools/bin" \
+    -DHOST_LLD_DIR="/usr/lib/llvm-${CLANG_VERSION}/bin" \
     -DCLANG_VERSION="${CLANG_VERSION}" \
     -DSKIP_ENUM_GENERATION="${SKIP_ENUM_GENERATION}" \
     -DCLANG_ENUMS_HOST_CLANG="${HOST_CLANGXX}"
@@ -47,12 +47,13 @@ if [[ $# -eq 0 ]]; then
 fi
 
 for target in "$@"; do
+  "${ROOT_DIR}/scripts/setup_sdk.sh" "windows-${target}"
   case "${target}" in
     arm64)
-      build_target build-win-arm64 aarch64-w64-mingw32 "${ROOT_DIR}/.deps/msys2-clangarm64-${CLANG_VERSION}/clangarm64"
+      build_target build-win-arm64 aarch64-w64-mingw32 "${ROOT_DIR}/.deps/windows-arm64-sdk/clangarm64"
       ;;
     x86_64)
-      build_target build-win-x86_64 x86_64-w64-mingw32 "${ROOT_DIR}/.deps/msys2-clang64-${CLANG_VERSION}/clang64"
+      build_target build-win-x86_64 x86_64-w64-mingw32 "${ROOT_DIR}/.deps/windows-x86_64-sdk/clang64"
       ;;
     *)
       echo "Unknown Windows target: ${target}" >&2

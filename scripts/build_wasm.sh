@@ -4,13 +4,8 @@ set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/setup_emscripten.sh"
 
-llvm="${ROOT_DIR}/.deps/${WASM_LLVM}"
-if [[ ! -d "${llvm}" ]]; then
-  bundle="${ROOT_DIR}/.deps/${WASM_LLVM}.tar.zst"
-  curl -fL --proto '=https' --retry 3 -o "${bundle}" \
-    "https://github.com/specs-feup/clang-dumper/releases/download/wasm-build-sdks/${WASM_LLVM}.tar.zst"
-  tar -I zstd -xf "${bundle}" -C "${ROOT_DIR}/.deps"
-fi
+"${ROOT_DIR}/scripts/setup_sdk.sh" wasm
+llvm="${ROOT_DIR}/.deps/wasm-sdk"
 
 emcmake cmake -S "${ROOT_DIR}" -B "${ROOT_DIR}/build-wasm" \
   -DCMAKE_BUILD_TYPE=Release \
