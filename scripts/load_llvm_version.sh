@@ -16,7 +16,6 @@ load_llvm_version() {
   : "${LLVM_RELEASE:?LLVM_RELEASE is required in ${manifest}}"
   : "${MSYS2_LLVM_PACKAGE_RELEASE:?MSYS2_LLVM_PACKAGE_RELEASE is required in ${manifest}}"
   : "${MSYS2_MINGW_PACKAGE_RELEASE:?MSYS2_MINGW_PACKAGE_RELEASE is required in ${manifest}}"
-  : "${MSYS2_OPENMP_RELEASE:?MSYS2_OPENMP_RELEASE is required in ${manifest}}"
   : "${MSYS2_ZLIB_NG_RELEASE:?MSYS2_ZLIB_NG_RELEASE is required in ${manifest}}"
   : "${MSYS2_ZSTD_RELEASE:?MSYS2_ZSTD_RELEASE is required in ${manifest}}"
   : "${EMSCRIPTEN_VERSION:?EMSCRIPTEN_VERSION is required in ${manifest}}"

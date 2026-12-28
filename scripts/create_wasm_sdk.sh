@@ -18,6 +18,7 @@ curl -fL --proto '=https' --retry 3 \
 # LLVM uses setjmp, which needs the same mechanism as the dumper's -fwasm-exceptions.
 # LLVM also builds native table generators: Make builds them twice at once and fails, so this
 # needs Ninja.
+# libclang-cpp.so is not used, and LLVM 20 links it with an option that Emscripten does not have.
 emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="${sdk}" \
@@ -41,6 +42,7 @@ emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DLLVM_BUILD_TOOLS=OFF \
   -DCLANG_INCLUDE_TESTS=OFF \
   -DCLANG_BUILD_TOOLS=OFF \
+  -DCLANG_TOOL_CLANG_SHLIB_BUILD=OFF \
   -DCLANG_ENABLE_STATIC_ANALYZER=OFF \
   -DCLANG_ENABLE_ARCMT=OFF
 cmake --build "${work}/build"

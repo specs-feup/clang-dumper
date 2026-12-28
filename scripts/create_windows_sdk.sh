@@ -15,16 +15,15 @@ case "$1" in
 esac
 
 packages=()
-for package in llvm llvm-libs clang clang-libs clang-tools-extra compiler-rt libc++ libunwind lld; do
+for package in llvm llvm-libs llvm-tools clang clang-libs clang-tools-extra compiler-rt libc++ libunwind lld llvm-openmp; do
   packages+=("${package}-${LLVM_RELEASE}-${MSYS2_LLVM_PACKAGE_RELEASE}")
 done
-for package in headers-git crt-git winpthreads-git; do
+for package in headers crt winpthreads; do
   packages+=("${package}-${MSYS2_MINGW_PACKAGE_RELEASE}")
 done
 packages+=(
   "zlib-ng-compat-${MSYS2_ZLIB_NG_RELEASE}"
   "zstd-${MSYS2_ZSTD_RELEASE}"
-  "llvm-openmp-${MSYS2_OPENMP_RELEASE}"
 )
 
 if [[ "$2" == --list ]]; then
@@ -44,7 +43,7 @@ for package in "${packages[@]}"; do
   fi
   # scripts/package_includes.py packages the headers of these
   case "${package}" in
-    headers-git-* | crt-git-* | winpthreads-git-* | libc++-* | llvm-openmp-*)
+    headers-* | crt-* | winpthreads-* | libc++-* | llvm-openmp-*)
       tar -I zstd -xvf "${file}" -C "$2" >> "$2/runtime-headers.txt" ;;
     *) tar -I zstd -xf "${file}" -C "$2" ;;
   esac

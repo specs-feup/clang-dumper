@@ -51,6 +51,13 @@ int main(int argc, const char *argv[]) {
   clang::tooling::ClangTool Tool((*OptionsParser).getCompilations(),
                                  (*OptionsParser).getSourcePathList());
   Tool.appendArgumentsAdjuster(clava::getResourceDirFallbackAdjuster());
+#ifdef __EMSCRIPTEN__
+  // Emscripten's stderr always claims to be a terminal, so Clang would color
+  // its diagnostics and break their lines
+  Tool.appendArgumentsAdjuster(clang::tooling::getInsertArgumentAdjuster(
+      {"-fno-color-diagnostics", "-fmessage-length=0"},
+      clang::tooling::ArgumentInsertPosition::BEGIN));
+#endif
 
   DumpResources::init(UserIdOption.getValue(),
                       UserSystemHeaderThresholdOption.getValue());
