@@ -109,7 +109,7 @@ jobs:
         run: scripts/package_includes.sh linux ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
       - name: Extract includes for tests
-        run: python3 scripts/archives.py "dist/${{ matrix.include-package }}" test-includes
+        run: mkdir test-includes && zstd -dc "dist/${{ matrix.include-package }}" | tar -xC test-includes
 
       - name: Test tool
         id: test_tool
@@ -158,14 +158,15 @@ jobs:
 
       - name: Package binaries
         run: |
-          python3 scripts/package_tool.py build/tool build dist/clang-dumper-linux-${{ matrix.arch }}.tar.zst
+          python3 scripts/package_tool.py linux build/tool dist/clang-dumper-linux-${{ matrix.arch }}.tar.zst
           tar -C build -cf - libplugin.so | zstd -19 -qo dist/clang-dumper-linux-${{ matrix.arch }}-plugin.tar.zst
 
       - &check-relocated-tool
         name: Check relocated tool finds installed Clang headers
         run: |
           package="${{ matrix.include-package }}"
-          python3 scripts/archives.py "dist/${package/-includes/}" relocated
+          mkdir relocated
+          zstd -dc "dist/${package/-includes/}" | tar -xC relocated
           cd relocated
           clang="clang-${LLVM_VERSION}"
           if [[ "$RUNNER_OS" == macOS ]]; then clang="$LLVM_PREFIX/bin/clang"; fi
@@ -251,7 +252,7 @@ jobs:
         run: scripts/package_includes.sh macos ${{ matrix.arch }} dist/${{ matrix.include-package }}
 
       - name: Extract includes for tests
-        run: python3 scripts/archives.py "dist/${{ matrix.include-package }}" test-includes
+        run: mkdir test-includes && zstd -dc "dist/${{ matrix.include-package }}" | tar -xC test-includes
 
       - name: Test tool
         id: test_tool
@@ -284,7 +285,7 @@ jobs:
 
       - name: Package binaries
         run: |
-          python3 scripts/package_tool.py build/tool build dist/clang-dumper-macos-${{ matrix.arch }}.tar.zst
+          python3 scripts/package_tool.py macos build/tool dist/clang-dumper-macos-${{ matrix.arch }}.tar.zst
           tar -C build -cf - libplugin.so | zstd -19 -qo dist/clang-dumper-macos-${{ matrix.arch }}-plugin.tar.zst
 
       - *check-relocated-tool
@@ -396,7 +397,7 @@ jobs:
           fi
 
       - name: Package Windows tool
-        run: python3 scripts/package_tool.py ${{ matrix.build-dir }}/tool.exe ${{ matrix.build-dir }} dist/${{ matrix.output }}
+        run: python3 scripts/package_tool.py windows ${{ matrix.build-dir }}/tool.exe dist/${{ matrix.output }}
 
       - name: Package Windows includes
         run: scripts/package_includes.sh windows ${{ matrix.arch }} dist/${{ matrix.include-package }}
@@ -506,17 +507,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Download executables
+      - name: Download packages
         uses: actions/download-artifact@v8
         with:
-          pattern: "*-tool"
-          path: archives/
-          merge-multiple: true
-
-      - name: Download include packages
-        uses: actions/download-artifact@v8
-        with:
-          pattern: "*-includes"
+          pattern: "*-{tool,includes}"
           path: archives/
           merge-multiple: true
 
@@ -524,11 +518,19 @@ jobs:
       - name: Update pull request comment
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          RUN_ID: ${{ github.run_id }}
-        run: python3 scripts/pr_report.py archives
+        run: |
+          # Continue without a comparison if the latest release has no such files.
+          gh release download --pattern '*.tar.zst' --dir latest || mkdir -p latest
+          status=0
+          python3 scripts/release_report.py latest archives > report.md || status=$?
+          cat report.md
+          # The run of an older commit must not replace the report of a newer one.
+          if [[ "$(gh pr view "$PR" --json headRefOid --jq .headRefOid)" == "$HEAD_SHA" ]]; then
+            gh pr comment "$PR" --edit-last --create-if-none --body-file report.md
+          fi
+          exit "$status"
 
   release:
     name: Release
@@ -583,7 +585,12 @@ jobs:
 
       # The packages come from apt and Homebrew, so they can change after the pull request was checked.
       - name: Check licenses
-        run: python3 scripts/licenses.py release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Continue without a comparison if the latest release has no such files.
+          gh release download --pattern '*.tar.zst' --dir latest || mkdir -p latest
+          python3 scripts/release_report.py latest release-assets
 
       - name: Generate release manifest
         env:

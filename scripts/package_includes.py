@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Stage target headers in search order, keeping the build SDK separate."""
 import argparse
+import io
 import json
 import os
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import time
 from pathlib import Path
-
-from archives import write
-from licenses import detect
 
 # Zig 0.16.0
 ZIG_REPOSITORY = "https://codeberg.org/ziglang/zig"
@@ -66,23 +65,33 @@ def search_dirs(clang, language):
 
 
 def entrypoints(clang, names):
-    """Return the packaged directories as [flag, name] pairs that reproduce Clang's default search.
+    """Return [flag, name] pairs that reproduce Clang's default search in a package.
 
-    names maps each packaged directory that Clang searches to its name in the package.
-    -cxx-isystem hides the C++ only directories from C. -idirafter keeps the others behind
-    them, and all of them behind the user's -isystem directories.
+    names maps each packaged directory to its name in the package. -cxx-isystem hides the C++
+    directories from C. -idirafter keeps the others behind them and the user's directories.
     """
+    names = {path.resolve(): name for path, name in names.items()}
     c_dirs = search_dirs(clang, "c")
-    dirs = search_dirs(clang, "c++")
-    shared = [path for path in dirs if path in c_dirs]
-    if shared != c_dirs or dirs[-len(shared):] != shared:
-        raise ValueError(f"Clang does not search the C++ directories before the C ones: {dirs}, {c_dirs}")
-    if missing := names.keys() - dirs:
-        raise ValueError(f"Clang does not search these packaged directories: {missing}")
-    for path in dirs:
-        if path not in names:
+    entries = []
+    for path in search_dirs(clang, "c++"):
+        if path in names:
+            entries.append(["-idirafter" if path in c_dirs else "-cxx-isystem", names[path]])
+        else:
             print(f"Searched by Clang but not packaged: {path}")
-    return [["-idirafter" if path in shared else "-cxx-isystem", names[path]] for path in dirs if path in names]
+    return entries
+
+
+def pack(stage, output):
+    """Pack the contents of a directory into a .tar.zst archive."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    data = io.BytesIO()
+    with tarfile.open(fileobj=data, mode="w") as archive:
+        for path in sorted(stage.iterdir()):
+            # Some sources are read-only, which would make the unpacked files hard to replace.
+            archive.add(path, path.name, filter=lambda member: member.replace(
+                mode=member.mode & 0o755 | 0o644, deep=False))
+    subprocess.run(["zstd", "-19", "-T0", "-qf", "-o", output], input=data.getvalue(), check=True)
+    print(f"{output.name}: {output.stat().st_size:,} bytes, {data.tell():,} unpacked")
 
 
 def copy_files(paths, root, dest):
@@ -140,24 +149,11 @@ def macos(stage):
         # The checkout downloads the headers that the filter left out of the fetch.
         run_with_retries([*git, "fetch", "-q", "--depth=1", "--filter=blob:none", ZIG_REPOSITORY, ZIG_COMMIT])
         run_with_retries([*git, "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD"])
-        shutil.copytree(zig / ZIG_DARWIN_HEADERS, stage / "sdk")
+        shutil.copytree(zig / ZIG_DARWIN_HEADERS, stage / "sdk",
+                        ignore=shutil.ignore_patterns(*EXCLUDED_DARWIN_HEADERS))
         licenses = stage / "licenses"
         licenses.mkdir()
         shutil.copyfile(zig / "LICENSE", licenses / "zig")
-    # These headers come without per package licenses, so list the licenses that each one mentions.
-    # scripts/pr_report.py reports changes to the list.
-    sdk = stage / "sdk"
-    notices = []
-    for path in filter(Path.is_file, sdk.rglob("*")):
-        name = path.relative_to(sdk)
-        action = "excluded" if name.parts[0] in EXCLUDED_DARWIN_HEADERS else "packaged"
-        text = path.read_text(encoding="utf-8", errors="replace")
-        notices.append((", ".join(detect(text)), action, name.as_posix()))
-    (licenses / "darwin-headers.txt").write_text("".join(f"{': '.join(notice)}\n" for notice in sorted(notices)),
-                                                 encoding="utf-8")
-    for name in EXCLUDED_DARWIN_HEADERS:
-        path = sdk / name
-        shutil.rmtree(path) if path.is_dir() else path.unlink()
     (licenses / "common-licenses").mkdir()
     shutil.copyfile(Path(__file__).parent.parent / "licenses/APSL-2.0.txt", licenses / "common-licenses/APSL-2.0.txt")
     shutil.copyfile(llvm / "LICENSE.TXT", licenses / "llvm")
@@ -168,8 +164,7 @@ def macos(stage):
         Path(os.environ["SDKROOT"]) / "usr/include": "sdk",
     }
     # Clang does not search Homebrew's libomp by default.
-    return [*entrypoints([llvm / "bin/clang++"], {path.resolve(): name for path, name in names.items()}),
-            ["-idirafter", "include"]]
+    return [*entrypoints([llvm / "bin/clang++"], names), ["-idirafter", "include"]]
 
 
 def windows(stage, arch, version, compiler):
@@ -184,8 +179,7 @@ def windows(stage, arch, version, compiler):
     resources = sdk / "lib/clang" / version
     shutil.copytree(resources / "include", stage / "clang")
     names = {headers / "c++/v1": "mingw/c++/v1", resources / "include": "clang", headers: "mingw"}
-    return entrypoints([*compiler, f"--sysroot={sdk}", "-stdlib=libc++", "-resource-dir", resources],
-                       {path.resolve(): name for path, name in names.items()})
+    return entrypoints([*compiler, f"--sysroot={sdk}", "-stdlib=libc++", "-resource-dir", resources], names)
 
 
 def main():
@@ -224,9 +218,7 @@ def package(args, stage):
     source = "".join(f"#include <{header}>\n" for header in ["thread", "omp.h", *native])
     subprocess.run([*compiler, "-nostdinc", *flags, "-std=c++17", "-fsyntax-only", "-x", "c++", "-"],
                    input=source, text=True, check=True)
-    unpacked = sum(path.stat().st_size for path in stage.rglob("*") if path.is_file())
-    write(stage, args.output)
-    print(f"{args.output.name}: {args.output.stat().st_size:,} bytes, {unpacked:,} unpacked")
+    pack(stage, args.output)
 
 
 if __name__ == "__main__":

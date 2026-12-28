@@ -472,7 +472,7 @@ else()
             # Keep static libstdc++/libgcc flags. Full static system
             # linking is not generally available on glibc-based distros.
             target_link_options(tool PRIVATE -static-libstdc++ -static-libgcc -Wl,--gc-sections)
-            # scripts/collect_licenses.py reads which libraries were linked from here. Newer CMake
+            # scripts/package_tool.py reads which libraries were linked from here. Newer CMake
             # versions pass their own --dependency-file, which would replace this one.
             set(CMAKE_LINK_DEPENDS_USE_LINKER FALSE)
             target_link_options(tool PRIVATE "-Wl,--dependency-file=${CMAKE_BINARY_DIR}/tool.d")

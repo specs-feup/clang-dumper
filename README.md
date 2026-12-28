@@ -93,7 +93,7 @@ The `licenses` directory in each archive holds the license files of
 the packages that provide the headers.
 macOS uses the open source Darwin headers that Zig publishes, at the commit pinned in
 `scripts/package_includes.py`, without `launch.h`, `simd` and `xpc`, which have no open
-source license. `licenses/darwin-headers.txt` lists the license notice of every header.
+source license.
 Apple's frameworks cannot be redistributed; code that uses them needs an installed SDK.
 Set `LLVM_PREFIX`, `LIBOMP_PREFIX` and `SDKROOT` as in CI. The SDK only provides the search order.
 
@@ -125,7 +125,7 @@ the libraries that were linked into it, and fails if one has none.
 
 ## License Checks
 
-`scripts/licenses.py` decides whether we may ship the licenses in the archives:
+`scripts/release_report.py` checks whether we may ship the licenses in the archives:
 
 - Header packages may contain any open source license.
 - Executables may contain permissive licenses. Others need a reviewed entry in
