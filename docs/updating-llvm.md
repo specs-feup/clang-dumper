@@ -7,8 +7,9 @@ The dumper supports one LLVM major version at a time, set in `llvm-version.env`.
 
 Change `llvm-version.env`:
 
-- `LLVM_VERSION` is the major version. Linux (apt) and macOS (Homebrew) use whichever minor
-  release their package has, so they can differ from the other platforms.
+- `LLVM_VERSION` is the major version. Linux and macOS (Homebrew) use whichever minor release their
+  package has, so they can differ from the other platforms. Linux uses
+  [LLVM's apt repository](https://apt.llvm.org), because Ubuntu does not have every version.
 - `LLVM_RELEASE` is the full version, for Windows and WebAssembly.
 - The `MSYS2_*` values are package versions in <https://repo.msys2.org/mingw/clang64/>. Every
   package must exist there and in `clangarm64`.
@@ -110,11 +111,6 @@ python3 test/replay_outputs.py --raw-output-dir raw/macos-arm64/tool --failure-o
 
 ## 5. Known changes in later versions
 
-- **Clang 21** prints `template` correctly
-  ([llvm-project#133610](https://github.com/llvm/llvm-project/pull/133610)), so
-  `removeRepeatedTemplate()` can go. The same change removes
-  `NestedNameSpecifier::TypeSpecWithTemplate`, which `ClangNodes.cpp` and
-  `ChildrenVisitorExtras.cpp` use.
 - **Clang 22** removes `ElaboratedType`
   ([llvm-project#147835](https://github.com/llvm/llvm-project/pull/147835)). Clava depends on that
   node, so plan this update together with Clava.

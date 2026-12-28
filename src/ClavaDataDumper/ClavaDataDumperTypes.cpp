@@ -68,8 +68,8 @@ void clava::ClavaDataDumper::DumpTypeData(const Type *T) {
  */
 void clava::ClavaDataDumper::DumpTypeData(const Type *T,
                                           Qualifiers &qualifiers) {
-  clava::dump(clava::removeRepeatedTemplate(
-      QualType::getAsString(T, qualifiers, Context->getPrintingPolicy())));
+  clava::dump(
+      QualType::getAsString(T, qualifiers, Context->getPrintingPolicy()));
 
   if (T->isDependentType()) {
     clava::dump("DEPENDENT");
@@ -391,8 +391,8 @@ void clava::ClavaDataDumper::DumpPackExpansionTypeData(
   // Hierarchy
   DumpTypeData(T);
 
-  if (T->getNumExpansions().has_value()) {
-    clava::dump(T->getNumExpansions().value());
+  if (T->getNumExpansions()) {
+    clava::dump(*T->getNumExpansions());
   } else {
     clava::dump(0);
   }

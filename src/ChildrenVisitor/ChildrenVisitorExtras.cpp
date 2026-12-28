@@ -23,9 +23,6 @@ void ClangAstDumper::VisitNestedNameSpecifierChildren(
     case clang::NestedNameSpecifier::TypeSpec:
         VisitTypeTop(qualifier->getAsType());
         break;
-    case clang::NestedNameSpecifier::TypeSpecWithTemplate:
-        VisitTypeTop(qualifier->getAsType());
-        break;
     case clang::NestedNameSpecifier::Global:
         break;
     case clang::NestedNameSpecifier::Super:

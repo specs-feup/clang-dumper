@@ -49,21 +49,21 @@ ADDR_002
 0
 <AttributeData>
 ADDR_002
-OpenCLKernelAttr
+DeviceKernelAttr
 <TEST_DIR>/builtin_types.cl
 3
 1
 <end>
 0
 0
-OpenCLKernel
+DeviceKernel
 0
 0
 0
 0
 <Id to Class Map>
 ADDR_002
-OpenCLKernelAttr
+DeviceKernelAttr
 <Top Level Attributes>
 ADDR_002
 <Visited Children>
@@ -89,7 +89,7 @@ ADDR_004
 <FunctionProtoTypeData>
 ADDR_004
 FunctionProtoType
-void (void)
+void (void) __attribute__((device_kernel))
 NONE
 0
 0
@@ -102,7 +102,7 @@ nullptr_type
 0
 0
 0
-OpenCLKernel
+DeviceKernel
 ADDR_003
 0
 0
