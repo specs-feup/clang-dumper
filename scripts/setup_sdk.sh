@@ -39,7 +39,7 @@ fi
 
 # Tries again for a minute, also after a 404: GitHub can return one for a file uploaded just before
 http_status() {
-  curl -fsIL --retry 4 --retry-delay 15 --retry-all-errors -o /dev/null -w '%{http_code}' "${url}" || true
+  curl -fsIL --proto '=https' --retry 4 --retry-delay 15 --retry-all-errors -o /dev/null -w '%{http_code}' "${url}" || true
 }
 status="$(http_status)"
 if [[ -n "${publish}" && "${status}" == 200 ]]; then
