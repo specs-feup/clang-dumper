@@ -47,7 +47,7 @@ std::optional<std::string> resourceDirOf(llvm::StringRef clangPath) {
 }
 
 // Clang derives its resource directory from the real path of its binary, not
-// from a symlink such as /usr/bin/clang-19
+// from a symlink such as /usr/bin/clang-20
 std::optional<std::string> resourceDirOfProgram(llvm::StringRef name) {
   auto found = llvm::sys::findProgramByName(name);
   llvm::SmallString<256> real;

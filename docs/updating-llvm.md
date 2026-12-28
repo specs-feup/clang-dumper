@@ -12,21 +12,24 @@ Change `llvm-version.env`:
 - `LLVM_RELEASE` is the full version, for Windows and WebAssembly.
 - The `MSYS2_*` values are package versions in <https://repo.msys2.org/mingw/clang64/>. Every
   package must exist there and in `clangarm64`.
+- `MSYS2_LLVM_PACKAGE_RELEASE` is the build number of all LLVM packages, such as `1` in `20.1.8-1`.
+  MSYS2 rebuilds only some of them, so the first build is the only one that every package has.
+- `EMSCRIPTEN_VERSION` must be able to compile the LLVM version. Try it with
+  `scripts/build_wasm.sh` or let CI do it.
 
 MSYS2 deletes old packages, so open the pull request while the release is recent. CI then publishes
 the new SDKs (see [Cross-Build SDKs](../README.md#cross-build-sdks)) and they stay available.
 
-MSYS2 also renames packages, so an old name stops getting new versions:
-
-| Old name | New name | Used here |
-|---|---|---|
-| `openmp` | `llvm-openmp` | New |
-| `headers-git`, `crt-git`, `winpthreads-git` | `headers`, `crt`, `winpthreads` | Old, change them when you update MinGW |
+MSYS2 also renames and splits packages, so an old name stops getting new versions. For example, `openmp` is now
+`llvm-openmp`, and `headers-git`, `crt-git` and `winpthreads-git` lost their `-git`.
 
 If a package is missing, the last URL that `scripts/create_windows_sdk.sh` prints shows which one.
 Change its name in both places in that script: the package list, and the `case` that records which
 headers to package. Without the second one, the headers are left out of the include package and
 nothing fails until it is tested.
+
+If CMake says that a file of the SDK does not exist, it moved to another package. For example, some
+files of `llvm` are now in `llvm-tools`.
 
 Then search the repository for the old version number.
 

@@ -253,93 +253,88 @@ unsigned long
 <Id to Class Map>
 ADDR_011
 BuiltinType
+<Top Level Types>
+ADDR_011
 <Visited Children>
 ADDR_012
 0
-<TypedefNameDeclData>
+<BuiltinTypeData>
 ADDR_012
-TypedefDecl
-<SYSTEM_INCLUDE>/arch/_types.h
-87
-1
-<SYSTEM_INCLUDE>/arch/_types.h
-87
-33
-0
-1
-0
-0
-1
+BuiltinType
+int
+NONE
 0
 0
 0
-
-__darwin_size_t
-0
-0
-0
-None
-Default
-ADDR_013
-ADDR_011
+nullptr_type
+Int
+int
 <Id to Class Map>
 ADDR_012
-TypedefDecl
+BuiltinType
 <Visited Children>
 ADDR_013
 0
-<TypedefTypeData>
+<UnaryExprOrTypeTraitExprData>
 ADDR_013
-TypedefType
-__darwin_size_t
+UnaryExprOrTypeTraitExpr
+<SYSTEM_INCLUDE>/c++/__cstddef/size_t.h
+20
+25
+<SYSTEM_INCLUDE>/c++/__cstddef/size_t.h
+20
+35
+0
+1
+ADDR_011
+0
+0
+0
+SizeOf
+1
+ADDR_012
+%CLAVA_SYSTEM_SOURCE_BLOCK%
+<Id to Class Map>
+ADDR_013
+UnaryExprOrTypeTraitExpr
+<Visited Children>
+ADDR_014
+0
+<DecltypeTypeData>
+ADDR_014
+DecltypeType
+decltype(sizeof(int))
 NONE
 0
 0
 0
 ADDR_011
-ADDR_012
-<Id to Class Map>
-ADDR_013
-TypedefType
-<Visited Children>
-ADDR_014
-0
-<ElaboratedTypeData>
-ADDR_014
-ElaboratedType
-__darwin_size_t
-NONE
-0
-0
-0
-ADDR_013
-None
-
+1
 ADDR_013
 <Id to Class Map>
 ADDR_014
-ElaboratedType
+DecltypeType
 <Visited Children>
 ADDR_015
 0
 <TypedefNameDeclData>
 ADDR_015
-TypedefDecl
-<SYSTEM_INCLUDE>/sys/_types/_size_t.h
-50
+TypeAliasDecl
+<SYSTEM_INCLUDE>/c++/__cstddef/size_t.h
+20
 1
-<SYSTEM_INCLUDE>/sys/_types/_size_t.h
-50
-32
-0
-1
-0
+<SYSTEM_INCLUDE>/c++/__cstddef/size_t.h
+20
+36
 0
 1
 0
 0
+1
 0
-
+0
+0
+std
 size_t
 0
 0
@@ -350,14 +345,14 @@ ADDR_016
 ADDR_014
 <Id to Class Map>
 ADDR_015
-TypedefDecl
+TypeAliasDecl
 <Visited Children>
 ADDR_016
 0
 <TypedefTypeData>
 ADDR_016
 TypedefType
-size_t
+std::size_t
 NONE
 0
 0
@@ -370,41 +365,26 @@ TypedefType
 <Visited Children>
 ADDR_017
 0
-<TypeData>
-ADDR_017
-UsingType
-size_t
-NONE
-0
-0
-0
-ADDR_016
-<Id to Class Map>
-ADDR_017
-UsingType
-<Visited Children>
-ADDR_018
-0
 <ElaboratedTypeData>
-ADDR_018
+ADDR_017
 ElaboratedType
 std::size_t
 NONE
 0
 0
 0
-ADDR_017
+ADDR_016
 None
 std::
-ADDR_017
+ADDR_016
 <Id to Class Map>
-ADDR_018
+ADDR_017
 ElaboratedType
 <Visited Children>
-ADDR_019
+ADDR_018
 0
 <TemplateTypeParmTypeData>
-ADDR_019
+ADDR_018
 TemplateTypeParmType
 _T1
 DEPENDENT
@@ -415,21 +395,21 @@ nullptr_type
 0
 0
 0
-ADDR_020
-<Id to Class Map>
 ADDR_019
+<Id to Class Map>
+ADDR_018
 TemplateTypeParmType
 <Visited Children>
-ADDR_020
+ADDR_019
 0
 <TemplateTypeParmDeclData>
-ADDR_020
+ADDR_019
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-64
+62
 11
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-64
+62
 17
 0
 1
@@ -446,18 +426,18 @@ _T1
 0
 None
 Default
-ADDR_019
+ADDR_018
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_020
+ADDR_019
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_021
+ADDR_020
 0
 <TemplateTypeParmTypeData>
-ADDR_021
+ADDR_020
 TemplateTypeParmType
 _T2
 DEPENDENT
@@ -468,21 +448,21 @@ nullptr_type
 0
 1
 0
-ADDR_022
-<Id to Class Map>
 ADDR_021
+<Id to Class Map>
+ADDR_020
 TemplateTypeParmType
 <Visited Children>
-ADDR_022
+ADDR_021
 0
 <TemplateTypeParmDeclData>
-ADDR_022
+ADDR_021
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-64
+62
 22
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-64
+62
 28
 0
 1
@@ -499,18 +479,18 @@ _T2
 0
 None
 Default
-ADDR_021
+ADDR_020
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_022
+ADDR_021
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_023
+ADDR_022
 0
 <TypeData>
-ADDR_023
+ADDR_022
 InjectedClassNameType
 pair<type-parameter-0-0, type-parameter-0-1>
 DEPENDENT
@@ -519,19 +499,19 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_023
+ADDR_022
 InjectedClassNameType
 <Visited Children>
-ADDR_024
+ADDR_023
 0
 <CXXRecordDeclData>
-ADDR_024
+ADDR_023
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-65
+63
 1
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-480
+442
 1
 0
 1
@@ -548,29 +528,29 @@ pair
 0
 External
 Default
-ADDR_023
+ADDR_022
 Struct
 1
 0
 0
-ADDR_024
+ADDR_023
 <Id to Class Map>
-ADDR_024
+ADDR_023
 CXXRecordDecl
 <Visited Children>
-ADDR_025
-3
-ADDR_020
-ADDR_022
 ADDR_024
+3
+ADDR_019
+ADDR_021
+ADDR_023
 <TemplateDeclData>
-ADDR_025
+ADDR_024
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-64
+62
 1
 <SYSTEM_INCLUDE>/c++/__utility/pair.h
-480
+442
 1
 0
 1
@@ -588,17 +568,17 @@ pair
 External
 Default
 2
-ADDR_020
-ADDR_022
-ADDR_024
+ADDR_019
+ADDR_021
+ADDR_023
 <Id to Class Map>
-ADDR_025
+ADDR_024
 ClassTemplateDecl
 <Visited Children>
-ADDR_026
+ADDR_025
 0
 <TemplateSpecializationTypeData>
-ADDR_026
+ADDR_025
 TemplateSpecializationType
 pair<T, U>
 DEPENDENT
@@ -609,38 +589,38 @@ nullptr_type
 0
 nullptr_type
 pair
-ADDR_025
+ADDR_024
 2
 Type
 ADDR_007
 Type
 ADDR_009
 <Id to Class Map>
-ADDR_026
+ADDR_025
 TemplateSpecializationType
 <Visited Children>
-ADDR_027
+ADDR_026
 0
 <ElaboratedTypeData>
-ADDR_027
+ADDR_026
 ElaboratedType
 std::pair<T, U>
 DEPENDENT
 0
 0
 0
-ADDR_026
+ADDR_025
 None
 std::
-ADDR_026
+ADDR_025
 <Id to Class Map>
-ADDR_027
+ADDR_026
 ElaboratedType
 <Visited Children>
-ADDR_028
+ADDR_027
 0
 <QualTypeData>
-ADDR_028
+ADDR_027
 QualType
 const pair<T, U>
 DEPENDENT
@@ -652,6 +632,26 @@ nullptr_type
 CONST
 NONE
 0
+ADDR_025
+<Id to Class Map>
+ADDR_027
+QualType
+<Visited Children>
+ADDR_028
+0
+<QualTypeData>
+ADDR_028
+QualType
+const std::pair<T, U>
+DEPENDENT
+0
+0
+0
+ADDR_025
+1
+CONST
+NONE
+0
 ADDR_026
 <Id to Class Map>
 ADDR_028
@@ -659,28 +659,8 @@ QualType
 <Visited Children>
 ADDR_029
 0
-<QualTypeData>
-ADDR_029
-QualType
-const std::pair<T, U>
-DEPENDENT
-0
-0
-0
-ADDR_026
-1
-CONST
-NONE
-0
-ADDR_027
-<Id to Class Map>
-ADDR_029
-QualType
-<Visited Children>
-ADDR_030
-0
 <ReferenceTypeData>
-ADDR_030
+ADDR_029
 LValueReferenceType
 const std::pair<T, U> &
 DEPENDENT
@@ -688,15 +668,15 @@ DEPENDENT
 0
 0
 nullptr_type
-ADDR_029
+ADDR_028
 <Id to Class Map>
-ADDR_030
+ADDR_029
 LValueReferenceType
 <Visited Children>
-ADDR_031
+ADDR_030
 0
 <FunctionProtoTypeData>
-ADDR_031
+ADDR_030
 FunctionProtoType
 std::size_t (const std::pair<T, U> &) const
 DEPENDENT
@@ -712,27 +692,27 @@ nullptr_type
 0
 0
 C
-ADDR_018
+ADDR_017
 1
 1
-ADDR_030
+ADDR_029
 0
 0
 None
 None
 0
 <Id to Class Map>
-ADDR_031
+ADDR_030
 FunctionProtoType
 <Top Level Types>
-ADDR_031
-<Top Level Types>
 ADDR_030
+<Top Level Types>
+ADDR_029
 <Visited Children>
-ADDR_032
+ADDR_031
 0
 <ParmVarDeclData>
-ADDR_032
+ADDR_031
 ParmVarDecl
 <TEST_DIR>/pair_hash.h
 12
@@ -755,7 +735,7 @@ x
 0
 None
 Default
-ADDR_030
+ADDR_029
 0
 None
 NONE
@@ -767,13 +747,13 @@ CINIT
 0
 0
 <Id to Class Map>
-ADDR_032
+ADDR_031
 ParmVarDecl
 <Visited Children>
-ADDR_033
+ADDR_032
 0
 <TemplateTypeParmTypeData>
-ADDR_033
+ADDR_032
 TemplateTypeParmType
 _Tp
 DEPENDENT
@@ -784,21 +764,21 @@ nullptr_type
 0
 0
 0
-ADDR_034
-<Id to Class Map>
 ADDR_033
+<Id to Class Map>
+ADDR_032
 TemplateTypeParmType
 <Visited Children>
-ADDR_034
+ADDR_033
 0
 <TemplateTypeParmDeclData>
-ADDR_034
+ADDR_033
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1567
+1457
 11
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1567
+1457
 17
 0
 1
@@ -815,24 +795,24 @@ _Tp
 0
 None
 Default
-ADDR_033
+ADDR_032
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_034
+ADDR_033
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_035
+ADDR_034
 0
 <TemplateTypeParmDeclData>
-ADDR_035
+ADDR_034
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-504
+509
 11
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-504
+509
 17
 0
 1
@@ -849,37 +829,18 @@ _Tp
 0
 None
 Default
-ADDR_036
+ADDR_035
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_035
+ADDR_034
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_036
-0
-<TemplateTypeParmTypeData>
-ADDR_036
-TemplateTypeParmType
-_Tp
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
 ADDR_035
-<Id to Class Map>
-ADDR_036
-TemplateTypeParmType
-<Visited Children>
-ADDR_037
 0
 <TemplateTypeParmTypeData>
-ADDR_037
+ADDR_035
 TemplateTypeParmType
 _Tp
 DEPENDENT
@@ -890,21 +851,40 @@ nullptr_type
 0
 0
 0
-ADDR_038
+ADDR_034
 <Id to Class Map>
-ADDR_037
+ADDR_035
 TemplateTypeParmType
 <Visited Children>
-ADDR_038
+ADDR_036
+0
+<TemplateTypeParmTypeData>
+ADDR_036
+TemplateTypeParmType
+_Tp
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+0
+0
+ADDR_037
+<Id to Class Map>
+ADDR_036
+TemplateTypeParmType
+<Visited Children>
+ADDR_037
 0
 <TemplateTypeParmDeclData>
-ADDR_038
+ADDR_037
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 11
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 17
 0
 1
@@ -921,18 +901,18 @@ _Tp
 0
 None
 Default
-ADDR_037
+ADDR_036
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_038
+ADDR_037
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_039
+ADDR_038
 0
 <BuiltinTypeData>
-ADDR_039
+ADDR_038
 BuiltinType
 bool
 NONE
@@ -943,15 +923,15 @@ nullptr_type
 Bool
 bool
 <Id to Class Map>
-ADDR_039
+ADDR_038
 BuiltinType
 <Top Level Types>
-ADDR_039
+ADDR_038
 <Visited Children>
-ADDR_040
+ADDR_039
 0
 <BuiltinTypeData>
-ADDR_040
+ADDR_039
 BuiltinType
 <dependent type>
 DEPENDENT
@@ -962,25 +942,25 @@ nullptr_type
 Dependent
 <dependent type>
 <Id to Class Map>
-ADDR_040
+ADDR_039
 BuiltinType
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_041
+ADDR_040
 0
 <DependentScopeDeclRefExprData>
-ADDR_041
+ADDR_040
 DependentScopeDeclRefExpr
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 29
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 43
 0
 1
-ADDR_040
+ADDR_039
 1
 0
 0
@@ -989,19 +969,19 @@ is_enum<_Tp>::
 0
 0
 <Id to Class Map>
-ADDR_041
+ADDR_040
 DependentScopeDeclRefExpr
 <Visited Children>
-ADDR_042
+ADDR_041
 0
 <NonTypeTemplateParmDeclData>
-ADDR_042
+ADDR_041
 NonTypeTemplateParmDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 22
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 43
 0
 1
@@ -1018,196 +998,55 @@ NonTypeTemplateParmDecl
 0
 External
 Default
-ADDR_039
+ADDR_038
 0
-ADDR_041
+ADDR_040
 0
 0
 0
 0
 0
 <Id to Class Map>
-ADDR_042
+ADDR_041
 NonTypeTemplateParmDecl
 <Visited Children>
-ADDR_043
+ADDR_042
 0
 <TypeData>
-ADDR_043
+ADDR_042
 InjectedClassNameType
-__enum_hash<_Tp, >
+__enum_hash<_Tp, value-parameter-0-1>
 DEPENDENT
 0
 0
 0
 nullptr_type
 <Id to Class Map>
-ADDR_043
+ADDR_042
 InjectedClassNameType
 <Visited Children>
-ADDR_044
+ADDR_043
 0
-<TemplateTypeParmTypeData>
-ADDR_044
-TemplateTypeParmType
-type-parameter-0-0
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-nullptr_decl
-<Id to Class Map>
-ADDR_044
-TemplateTypeParmType
-<Visited Children>
-ADDR_045
-0
-<TemplateTypeParmTypeData>
-ADDR_045
-TemplateTypeParmType
-_Arg
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-0
-0
-ADDR_046
-<Id to Class Map>
-ADDR_045
-TemplateTypeParmType
-<Visited Children>
-ADDR_046
-0
-<TemplateTypeParmDeclData>
-ADDR_046
-TemplateTypeParmDecl
-<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
-45
-11
-<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
-45
-17
-0
-1
-0
-0
-1
-0
-0
-0
-std
-_Arg
-0
-0
-0
-None
-Default
-ADDR_045
-CLASS
-0
-nullptr_type
-<Id to Class Map>
-ADDR_046
-TemplateTypeParmDecl
-<Visited Children>
-ADDR_047
-0
-<SubstTemplateTypeParmTypeData>
-ADDR_047
-SubstTemplateTypeParmType
-type-parameter-0-0
-DEPENDENT
-0
-0
-0
-ADDR_044
-ADDR_046
-ADDR_044
-<Id to Class Map>
-ADDR_047
-SubstTemplateTypeParmType
-<Visited Children>
-ADDR_048
-0
-<TemplateTypeParmTypeData>
-ADDR_048
-TemplateTypeParmType
-_Result
-DEPENDENT
-0
-0
-0
-nullptr_type
-0
-1
-0
-ADDR_049
-<Id to Class Map>
-ADDR_048
-TemplateTypeParmType
-<Visited Children>
-ADDR_049
-0
-<TemplateTypeParmDeclData>
-ADDR_049
-TemplateTypeParmDecl
-<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
-45
-23
-<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
-45
-29
-0
-1
-0
-0
-1
-0
-0
-0
-std
-_Result
-0
-0
-0
-None
-Default
-ADDR_048
-CLASS
-0
-nullptr_type
-<Id to Class Map>
-ADDR_049
-TemplateTypeParmDecl
-<Visited Children>
-ADDR_050
-0
-<SubstTemplateTypeParmTypeData>
-ADDR_050
-SubstTemplateTypeParmType
-unsigned long
+<ElaboratedTypeData>
+ADDR_043
+ElaboratedType
+size_t
 NONE
 0
 0
 0
-ADDR_011
-ADDR_049
-ADDR_011
+ADDR_016
+None
+
+ADDR_016
 <Id to Class Map>
-ADDR_050
-SubstTemplateTypeParmType
+ADDR_043
+ElaboratedType
 <Visited Children>
-ADDR_051
+ADDR_044
 0
 <TemplateTypeParmTypeData>
-ADDR_051
+ADDR_044
 TemplateTypeParmType
 _Arg
 DEPENDENT
@@ -1218,15 +1057,15 @@ nullptr_type
 0
 0
 0
-ADDR_052
+ADDR_045
 <Id to Class Map>
-ADDR_051
+ADDR_044
 TemplateTypeParmType
 <Visited Children>
-ADDR_052
+ADDR_045
 0
 <TemplateTypeParmDeclData>
-ADDR_052
+ADDR_045
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 30
@@ -1249,18 +1088,18 @@ _Arg
 0
 None
 Default
-ADDR_051
+ADDR_044
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_052
+ADDR_045
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_053
+ADDR_046
 0
 <TemplateTypeParmTypeData>
-ADDR_053
+ADDR_046
 TemplateTypeParmType
 _Result
 DEPENDENT
@@ -1271,15 +1110,15 @@ nullptr_type
 0
 1
 0
-ADDR_054
+ADDR_047
 <Id to Class Map>
-ADDR_053
+ADDR_046
 TemplateTypeParmType
 <Visited Children>
-ADDR_054
+ADDR_047
 0
 <TemplateTypeParmDeclData>
-ADDR_054
+ADDR_047
 TemplateTypeParmDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 30
@@ -1302,18 +1141,18 @@ _Result
 0
 None
 Default
-ADDR_053
+ADDR_046
 CLASS
 0
 nullptr_type
 <Id to Class Map>
-ADDR_054
+ADDR_047
 TemplateTypeParmDecl
 <Visited Children>
-ADDR_055
+ADDR_048
 0
 <TypeData>
-ADDR_055
+ADDR_048
 InjectedClassNameType
 __unary_function_keep_layout_base<_Arg, _Result>
 DEPENDENT
@@ -1322,13 +1161,13 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_055
+ADDR_048
 InjectedClassNameType
 <Visited Children>
-ADDR_056
+ADDR_049
 0
 <CXXRecordDeclData>
-ADDR_056
+ADDR_049
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 31
@@ -1351,20 +1190,20 @@ __unary_function_keep_layout_base
 0
 External
 Default
-ADDR_055
+ADDR_048
 Struct
 1
 0
 0
-ADDR_056
+ADDR_049
 <Id to Class Map>
-ADDR_056
+ADDR_049
 CXXRecordDecl
 <Visited Children>
-ADDR_057
+ADDR_050
 0
 <TemplateDeclData>
-ADDR_057
+ADDR_050
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 30
@@ -1388,19 +1227,19 @@ __unary_function_keep_layout_base
 External
 Default
 2
-ADDR_052
-ADDR_054
-ADDR_056
+ADDR_045
+ADDR_047
+ADDR_049
 <Id to Class Map>
-ADDR_057
+ADDR_050
 ClassTemplateDecl
 <Visited Children>
-ADDR_058
+ADDR_051
 0
 <TemplateSpecializationTypeData>
-ADDR_058
+ADDR_051
 TemplateSpecializationType
-__unary_function_keep_layout_base<type-parameter-0-0, unsigned long>
+__unary_function_keep_layout_base<_Tp, size_t>
 DEPENDENT
 0
 0
@@ -1409,71 +1248,172 @@ nullptr_type
 0
 nullptr_type
 __unary_function_keep_layout_base
-ADDR_057
-2
-Type
-ADDR_047
-Type
 ADDR_050
+2
+Type
+ADDR_036
+Type
+ADDR_043
 <Id to Class Map>
-ADDR_058
+ADDR_051
 TemplateSpecializationType
 <Visited Children>
-ADDR_059
+ADDR_052
 0
 <ElaboratedTypeData>
-ADDR_059
+ADDR_052
 ElaboratedType
-__unary_function_keep_layout_base<type-parameter-0-0, unsigned long>
+__unary_function_keep_layout_base<_Tp, size_t>
 DEPENDENT
 0
 0
 0
-ADDR_058
+ADDR_051
 None
 
-ADDR_058
+ADDR_051
 <Id to Class Map>
-ADDR_059
+ADDR_052
 ElaboratedType
 <Visited Children>
-ADDR_060
+ADDR_053
 0
-<TypeData>
-ADDR_060
-UsingType
-size_t
-NONE
+<TemplateTypeParmTypeData>
+ADDR_053
+TemplateTypeParmType
+_Arg
+DEPENDENT
 0
 0
 0
-ADDR_016
+nullptr_type
+0
+0
+0
+ADDR_054
 <Id to Class Map>
-ADDR_060
-UsingType
+ADDR_053
+TemplateTypeParmType
 <Visited Children>
-ADDR_061
+ADDR_054
 0
-<ElaboratedTypeData>
-ADDR_061
-ElaboratedType
-size_t
-NONE
+<TemplateTypeParmDeclData>
+ADDR_054
+TemplateTypeParmDecl
+<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
+45
+11
+<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
+45
+17
+0
+1
+0
+0
+1
 0
 0
 0
-ADDR_060
+std
+_Arg
+0
+0
+0
 None
-
-ADDR_060
+Default
+ADDR_053
+CLASS
+0
+nullptr_type
 <Id to Class Map>
-ADDR_061
-ElaboratedType
+ADDR_054
+TemplateTypeParmDecl
 <Visited Children>
-ADDR_062
+ADDR_055
+0
+<TemplateTypeParmTypeData>
+ADDR_055
+TemplateTypeParmType
+_Result
+DEPENDENT
+0
+0
+0
+nullptr_type
+0
+1
+0
+ADDR_056
+<Id to Class Map>
+ADDR_055
+TemplateTypeParmType
+<Visited Children>
+ADDR_056
+0
+<TemplateTypeParmDeclData>
+ADDR_056
+TemplateTypeParmDecl
+<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
+45
+23
+<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
+45
+29
+0
+1
+0
+0
+1
+0
+0
+0
+std
+_Result
+0
+0
+0
+None
+Default
+ADDR_055
+CLASS
+0
+nullptr_type
+<Id to Class Map>
+ADDR_056
+TemplateTypeParmDecl
+<Visited Children>
+ADDR_057
+0
+<AttributeData>
+ADDR_057
+NoDebugAttr
+<SYSTEM_INCLUDE>/c++/__functional/unary_function.h
+46
+24
+<end>
+1
+<SYSTEM_INCLUDE>/c++/__config
+1173
+29
+<SYSTEM_INCLUDE>/c++/__config
+1173
+38
+1
+NoDebug
+0
+0
+0
+0
+<Id to Class Map>
+ADDR_057
+NoDebugAttr
+<Top Level Attributes>
+ADDR_057
+<Visited Children>
+ADDR_058
 0
 <TemplateSpecializationTypeData>
-ADDR_062
+ADDR_058
 TemplateSpecializationType
 __unary_function_keep_layout_base<_Arg, _Result>
 DEPENDENT
@@ -1484,45 +1424,45 @@ nullptr_type
 0
 nullptr_type
 __unary_function_keep_layout_base
-ADDR_057
+ADDR_050
 2
 Type
-ADDR_045
+ADDR_053
 Type
-ADDR_048
+ADDR_055
 <Id to Class Map>
-ADDR_062
+ADDR_058
 TemplateSpecializationType
 <Visited Children>
-ADDR_063
+ADDR_059
 0
 <ElaboratedTypeData>
-ADDR_063
+ADDR_059
 ElaboratedType
 __unary_function_keep_layout_base<_Arg, _Result>
 DEPENDENT
 0
 0
 0
-ADDR_062
+ADDR_058
 None
 
-ADDR_062
+ADDR_058
 <Id to Class Map>
-ADDR_063
+ADDR_059
 ElaboratedType
 <Visited Children>
-ADDR_064
+ADDR_060
 0
 <TypedefNameDeclData>
-ADDR_064
+ADDR_060
 TypeAliasDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 46
 1
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 46
-73
+89
 0
 1
 0
@@ -1530,7 +1470,8 @@ TypeAliasDecl
 0
 0
 0
-0
+1
+ADDR_057
 std
 __unary_function
 0
@@ -1539,22 +1480,22 @@ __unary_function
 None
 Default
 nullptr_type
-ADDR_063
+ADDR_059
 <Id to Class Map>
-ADDR_064
+ADDR_060
 TypeAliasDecl
 <Visited Children>
-ADDR_065
+ADDR_061
 0
 <TemplateDeclData>
-ADDR_065
+ADDR_061
 TypeAliasTemplateDecl
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 45
 1
 <SYSTEM_INCLUDE>/c++/__functional/unary_function.h
 46
-73
+89
 0
 1
 0
@@ -1571,65 +1512,65 @@ __unary_function
 External
 Default
 2
-ADDR_046
-ADDR_049
-ADDR_064
+ADDR_054
+ADDR_056
+ADDR_060
 <Id to Class Map>
-ADDR_065
+ADDR_061
 TypeAliasTemplateDecl
 <Visited Children>
-ADDR_066
+ADDR_062
 0
 <TemplateSpecializationTypeData>
-ADDR_066
+ADDR_062
 TemplateSpecializationType
 __unary_function<_Tp, size_t>
 DEPENDENT
 0
 0
 0
-ADDR_059
+ADDR_052
 1
-ADDR_059
+ADDR_052
 __unary_function
-ADDR_065
+ADDR_061
 2
 Type
-ADDR_037
+ADDR_036
 Type
-ADDR_061
+ADDR_043
 <Id to Class Map>
-ADDR_066
+ADDR_062
 TemplateSpecializationType
 <Visited Children>
-ADDR_067
+ADDR_063
 0
 <ElaboratedTypeData>
-ADDR_067
+ADDR_063
 ElaboratedType
 __unary_function<_Tp, size_t>
 DEPENDENT
 0
 0
 0
-ADDR_066
+ADDR_062
 None
 
-ADDR_066
+ADDR_062
 <Id to Class Map>
-ADDR_067
+ADDR_063
 ElaboratedType
 <Visited Children>
-ADDR_068
+ADDR_064
 0
 <CXXRecordDeclData>
-ADDR_068
+ADDR_064
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-491
+496
 1
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-496
+501
 1
 0
 1
@@ -1646,7 +1587,7 @@ __enum_hash
 0
 External
 Default
-ADDR_043
+ADDR_042
 Struct
 1
 0
@@ -1655,22 +1596,22 @@ Struct
 0
 PUBLIC
 PUBLIC
-ADDR_067
-ADDR_068
+ADDR_063
+ADDR_064
 <Id to Class Map>
-ADDR_068
+ADDR_064
 CXXRecordDecl
 <Visited Children>
-ADDR_069
+ADDR_065
 0
 <TemplateDeclData>
-ADDR_069
+ADDR_065
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-490
+495
 1
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-496
+501
 1
 0
 1
@@ -1688,17 +1629,17 @@ __enum_hash
 External
 Default
 2
-ADDR_038
-ADDR_042
-ADDR_068
+ADDR_037
+ADDR_041
+ADDR_064
 <Id to Class Map>
-ADDR_069
+ADDR_065
 ClassTemplateDecl
 <Visited Children>
-ADDR_070
+ADDR_066
 0
 <TemplateSpecializationTypeData>
-ADDR_070
+ADDR_066
 TemplateSpecializationType
 __enum_hash<_Tp>
 DEPENDENT
@@ -1709,42 +1650,42 @@ nullptr_type
 0
 nullptr_type
 __enum_hash
-ADDR_069
+ADDR_065
 1
 Type
-ADDR_036
+ADDR_035
 <Id to Class Map>
-ADDR_070
+ADDR_066
 TemplateSpecializationType
 <Visited Children>
-ADDR_071
+ADDR_067
 0
 <ElaboratedTypeData>
-ADDR_071
+ADDR_067
 ElaboratedType
 __enum_hash<_Tp>
 DEPENDENT
 0
 0
 0
-ADDR_070
+ADDR_066
 None
 
-ADDR_070
+ADDR_066
 <Id to Class Map>
-ADDR_071
+ADDR_067
 ElaboratedType
 <Visited Children>
-ADDR_072
+ADDR_068
 0
 <CXXRecordDeclData>
-ADDR_072
+ADDR_068
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-505
+510
 1
 <SYSTEM_INCLUDE>/c++/__functional/hash.h
-505
+510
 61
 0
 1
@@ -1761,7 +1702,7 @@ hash
 0
 External
 Default
-ADDR_073
+ADDR_069
 Struct
 1
 0
@@ -1770,16 +1711,16 @@ Struct
 0
 PUBLIC
 PUBLIC
-ADDR_071
-ADDR_072
+ADDR_067
+ADDR_068
 <Id to Class Map>
-ADDR_072
+ADDR_068
 CXXRecordDecl
 <Visited Children>
-ADDR_073
+ADDR_069
 0
 <TypeData>
-ADDR_073
+ADDR_069
 InjectedClassNameType
 hash<type-parameter-0-0>
 DEPENDENT
@@ -1788,19 +1729,19 @@ DEPENDENT
 0
 nullptr_type
 <Id to Class Map>
-ADDR_073
+ADDR_069
 InjectedClassNameType
 <Visited Children>
-ADDR_074
+ADDR_070
 0
 <CXXRecordDeclData>
-ADDR_074
+ADDR_070
 CXXRecordDecl
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1568
+1458
 1
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1568
+1458
 29
 0
 1
@@ -1817,7 +1758,7 @@ hash
 0
 External
 Default
-ADDR_073
+ADDR_069
 Struct
 0
 0
@@ -1826,24 +1767,24 @@ Struct
 0
 PUBLIC
 PUBLIC
-ADDR_071
-ADDR_072
+ADDR_067
+ADDR_068
 <Id to Class Map>
-ADDR_074
+ADDR_070
 CXXRecordDecl
 <Visited Children>
-ADDR_075
+ADDR_071
 2
-ADDR_034
-ADDR_074
+ADDR_033
+ADDR_070
 <TemplateDeclData>
-ADDR_075
+ADDR_071
 ClassTemplateDecl
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1567
+1457
 1
 <SYSTEM_INCLUDE>/c++/__memory/shared_ptr.h
-1568
+1458
 29
 0
 1
@@ -1861,16 +1802,16 @@ hash
 External
 Default
 1
-ADDR_034
-ADDR_074
+ADDR_033
+ADDR_070
 <Id to Class Map>
-ADDR_075
+ADDR_071
 ClassTemplateDecl
 <Visited Children>
-ADDR_076
+ADDR_072
 0
 <TemplateSpecializationTypeData>
-ADDR_076
+ADDR_072
 TemplateSpecializationType
 hash<T>
 DEPENDENT
@@ -1881,38 +1822,38 @@ nullptr_type
 0
 nullptr_type
 hash
-ADDR_075
+ADDR_071
 1
 Type
 ADDR_007
 <Id to Class Map>
-ADDR_076
+ADDR_072
 TemplateSpecializationType
 <Visited Children>
-ADDR_077
+ADDR_073
 0
 <ElaboratedTypeData>
-ADDR_077
+ADDR_073
 ElaboratedType
 std::hash<T>
 DEPENDENT
 0
 0
 0
-ADDR_076
+ADDR_072
 None
 std::
-ADDR_076
+ADDR_072
 <Id to Class Map>
-ADDR_077
+ADDR_073
 ElaboratedType
 <Top Level Types>
-ADDR_077
+ADDR_073
 <Visited Children>
-ADDR_078
+ADDR_074
 0
 <ExprData>
-ADDR_078
+ADDR_074
 CXXUnresolvedConstructExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -1922,20 +1863,20 @@ CXXUnresolvedConstructExpr
 24
 0
 0
-ADDR_077
+ADDR_073
 0
 0
 0
 <Id to Class Map>
-ADDR_078
+ADDR_074
 CXXUnresolvedConstructExpr
 <Top Level Types>
-ADDR_029
+ADDR_028
 <Visited Children>
-ADDR_079
+ADDR_075
 0
 <DeclRefExprData>
-ADDR_079
+ADDR_075
 DeclRefExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -1943,24 +1884,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_029
+ADDR_028
 1
 0
 0
 
 0
-ADDR_032
+ADDR_031
 <Id to Class Map>
-ADDR_079
+ADDR_075
 DeclRefExpr
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_080
+ADDR_076
 1
-ADDR_079
+ADDR_075
 <CXXDependentScopeMemberExprData>
-ADDR_080
+ADDR_076
 CXXDependentScopeMemberExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -1970,7 +1911,7 @@ CXXDependentScopeMemberExpr
 28
 0
 0
-ADDR_040
+ADDR_039
 1
 0
 0
@@ -1981,17 +1922,17 @@ first
 0
 0
 <Id to Class Map>
-ADDR_080
+ADDR_076
 CXXDependentScopeMemberExpr
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_081
+ADDR_077
 2
-ADDR_078
-ADDR_080
+ADDR_074
+ADDR_076
 <CallExprData>
-ADDR_081
+ADDR_077
 CallExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -2001,19 +1942,19 @@ CallExpr
 33
 0
 0
-ADDR_040
+ADDR_039
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_081
+ADDR_077
 CallExpr
 <Visited Children>
-ADDR_082
+ADDR_078
 0
 <TemplateSpecializationTypeData>
-ADDR_082
+ADDR_078
 TemplateSpecializationType
 hash<U>
 DEPENDENT
@@ -2024,38 +1965,38 @@ nullptr_type
 0
 nullptr_type
 hash
-ADDR_075
+ADDR_071
 1
 Type
 ADDR_009
 <Id to Class Map>
-ADDR_082
+ADDR_078
 TemplateSpecializationType
 <Visited Children>
-ADDR_083
+ADDR_079
 0
 <ElaboratedTypeData>
-ADDR_083
+ADDR_079
 ElaboratedType
 std::hash<U>
 DEPENDENT
 0
 0
 0
-ADDR_082
+ADDR_078
 None
 std::
-ADDR_082
+ADDR_078
 <Id to Class Map>
-ADDR_083
+ADDR_079
 ElaboratedType
 <Top Level Types>
-ADDR_083
+ADDR_079
 <Visited Children>
-ADDR_084
+ADDR_080
 0
 <ExprData>
-ADDR_084
+ADDR_080
 CXXUnresolvedConstructExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -2065,20 +2006,20 @@ CXXUnresolvedConstructExpr
 50
 0
 0
-ADDR_083
+ADDR_079
 0
 0
 0
 <Id to Class Map>
-ADDR_084
+ADDR_080
 CXXUnresolvedConstructExpr
 <Top Level Types>
-ADDR_029
+ADDR_028
 <Visited Children>
-ADDR_085
+ADDR_081
 0
 <DeclRefExprData>
-ADDR_085
+ADDR_081
 DeclRefExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -2086,24 +2027,24 @@ DeclRefExpr
 <end>
 0
 0
-ADDR_029
+ADDR_028
 1
 0
 0
 
 0
-ADDR_032
+ADDR_031
 <Id to Class Map>
-ADDR_085
+ADDR_081
 DeclRefExpr
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_086
+ADDR_082
 1
-ADDR_085
+ADDR_081
 <CXXDependentScopeMemberExprData>
-ADDR_086
+ADDR_082
 CXXDependentScopeMemberExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -2113,7 +2054,7 @@ CXXDependentScopeMemberExpr
 54
 0
 0
-ADDR_040
+ADDR_039
 1
 0
 0
@@ -2124,17 +2065,17 @@ second
 0
 0
 <Id to Class Map>
-ADDR_086
+ADDR_082
 CXXDependentScopeMemberExpr
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_087
+ADDR_083
 2
-ADDR_084
-ADDR_086
+ADDR_080
+ADDR_082
 <CallExprData>
-ADDR_087
+ADDR_083
 CallExpr
 <TEST_DIR>/pair_hash.h
 14
@@ -2144,23 +2085,23 @@ CallExpr
 60
 0
 0
-ADDR_040
+ADDR_039
 0
 0
 0
 nullptr_decl
 <Id to Class Map>
-ADDR_087
+ADDR_083
 CallExpr
 <Top Level Types>
-ADDR_040
+ADDR_039
 <Visited Children>
-ADDR_088
+ADDR_084
 2
-ADDR_081
-ADDR_087
+ADDR_077
+ADDR_083
 <BinaryOperatorData>
-ADDR_088
+ADDR_084
 BinaryOperator
 <TEST_DIR>/pair_hash.h
 14
@@ -2170,20 +2111,20 @@ BinaryOperator
 60
 0
 0
-ADDR_040
+ADDR_039
 0
 0
 0
 Xor
 <Id to Class Map>
-ADDR_088
+ADDR_084
 BinaryOperator
 <Visited Children>
-ADDR_089
+ADDR_085
 1
-ADDR_088
+ADDR_084
 <StmtData>
-ADDR_089
+ADDR_085
 ReturnStmt
 <TEST_DIR>/pair_hash.h
 14
@@ -2194,14 +2135,14 @@ ReturnStmt
 0
 0
 <Id to Class Map>
-ADDR_089
+ADDR_085
 ReturnStmt
 <Visited Children>
-ADDR_090
+ADDR_086
 1
-ADDR_089
+ADDR_085
 <StmtData>
-ADDR_090
+ADDR_086
 CompoundStmt
 <TEST_DIR>/pair_hash.h
 13
@@ -2212,13 +2153,13 @@ CompoundStmt
 0
 0
 <Id to Class Map>
-ADDR_090
+ADDR_086
 CompoundStmt
 <Visited Children>
-ADDR_091
+ADDR_087
 0
 <QualTypeData>
-ADDR_091
+ADDR_087
 QualType
 const A::PairHash
 NONE
@@ -2232,13 +2173,13 @@ NONE
 0
 ADDR_004
 <Id to Class Map>
-ADDR_091
+ADDR_087
 QualType
 <Visited Children>
-ADDR_092
+ADDR_088
 0
 <PointerTypeData>
-ADDR_092
+ADDR_088
 PointerType
 const A::PairHash *
 NONE
@@ -2246,17 +2187,17 @@ NONE
 0
 0
 nullptr_type
-ADDR_091
+ADDR_087
 <Id to Class Map>
-ADDR_092
+ADDR_088
 PointerType
 <Visited Children>
-ADDR_093
+ADDR_089
 2
-ADDR_032
-ADDR_090
+ADDR_031
+ADDR_086
 <CXXMethodDeclData>
-ADDR_093
+ADDR_089
 CXXMethodDecl
 <TEST_DIR>/pair_hash.h
 12
@@ -2279,7 +2220,7 @@ operator()
 1
 External
 Default
-ADDR_031
+ADDR_030
 0
 0
 1
@@ -2290,7 +2231,7 @@ None
 0
 0
 nullptr_decl
-ADDR_093
+ADDR_089
 nullptr_decl
 0
 ADDR_005
@@ -2302,21 +2243,21 @@ ADDR_005
 0
 0
 0
-ADDR_092
-ADDR_091
+ADDR_088
+ADDR_087
 1
 0
 <Id to Class Map>
-ADDR_093
+ADDR_089
 CXXMethodDecl
 <Visited Children>
-ADDR_094
+ADDR_090
 3
 ADDR_008
 ADDR_010
-ADDR_093
+ADDR_089
 <TemplateDeclData>
-ADDR_094
+ADDR_090
 FunctionTemplateDecl
 <TEST_DIR>/pair_hash.h
 11
@@ -2342,15 +2283,15 @@ Default
 2
 ADDR_008
 ADDR_010
-ADDR_093
+ADDR_089
 <Id to Class Map>
-ADDR_094
+ADDR_090
 FunctionTemplateDecl
 <Visited Children>
 ADDR_005
 2
 ADDR_006
-ADDR_094
+ADDR_090
 <CXXRecordDeclData>
 ADDR_005
 CXXRecordDecl

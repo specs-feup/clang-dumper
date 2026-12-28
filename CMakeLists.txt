@@ -397,8 +397,8 @@ elseif(EMSCRIPTEN)
         -sINVOKE_RUN=0
         -sEXIT_RUNTIME=1
         -sFORCE_FILESYSTEM
-        -sEXPORTED_RUNTIME_METHODS=FS,callMain
-        # Lets the tests read files from disk; only active under Node
+        # NODEFS lets the tests read files from disk; only active under Node
+        -sEXPORTED_RUNTIME_METHODS=FS,callMain,NODEFS
         -lnodefs.js
         -sALLOW_MEMORY_GROWTH
         -sINITIAL_MEMORY=64MB

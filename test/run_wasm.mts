@@ -9,17 +9,17 @@ interface ClangDumper {
   FS: {
     mkdirTree(path: string): void;
     mount(type: object, options: { root: string }, mountPoint: string): void;
-    filesystems: { NODEFS: object };
   };
+  NODEFS: object;
   callMain(args: string[]): number;
 }
 
 const [loader, ...args] = process.argv.slice(2);
 const { default: createDumper }: { default: () => Promise<ClangDumper> } =
   await import(pathToFileURL(resolve(loader)).href);
-const { FS, callMain } = await createDumper();
+const { FS, NODEFS, callMain } = await createDumper();
 
 const root = resolve(import.meta.dirname, "..");
 FS.mkdirTree(root);
-FS.mount(FS.filesystems.NODEFS, { root }, root);
+FS.mount(NODEFS, { root }, root);
 process.exitCode = callMain(args);
