@@ -399,7 +399,9 @@ elseif(EMSCRIPTEN)
         -sINITIAL_MEMORY=64MB
         -sMAXIMUM_MEMORY=4GB
         -sSTACK_SIZE=16MB
+        "SHELL:--pre-js \"${CMAKE_SOURCE_DIR}/src/node_stderr.js\""
     )
+    set_property(TARGET tool APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/src/node_stderr.js")
 
 else()
     message(STATUS "Configuring 'tool' for static-style linking (always enabled)")
