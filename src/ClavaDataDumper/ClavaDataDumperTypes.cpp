@@ -68,8 +68,8 @@ void clava::ClavaDataDumper::DumpTypeData(const Type *T) {
  */
 void clava::ClavaDataDumper::DumpTypeData(const Type *T,
                                           Qualifiers &qualifiers) {
-  clava::dump(
-      QualType::getAsString(T, qualifiers, Context->getPrintingPolicy()));
+  clava::dump(clava::removeInvalidTemplateKeywords(
+      QualType::getAsString(T, qualifiers, Context->getPrintingPolicy())));
 
   if (T->isDependentType()) {
     clava::dump("DEPENDENT");
@@ -319,8 +319,15 @@ void clava::ClavaDataDumper::DumpTemplateSpecializationTypeData(
     clava::dump(clava::getId((const Type *)nullptr, id));
   }
 
-  clava::dump([&T](llvm::raw_string_ostream &stream) {
-    T->getTemplateName().dump(stream);
+  // The ElaboratedType around this type already has the qualifier, and Clava
+  // prints both, so leave it out of the name
+  TemplateName templateName = T->getTemplateName();
+  if (const auto *qualified = templateName.getAsQualifiedTemplateName()) {
+    templateName = qualified->getUnderlyingTemplate();
+  }
+  clava::dump([&](llvm::raw_string_ostream &stream) {
+    templateName.print(stream, Context->getPrintingPolicy(),
+                       TemplateName::Qualified::None);
   });
   clava::dump(clava::getId(T->getTemplateName().getAsTemplateDecl(), id));
 

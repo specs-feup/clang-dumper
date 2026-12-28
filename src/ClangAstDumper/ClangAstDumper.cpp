@@ -346,7 +346,8 @@ void ClangAstDumper::VisitTemplateArgChildren(
   visitTemplateArgument(templateArg, /*expandPacks=*/true);
 };
 
-void ClangAstDumper::VisitTemplateName(const TemplateName &templateName) {
+void ClangAstDumper::VisitTemplateName(const TemplateName &writtenName) {
+  const TemplateName templateName = clava::unwrapUnqualified(writtenName);
 
   switch (templateName.getKind()) {
   case TemplateName::NameKind::Template:

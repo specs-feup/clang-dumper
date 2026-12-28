@@ -101,6 +101,11 @@ build script: it creates the SDK locally, which for WebAssembly also needs `ninj
 Never delete an SDK from the release. MSYS2 removes old packages, so a Windows SDK cannot be
 created again later.
 
+## Updating LLVM
+
+See [Updating LLVM/Clang](docs/updating-llvm.md). It also explains how to update the expected test
+outputs from CI and how to read the files that CI uploads when tests fail.
+
 ## Include Packages
 
 Release builds also publish include packages for each supported OS/architecture.

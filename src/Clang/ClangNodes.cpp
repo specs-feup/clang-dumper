@@ -340,6 +340,29 @@ const std::string clava::getSource(ASTContext *Context,
     return buildSourceText(sm, sourceRange) + "\n%CLAVA_SOURCE_END%";
 }
 
+// Clang 19 can print the 'template' keyword twice ("A<T>::template template
+// B<T>::") or without a qualifier before it ("const template B<T>"). Clava
+// copies these strings to the code it generates, where neither is valid.
+std::string clava::removeInvalidTemplateKeywords(std::string code) {
+    static constexpr llvm::StringLiteral KEYWORD = "template ";
+
+    for (size_t repeated;
+         (repeated = code.find("template template ")) != std::string::npos;) {
+        code.erase(repeated, KEYWORD.size());
+    }
+
+    // Only qualifiers can come before the name of the type
+    llvm::StringRef name = code;
+    while (name.consume_front("const ") || name.consume_front("volatile ") ||
+           name.consume_front("restrict ") ||
+           name.consume_front("__restrict ")) {
+    }
+    if (name.starts_with(KEYWORD)) {
+        code.erase(code.size() - name.size(), KEYWORD.size());
+    }
+    return code;
+}
+
 void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
 
     // Dump qualifier
@@ -347,7 +370,8 @@ void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
         std::string qualifierStr;
         llvm::raw_string_ostream qualifierStream(qualifierStr);
         qualifier->print(qualifierStream, Context->getPrintingPolicy());
-        clava::dump(qualifierStream.str());
+        clava::dump(
+            clava::removeInvalidTemplateKeywords(qualifierStream.str()));
     } else {
         clava::dump("");
     }
@@ -440,8 +464,18 @@ void clava::dump(const TemplateArgument &templateArg, int id,
     }
 }
 
-void clava::dump(const TemplateName &templateName, int id,
+TemplateName clava::unwrapUnqualified(const TemplateName &templateName) {
+    const auto *qualified = templateName.getAsQualifiedTemplateName();
+    if (qualified && !qualified->getQualifier() &&
+        !qualified->hasTemplateKeyword()) {
+        return qualified->getUnderlyingTemplate();
+    }
+    return templateName;
+}
+
+void clava::dump(const TemplateName &writtenName, int id,
                  ASTContext *Context) {
+    const TemplateName templateName = unwrapUnqualified(writtenName);
     clava::dump(clava::TEMPLATE_NAME_KIND[templateName.getKind()]);
 
     switch (templateName.getKind()) {
@@ -501,7 +535,7 @@ void clava::dump(std::function<void(llvm::raw_string_ostream &)> dumper) {
 
     // Example of call to this function:
     // clava::dump([&T](llvm::raw_string_ostream&
-    // stream){T->getTemplateName().dump(stream);});
+    // stream){qualifier->print(stream, policy);});
 
     std::string string;
     llvm::raw_string_ostream stream(string);

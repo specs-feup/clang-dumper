@@ -1728,7 +1728,7 @@ ADDR_071
 <ElaboratedTypeData>
 ADDR_071
 ElaboratedType
-typename _Base_type::rebind_alloc<char>
+typename _Base_type::template rebind_alloc<char>
 NONE
 0
 0
@@ -1794,14 +1794,14 @@ ADDR_074
 <ElaboratedTypeData>
 ADDR_074
 ElaboratedType
-typename __gnu_cxx::__alloc_traits<allocator<char>>::rebind<char>::other
+typename __gnu_cxx::__alloc_traits<allocator<char>>::template rebind<char>::other
 NONE
 0
 0
 0
 ADDR_073
 Typename
-__gnu_cxx::__alloc_traits<allocator<char>>::rebind<char>::
+__gnu_cxx::__alloc_traits<allocator<char>>::template rebind<char>::
 ADDR_073
 <Id to Class Map>
 ADDR_074
@@ -10437,7 +10437,7 @@ ADDR_407
 <QualTypeData>
 ADDR_407
 QualType
-const typename _Base_type::rebind_alloc<char>
+const typename _Base_type::template rebind_alloc<char>
 NONE
 0
 0
@@ -10477,7 +10477,7 @@ ADDR_409
 <QualTypeData>
 ADDR_409
 QualType
-const typename __gnu_cxx::__alloc_traits<allocator<char>>::rebind<char>::other
+const typename __gnu_cxx::__alloc_traits<allocator<char>>::template rebind<char>::other
 NONE
 0
 0

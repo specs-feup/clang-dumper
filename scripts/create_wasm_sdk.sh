@@ -17,7 +17,7 @@ curl -fL --proto '=https' --retry 3 \
 # The Linux x64 target makes the dumps match the native Linux x64 tool.
 # LLVM uses setjmp, which needs the same mechanism as the dumper's -fwasm-exceptions.
 # LLVM also builds native table generators: Make builds them twice at once and fails, so this
-# needs Ninja, and LLVM 18 misses a <cstdint> include for GCC 15.
+# needs Ninja.
 emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="${sdk}" \
@@ -33,7 +33,6 @@ emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DLLVM_ENABLE_ZLIB=OFF \
   -DLLVM_ENABLE_ZSTD=OFF \
   -DLLVM_ENABLE_LIBXML2=OFF \
-  -DLLVM_ENABLE_TERMINFO=OFF \
   -DLLVM_ENABLE_LIBEDIT=OFF \
   -DLLVM_INCLUDE_TESTS=OFF \
   -DLLVM_INCLUDE_BENCHMARKS=OFF \
@@ -43,8 +42,7 @@ emcmake cmake -S "${work}/src/llvm" -B "${work}/build" -G Ninja \
   -DCLANG_INCLUDE_TESTS=OFF \
   -DCLANG_BUILD_TOOLS=OFF \
   -DCLANG_ENABLE_STATIC_ANALYZER=OFF \
-  -DCLANG_ENABLE_ARCMT=OFF \
-  -DCROSS_TOOLCHAIN_FLAGS_NATIVE="-DCMAKE_CXX_FLAGS=-include cstdint"
+  -DCLANG_ENABLE_ARCMT=OFF
 cmake --build "${work}/build"
 cmake --install "${work}/build"
 

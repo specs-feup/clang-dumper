@@ -102,6 +102,11 @@ find_package(LLVM REQUIRED CONFIG)
 find_package(Clang REQUIRED CONFIG)
 
 message(STATUS "Found LLVM ${LLVM_PACKAGE_VERSION}")
+# An old build directory or LLVM_DIR can still point to the previous version.
+# LLVM's package config does not accept a major version in find_package().
+if(NOT LLVM_VERSION_MAJOR EQUAL CLANG_VERSION)
+    message(FATAL_ERROR "Found LLVM ${LLVM_PACKAGE_VERSION}, but llvm-version.env has LLVM ${CLANG_VERSION}. Use a new build directory.")
+endif()
 
 # Set the LLVM and Clang include directories as SYSTEM to suppress warnings
 include_directories(SYSTEM ${LLVM_INCLUDE_DIRS})
