@@ -16,9 +16,17 @@ Change `llvm-version.env`:
 MSYS2 deletes old packages, so open the pull request while the release is recent. CI then publishes
 the new SDKs (see [Cross-Build SDKs](../README.md#cross-build-sdks)) and they stay available.
 
-MSYS2 also renames packages. `openmp` stopped at 18.1.2 because it became `llvm-openmp`. If a
-package has no version for the new LLVM, look for its new name and change
-`scripts/create_windows_sdk.sh`.
+MSYS2 also renames packages, so an old name stops getting new versions:
+
+| Old name | New name | Used here |
+|---|---|---|
+| `openmp` | `llvm-openmp` | New |
+| `headers-git`, `crt-git`, `winpthreads-git` | `headers`, `crt`, `winpthreads` | Old, change them when you update MinGW |
+
+If a package is missing, the last URL that `scripts/create_windows_sdk.sh` prints shows which one.
+Change its name in both places in that script: the package list, and the `case` that records which
+headers to package. Without the second one, the headers are left out of the include package and
+nothing fails until it is tested.
 
 Then search the repository for the old version number.
 
