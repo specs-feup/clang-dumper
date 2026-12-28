@@ -119,7 +119,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "boolean.c": T(),
     "boolean.cpp": T(),
     "boolean2.c": T(),
-    # Clang 18 does not enable half precision by default on AArch64.
+    # Clang does not enable half precision by default on AArch64.
     "builtin_types.cl": T(flags=["-Xclang", "-cl-ext=+cl_khr_fp16"], requires={"opencl"}),
     "builtin_types.cpp": T(),
     "c-casts.c": T(),
@@ -242,6 +242,7 @@ TEST_REGISTRY: dict[str, TestConfig] = {
     "switch.c": T(),
     "template_auto.cpp": T(),
     "template_expansion_pack.cpp": T(),
+    "template_names.cpp": T(validate_node_closure=True),
     "templates.cpp": T(),
     "templates.h": T(flags=["-x", "c++"]),
     "test_includes.c": T(),

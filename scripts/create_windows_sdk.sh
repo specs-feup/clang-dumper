@@ -24,7 +24,7 @@ done
 packages+=(
   "zlib-ng-compat-${MSYS2_ZLIB_NG_RELEASE}"
   "zstd-${MSYS2_ZSTD_RELEASE}"
-  "openmp-${MSYS2_OPENMP_RELEASE}"
+  "llvm-openmp-${MSYS2_OPENMP_RELEASE}"
 )
 
 if [[ "$2" == --list ]]; then
@@ -44,7 +44,7 @@ for package in "${packages[@]}"; do
   fi
   # scripts/package_includes.py packages the headers of these
   case "${package}" in
-    headers-git-* | crt-git-* | winpthreads-git-* | libc++-* | openmp-*)
+    headers-git-* | crt-git-* | winpthreads-git-* | libc++-* | llvm-openmp-*)
       tar -I zstd -xvf "${file}" -C "$2" >> "$2/runtime-headers.txt" ;;
     *) tar -I zstd -xf "${file}" -C "$2" ;;
   esac

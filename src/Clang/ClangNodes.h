@@ -124,6 +124,19 @@ void dump(const std::vector<std::string> &strings);
 void dump(const std::vector<Attr *> &attributes, const int id);
 void dump(const QualType &type, int id);
 void dump(const Qualifiers &qualifiers, ASTContext *Context);
+/**
+ * Works around a Clang bug: 19 and 20 print "A<int>::template template B<int>",
+ * also inside decltypes, function types and template arguments. Clava copies
+ * that to the code it generates, and Clang has no option to avoid it. Remove
+ * this with Clang 21, which fixes it (llvm/llvm-project#133610).
+ */
+std::string removeRepeatedTemplate(std::string code);
+/**
+ * Clang 19 also uses QualifiedTemplate for names written without a qualifier.
+ * Dumping and visiting a name must both use the name inside, so that every
+ * dumped id belongs to a visited node.
+ */
+TemplateName unwrapUnqualified(const TemplateName &templateName);
 void dump(NestedNameSpecifier *qualifier, int id);
 void dump(NestedNameSpecifier *qualifier, ASTContext *Context);
 void dump(const TemplateArgument &templateArg, int id, ASTContext *Context);

@@ -340,6 +340,14 @@ const std::string clava::getSource(ASTContext *Context,
     return buildSourceText(sm, sourceRange) + "\n%CLAVA_SOURCE_END%";
 }
 
+std::string clava::removeRepeatedTemplate(std::string code) {
+    static constexpr llvm::StringLiteral REPEATED = "template template ";
+    for (size_t pos; (pos = code.find(REPEATED)) != std::string::npos;) {
+        code.erase(pos, REPEATED.size() / 2);
+    }
+    return code;
+}
+
 void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
 
     // Dump qualifier
@@ -347,7 +355,7 @@ void clava::dump(NestedNameSpecifier *qualifier, ASTContext *Context) {
         std::string qualifierStr;
         llvm::raw_string_ostream qualifierStream(qualifierStr);
         qualifier->print(qualifierStream, Context->getPrintingPolicy());
-        clava::dump(qualifierStream.str());
+        clava::dump(clava::removeRepeatedTemplate(qualifierStream.str()));
     } else {
         clava::dump("");
     }
@@ -440,8 +448,18 @@ void clava::dump(const TemplateArgument &templateArg, int id,
     }
 }
 
-void clava::dump(const TemplateName &templateName, int id,
+TemplateName clava::unwrapUnqualified(const TemplateName &templateName) {
+    const auto *qualified = templateName.getAsQualifiedTemplateName();
+    if (qualified && !qualified->getQualifier() &&
+        !qualified->hasTemplateKeyword()) {
+        return qualified->getUnderlyingTemplate();
+    }
+    return templateName;
+}
+
+void clava::dump(const TemplateName &writtenName, int id,
                  ASTContext *Context) {
+    const TemplateName templateName = unwrapUnqualified(writtenName);
     clava::dump(clava::TEMPLATE_NAME_KIND[templateName.getKind()]);
 
     switch (templateName.getKind()) {
@@ -501,7 +519,7 @@ void clava::dump(std::function<void(llvm::raw_string_ostream &)> dumper) {
 
     // Example of call to this function:
     // clava::dump([&T](llvm::raw_string_ostream&
-    // stream){T->getTemplateName().dump(stream);});
+    // stream){qualifier->print(stream, policy);});
 
     std::string string;
     llvm::raw_string_ostream stream(string);

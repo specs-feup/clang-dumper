@@ -141,7 +141,9 @@ def macos(stage):
         Path(os.environ["SDKROOT"]) / "usr/include": "sdk",
     }
     # Clang does not search Homebrew's libomp by default.
-    return [*entrypoints([llvm / "bin/clang++"], names), ["-idirafter", "include"]]
+    # Homebrew's config file sets another SDK, which would replace SDKROOT.
+    clang = [llvm / "bin/clang++", "--no-default-config"]
+    return [*entrypoints(clang, names), ["-idirafter", "include"]]
 
 
 def windows(stage, arch, version, compiler):

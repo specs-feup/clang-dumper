@@ -94,12 +94,17 @@ them with `scripts/setup_sdk.sh`, from the
 
 To update an SDK, change its versions in `llvm-version.env` and open a pull request from a branch
 of this repository. CI creates and publishes the new SDK before the builds. The Windows ones take
-minutes and the WebAssembly one about an hour, because it compiles LLVM. To try it first, run the
+minutes and the WebAssembly one about 90 minutes, because it compiles LLVM. To try it first, run the
 build script: it creates the SDK locally, which for WebAssembly also needs `ninja-build` and
 `xz-utils`.
 
 Never delete an SDK from the release. MSYS2 removes old packages, so a Windows SDK cannot be
 created again later.
+
+## Updating LLVM
+
+See [Updating LLVM/Clang](docs/updating-llvm.md). It also explains how to update the expected test
+outputs from CI and how to read the files that CI uploads when tests fail.
 
 ## Include Packages
 
