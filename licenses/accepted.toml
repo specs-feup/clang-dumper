@@ -1,4 +1,4 @@
-# Reviewed licenses that the rules in scripts/licenses.py would otherwise flag. CI reports
+# Reviewed licenses that the rules in scripts/release_report.py would otherwise flag. CI reports
 # everything else on the pull request and fails, so add an entry only after checking that
 # we can ship the component this way. Component names can have * wildcards.
 
@@ -29,42 +29,42 @@ reason = "In MinGW-w64, the GPL covers build tools and profiling code that we do
 [[accepted]]
 part = "includes"
 components = [
-    "Darwin header arm/_limits.h",
-    "Darwin header arm/_param.h",
-    "Darwin header arm/_types.h",
-    "Darwin header arm/signal.h",
-    "Darwin header mach/clock.h",
-    "Darwin header mach/clock_priv.h",
-    "Darwin header mach/host_priv.h",
-    "Darwin header mach/host_security.h",
-    "Darwin header mach/mach_host.h",
-    "Darwin header mach/mach_port.h",
-    "Darwin header mach/processor.h",
-    "Darwin header mach/processor_set.h",
-    "Darwin header mach/task.h",
-    "Darwin header mach/thread_act.h",
-    "Darwin header mach/vm_map.h",
+    "sdk/arm/_limits.h",
+    "sdk/arm/_param.h",
+    "sdk/arm/_types.h",
+    "sdk/arm/signal.h",
+    "sdk/mach/clock.h",
+    "sdk/mach/clock_priv.h",
+    "sdk/mach/host_priv.h",
+    "sdk/mach/host_security.h",
+    "sdk/mach/mach_host.h",
+    "sdk/mach/mach_port.h",
+    "sdk/mach/processor.h",
+    "sdk/mach/processor_set.h",
+    "sdk/mach/task.h",
+    "sdk/mach/thread_act.h",
+    "sdk/mach/vm_map.h",
 ]
-licenses = ["No known license"]
+licenses = ["unknown"]
 reason = "Published in Apple's xnu repository under the APSL, or generated from its .defs files."
 
 [[accepted]]
 part = "includes"
 components = [
-    "Darwin header Block.h",
-    "Darwin header objc/NSObjCRuntime.h",
-    "Darwin header objc/NSObject.h",
-    "Darwin header objc/objc-runtime.h",
-    "Darwin header os/clock.h",
-    "Darwin header os/workgroup_base.h",
-    "Darwin header stdint.h",
-    "Darwin header wordexp.h",
+    "sdk/Block.h",
+    "sdk/objc/NSObjCRuntime.h",
+    "sdk/objc/NSObject.h",
+    "sdk/objc/objc-runtime.h",
+    "sdk/os/clock.h",
+    "sdk/os/workgroup_base.h",
+    "sdk/stdint.h",
+    "sdk/wordexp.h",
 ]
-licenses = ["No known license"]
+licenses = ["unknown"]
 reason = "Published in Apple's open source libclosure, objc4, libdispatch and Libc repositories."
 
 [[accepted]]
 part = "includes"
-components = ["Darwin header zconf.h"]
-licenses = ["No known license"]
+components = ["sdk/zconf.h"]
+licenses = ["unknown"]
 reason = "Part of zlib. It refers to the license in zlib.h, which we also ship."

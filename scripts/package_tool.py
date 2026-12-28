@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack an executable with the license files of the libraries linked into it.
 
-Usage: package_tool.py <executable> <build-dir> <output>
+Usage: package_tool.py <linux|macos|windows> <executable> <output>
 
 The libraries come from the link itself, so a new one cannot go unnoticed: a library
 without a license file is an error.
@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from archives import NAME, write
+from package_includes import pack
 
 
 def linux(build, dest):
@@ -50,15 +50,13 @@ def windows(build, dest):
 
 
 def main():
-    executable, build, output = map(Path, sys.argv[1:])
-    platform = NAME.fullmatch(output.name)["platform"].split("-")[0]
+    platform, executable, output = sys.argv[1], *map(Path, sys.argv[2:])
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
         shutil.copy(executable, stage / f"clang-dumper{executable.suffix}")
         (stage / "licenses").mkdir()
-        {"linux": linux, "macos": macos, "windows": windows}[platform](build, stage / "licenses")
-        write(stage, output)
-    print(f"{output.name}: {output.stat().st_size:,} bytes, {executable.stat().st_size:,} unpacked")
+        {"linux": linux, "macos": macos, "windows": windows}[platform](executable.parent, stage / "licenses")
+        pack(stage, output)
 
 
 if __name__ == "__main__":
